@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
-  --bg: #121315;
-  --card: #1c1d21;
-  --card2: #26282d;
-  --line: #33363c;
-  --ink: #f3f3f1;
-  --mute: #a3a7ad;
-  --acc: #ff5a1f;
-  --acc-ink: #160700;
+  --bg: #050914;
+  --card: #0d1424;
+  --card2: #152038;
+  --line: #22304d;
+  --ink: #f2f6ff;
+  --mute: #9aa8c2;
+  --acc: #1e9bff;
+  --acc-ink: #00101f;
   --ok: #4ade80;
   --warn: #fbbf24;
   --r: 16px;
@@ -35,7 +35,7 @@ main { max-width: 640px; margin: 0 auto; padding: 12px 16px 24px; }
 nav.tabs {
   position: fixed; inset: auto 0 0 0; z-index: 20;
   display: grid; grid-template-columns: repeat(5, 1fr);
-  background: rgba(18, 19, 21, .96); backdrop-filter: blur(10px);
+  background: rgba(5, 9, 20, .96); backdrop-filter: blur(10px);
   border-top: 1px solid var(--line);
   padding-bottom: var(--safe-b);
 }
@@ -48,8 +48,8 @@ nav.tabs svg { width: 24px; height: 24px; }
 
 /* Cartes et contrôles */
 .card { background: var(--card); border-radius: var(--r); padding: 16px; margin-bottom: 12px; }
-.card.hero { background: var(--acc); color: var(--acc-ink); }
-.card.hero small, .card.hero .mute { color: rgba(22, 7, 0, .7); }
+.card.hero { background: linear-gradient(135deg, #0a6cff, #22c3ff); color: var(--acc-ink); }
+.card.hero small, .card.hero .mute { color: rgba(0, 16, 31, .72); }
 .row { display: flex; align-items: center; gap: 10px; }
 .row.wrap { flex-wrap: wrap; }
 .grow { flex: 1; }
@@ -61,7 +61,7 @@ button, .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; white-space: nowrap;
 }
 button.primary, .btn.primary { background: var(--acc); color: var(--acc-ink); }
-.hero button.primary { background: var(--acc-ink); color: var(--acc); }
+.hero button.primary, .hero .btn.primary { background: #fff; color: #0a4fc4; }
 button.ghost { background: transparent; color: var(--mute); }
 button.danger { background: transparent; color: #f87171; }
 button.small { min-height: 36px; padding: 6px 12px; font-size: 14px; }
@@ -97,7 +97,7 @@ label { display: block; font-size: 14px; color: var(--mute); margin-bottom: 4px;
 .num { font-variant-numeric: tabular-nums; }
 
 /* Remarques */
-.remark { background: #2a2116; border-left: 4px solid var(--warn); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-size: 15px; }
+.remark { background: #1a1f2e; border-left: 4px solid var(--warn); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-size: 15px; }
 
 /* Panneau bas */
 .sheet-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
