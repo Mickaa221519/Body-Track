@@ -176,6 +176,29 @@ await step('images : coupure pendant le préchargement -> reprise au lancement s
   await c2.close();
 });
 
+await step('mise à jour : message affiché, un toucher met à jour', async () => {
+  const c3 = await browser.newContext({ ...devices['iPhone 13'] });
+  const p3 = await c3.newPage();
+  let rev = 1;
+  const swSrc = await (await fetch(BASE + 'sw.js')).text();
+  await c3.route('**/sw.js', r => r.fulfill({ contentType: 'application/javascript', body: swSrc + `\n// rev ${rev}` }));
+  await p3.goto(BASE);
+  await p3.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await p3.reload();
+  await p3.waitForFunction(() => !!navigator.serviceWorker.controller);
+  assert.equal(await p3.locator('#maj').count(), 0, 'pas de message sans nouvelle version');
+  rev = 2;
+  await p3.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await p3.waitForSelector('#maj', { timeout: 10000 });
+  assert.match(await p3.textContent('#maj'), /Nouvelle version/);
+  await p3.evaluate(() => { window.__avant = 1; });
+  await Promise.all([p3.waitForEvent('load'), p3.click('#maj')]);
+  await p3.waitForSelector('nav.tabs a');
+  assert.equal(await p3.evaluate(() => window.__avant), undefined, 'la page a été rechargée');
+  assert.equal(await p3.locator('#maj').count(), 0);
+  await c3.close();
+});
+
 assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));
 console.log('tous les parcours passent');
 await browser.close();

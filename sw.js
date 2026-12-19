@@ -1,7 +1,7 @@
 // Service worker : l'appli fonctionne hors ligne.
 // Coquille et données : servies depuis le cache, mises à jour en arrière-plan.
 // Images d'exercices : cache d'abord.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = `shell-${VERSION}`;
 const IMG = 'img-v1';
 const FILES = [
@@ -14,8 +14,12 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' : on prend les fichiers frais du serveur, pas ceux du cache HTTP.
+  // La nouvelle version attend que l'utilisateur touche « mettre à jour » (message SKIP).
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
 });
+
+self.addEventListener('message', e => { if (e.data === 'SKIP') self.skipWaiting(); });
 
 self.addEventListener('activate', e => {
   e.waitUntil(

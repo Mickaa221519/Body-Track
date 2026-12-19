@@ -54,8 +54,32 @@ document.addEventListener('visibilitychange', () => {
 persist();
 render();
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol !== 'file:') setupUpdates();
+
+// Mises à jour : une nouvelle version se télécharge en arrière-plan puis attend ;
+// un bandeau propose de l'appliquer tout de suite (sinon elle s'applique au prochain lancement).
+async function setupUpdates() {
+  const sw = navigator.serviceWorker;
+  let asked = false; // ne recharger qu'après un toucher sur le bandeau (pas à la 1re installation)
+  sw.addEventListener('controllerchange', () => { if (asked) { asked = false; location.reload(); } });
+  try {
+    const reg = await sw.register('sw.js');
+    const offer = w => {
+      if (!w || !sw.controller || document.getElementById('maj')) return;
+      const b = document.createElement('button');
+      b.id = 'maj'; b.className = 'maj';
+      b.innerHTML = '<b>Nouvelle version disponible</b><span>Toucher pour mettre à jour</span>';
+      b.onclick = () => { b.disabled = true; asked = true; w.postMessage('SKIP'); };
+      document.body.append(b);
+    };
+    offer(reg.waiting);
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      w?.addEventListener('statechange', () => { if (w.state === 'installed') offer(w); });
+    });
+    // Une appli installée reste souvent ouverte en arrière-plan : on vérifie au retour.
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  } catch { /* hors ligne ou non pris en charge */ }
 }
 if ('caches' in window) window.__imgs = prefetchImages();
 
