@@ -1,4 +1,4 @@
-# Appli sport
+# BODY TRACK
 
 Carnet d'entraînement personnel, installable sur le téléphone, qui marche sans connexion.
 
@@ -14,13 +14,13 @@ Pense à faire de temps en temps **Profil → Sauvegarder** : ça crée un fichi
 
 ## Installer sur le téléphone
 
-Ouvre l'adresse de l'appli (par ex. `https://<ton-pseudo>.github.io/appli-sport/`), puis :
+Ouvre l'adresse de l'appli (par ex. `https://<ton-pseudo>.github.io/body-track/`), puis :
 
 **iPhone** : dans **Safari** → bouton **Partager** (carré avec une flèche) → **Sur l'écran d'accueil** → **Ajouter**.
 
 **Android** : dans **Chrome** → menu **⋮** → **Installer l'application** (ou « Ajouter à l'écran d'accueil »).
 
-L'icône « Sport » apparaît sur l'écran d'accueil. Au premier lancement, reste en Wi-Fi une minute : l'appli télécharge les images des exercices (≈ 28 Mo) pour marcher ensuite hors ligne.
+L'icône « BODY TRACK » apparaît sur l'écran d'accueil. Au premier lancement, reste en Wi-Fi une minute : l'appli télécharge les images des exercices (≈ 28 Mo) pour marcher ensuite hors ligne.
 
 ## Pour les curieux
 

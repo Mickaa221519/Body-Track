@@ -81,7 +81,7 @@ export async function render(root) {
 
   el.querySelector('#bk').onclick = async () => {
     const blob = await exportBackup();
-    const a = h(`<a download="appli-sport-${dayKey()}.json"></a>`);
+    const a = h(`<a download="body-track-${dayKey()}.json"></a>`);
     a.href = URL.createObjectURL(blob);
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
