@@ -1,0 +1,29 @@
+# Appli sport
+
+Carnet d'entraînement personnel, installable sur le téléphone, qui marche sans connexion.
+
+- **Séances** : programmes par jour de la semaine, séries, minuteur de repos, historique, courbes de progrès.
+- **887 exercices** en français (barre, haltères, machines, poids du corps…) avec une mini-animation pour chacun.
+- **Repas** : table officielle Ciqual (Anses), repas habituels, calories / protéines / glucides / lipides par rapport à tes objectifs, remarques quand tu ne manges pas assez.
+- **Créatine** (dose réglable) et **eau** (objectif adapté au poids et à l'entraînement du jour).
+- **Corps** : pesées avec courbe, photos face / profil / dos comparées côte à côte.
+- **Profil** : objectifs calculés selon sexe, âge, taille, poids, activité et objectif ; chacun modifiable à la main.
+
+Toutes les données restent **sur le téléphone**. Rien n'est envoyé nulle part.
+Pense à faire de temps en temps **Profil → Sauvegarder** : ça crée un fichier que tu peux garder (iCloud, Drive, mail…) et recharger avec **Restaurer**.
+
+## Installer sur le téléphone
+
+Ouvre l'adresse de l'appli (par ex. `https://<ton-pseudo>.github.io/appli-sport/`), puis :
+
+**iPhone** : dans **Safari** → bouton **Partager** (carré avec une flèche) → **Sur l'écran d'accueil** → **Ajouter**.
+
+**Android** : dans **Chrome** → menu **⋮** → **Installer l'application** (ou « Ajouter à l'écran d'accueil »).
+
+L'icône « Sport » apparaît sur l'écran d'accueil. Au premier lancement, reste en Wi-Fi une minute : l'appli télécharge les images des exercices (≈ 28 Mo) pour marcher ensuite hors ligne.
+
+## Pour les curieux
+
+- Site statique, sans serveur : HTML, CSS, JavaScript (modules), stockage IndexedDB, service worker.
+- Tests : `npm test` (calculs, sauvegarde, recherche) ; `node tests/e2e.mjs` (parcours complets dans un navigateur, serveur local sur le port 8765).
+- Données : `tools/build_exercises.py` (exercices, d'après free-exercise-db, domaine public) et `tools/build_foods.py` (table Ciqual de l'Anses).
