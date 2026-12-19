@@ -55,21 +55,29 @@ persist();
 render();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').then(() => prefetchImages()).catch(() => {});
+  navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+if ('caches' in window) window.__imgs = prefetchImages();
 
-// Met en cache toutes les images d'exercices en arrière-plan, une seule fois, pour le hors ligne.
+// Met en cache toutes les images d'exercices en arrière-plan pour le hors ligne.
+// Écrit directement dans le cache (sans dépendre du service worker) ; ne se marque
+// « fini » que si tout a réussi, sinon reprend au lancement suivant.
 async function prefetchImages() {
   try {
     if (await kvGet('imgsCached')) return;
-    await navigator.serviceWorker.ready;
+    const cache = await caches.open('img-v1');
     const ex = await (await fetch('data/exercises.json')).json();
     const urls = ex.flatMap(e => Array.from({ length: e.img }, (_, i) => `img/ex/${e.id}/${i}.webp`));
-    const idle = () => new Promise(r => (window.requestIdleCallback || setTimeout)(r, 50));
+    const idle = () => new Promise(r => window.requestIdleCallback ? requestIdleCallback(r, { timeout: 500 }) : setTimeout(r, 50));
+    let failed = 0;
     for (let i = 0; i < urls.length; i += 6) {
-      await Promise.all(urls.slice(i, i + 6).map(u => fetch(u).catch(() => {})));
+      await Promise.all(urls.slice(i, i + 6).map(async u => {
+        if (await cache.match(u)) return;
+        try { await cache.add(u); } catch { failed++; }
+      }));
       await idle();
     }
-    await kvSet('imgsCached', true);
+    if (!failed) await kvSet('imgsCached', true);
+    return failed;
   } catch { /* on réessaiera au prochain lancement */ }
 }

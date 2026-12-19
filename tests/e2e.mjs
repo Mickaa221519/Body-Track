@@ -154,6 +154,28 @@ await step('service worker actif et appli hors ligne', async () => {
   await ctx.setOffline(false);
 });
 
+await step('images : coupure pendant le préchargement -> reprise au lancement suivant', async () => {
+  const c2 = await browser.newContext({ ...devices['iPhone 13'] });
+  const p2 = await c2.newPage();
+  let n = 0;
+  await c2.route('**/img/ex/**', r => (++n % 50 === 0 ? r.abort() : r.continue()));
+  await p2.goto(BASE);
+  await p2.waitForFunction(() => !!window.__imgs, null, { timeout: 5000 });
+  await p2.evaluate(() => window.__imgs);
+  const flag1 = await p2.evaluate(async () => (await import('./js/store.js')).kvGet('imgsCached'));
+  assert.ok(!flag1, 'ne doit pas marquer fini après des échecs');
+  await c2.unroute('**/img/ex/**');
+  await p2.reload();
+  await p2.waitForFunction(() => !!window.__imgs);
+  await p2.evaluate(() => window.__imgs);
+  const r = await p2.evaluate(async () => ({
+    flag: await (await import('./js/store.js')).kvGet('imgsCached'),
+    n: (await (await caches.open('img-v1')).keys()).length,
+  }));
+  assert.ok(r.flag); assert.equal(r.n, 1746);
+  await c2.close();
+});
+
 assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));
 console.log('tous les parcours passent');
 await browser.close();
