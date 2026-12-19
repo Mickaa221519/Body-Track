@@ -1,0 +1,46 @@
+// Service worker : l'appli fonctionne hors ligne.
+// Coquille et données : servies depuis le cache, mises à jour en arrière-plan.
+// Images d'exercices : cache d'abord.
+const VERSION = 'v1';
+const SHELL = `shell-${VERSION}`;
+const IMG = 'img-v1';
+const FILES = [
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css',
+  'js/app.js', 'js/ui.js', 'js/calc.js', 'js/store.js', 'js/data.js', 'js/state.js',
+  'js/views/accueil.js', 'js/views/seance.js', 'js/views/exercices.js', 'js/views/repas.js',
+  'js/views/corps.js', 'js/views/profil.js',
+  'data/exercises.json', 'data/foods.json',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== SHELL && k !== IMG).map(k => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.includes('/img/ex/')) {
+    e.respondWith(caches.open(IMG).then(async c => {
+      const hit = await c.match(e.request);
+      if (hit) return hit;
+      const res = await fetch(e.request);
+      if (res.ok) c.put(e.request, res.clone());
+      return res;
+    }));
+    return;
+  }
+  e.respondWith(caches.open(SHELL).then(async c => {
+    const hit = await c.match(e.request, { ignoreSearch: true });
+    const net = fetch(e.request).then(res => { if (res.ok) c.put(e.request, res.clone()); return res; }).catch(() => hit);
+    return hit || net;
+  }));
+});
