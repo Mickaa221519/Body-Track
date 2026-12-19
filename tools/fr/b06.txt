@@ -1,0 +1,80 @@
+Narrow_Stance_Leg_Press|Presse à cuisses pieds serrés|Assis à la presse, pieds rapprochés sur la plateforme.|Descends la plateforme en pliant les genoux.|Pousse jusqu'à jambes presque tendues.
+Narrow_Stance_Squats|Squat pieds serrés|Barre sur le dos, pieds rapprochés.|Descends en gardant le buste droit.|Remonte en poussant dans les talons.
+Natural_Glute_Ham_Raise|Glute-ham naturel|À genoux, chevilles calées sous un appui.|Descends le buste vers l'avant, corps droit.|Remonte avec les ischio-jambiers.
+Neck-SMR|Auto-massage du cou|Rouleau à pâtisserie ou rouleau de massage derrière la nuque.|Roule doucement de haut en bas.|Évite toute pression sur la colonne.
+Neck_Press|Développé à la nuque couché|Allongé, prise moyenne, barre au-dessus du cou.|Descends la barre lentement vers le cou.|Repousse. À faire léger avec un pareur.
+Oblique_Crunches|Crunch oblique|Sur le dos, une jambe croisée sur l'autre genou.|Enroule le buste en amenant le coude opposé vers le genou.|Reviens puis change de côté.
+Oblique_Crunches_-_On_The_Floor|Crunch oblique au sol|Allongé sur le côté, jambes superposées.|Monte le buste sur le côté en contractant les obliques.|Redescends puis change de côté.
+Olympic_Squat|Squat olympique|Barre haut sur les trapèzes, poitrine sortie.|Descends le plus bas possible, buste droit.|Remonte en poussant dans le sol.
+On-Your-Back_Quad_Stretch|Étirement quadriceps sur le dos|Allongé au bord d'un banc, une jambe dans le vide.|Plie le genou et tiens le pied vers les fesses.|Tiens puis change.
+On_Your_Side_Quad_Stretch|Étirement quadriceps sur le côté|Allongé sur le côté.|Attrape le pied du dessus et tire-le vers les fesses.|Tiens puis change.
+One-Arm_Dumbbell_Row|Rowing haltère un bras|Genou et main d'un côté sur un banc, haltère dans l'autre main, dos plat.|Tire l'haltère vers la hanche, coude près du corps.|Redescends lentement puis change de côté.
+One-Arm_Flat_Bench_Dumbbell_Flye|Écarté un bras sur banc plat|Allongé, un haltère bras tendu au-dessus de la poitrine.|Ouvre le bras en arc.|Ramène-le puis change.
+One-Arm_High-Pulley_Cable_Side_Bends|Flexion latérale à la poulie haute|De côté par rapport à la poulie haute, poignée en main.|Penche le buste vers l'autre côté.|Reviens puis change.
+One-Arm_Incline_Lateral_Raise|Élévation latérale un bras sur banc incliné|Allongé sur le côté sur un banc incliné, haltère en main.|Monte le bras vers le plafond.|Redescends puis change.
+One-Arm_Kettlebell_Clean|Épaulé kettlebell un bras|Kettlebell entre les pieds, fesses en arrière.|Monte-la à l'épaule en poussant avec les hanches.|Redescends entre les jambes.
+One-Arm_Kettlebell_Clean_and_Jerk|Épaulé-jeté kettlebell un bras|Kettlebell à l'épaule.|Fléchis puis pousse-la au-dessus de la tête de façon explosive.|Redescends à l'épaule puis entre les jambes.
+One-Arm_Kettlebell_Floor_Press|Développé au sol kettlebell un bras|Allongé, kettlebell dans une main, coude au sol.|Pousse-la vers le plafond.|Redescends puis change.
+One-Arm_Kettlebell_Jerk|Jeté kettlebell un bras|Kettlebell à l'épaule.|Fléchis légèrement puis jette-la au-dessus de la tête.|Redescends à l'épaule.
+One-Arm_Kettlebell_Military_Press_To_The_Side|Développé militaire kettlebell latéral|Kettlebell à l'épaule.|Pousse-la vers le haut en penchant légèrement le buste de l'autre côté.|Redescends.
+One-Arm_Kettlebell_Para_Press|Para press kettlebell|Kettlebell à l'épaule, coude écarté.|Pousse-la au-dessus de la tête.|Redescends lentement.
+One-Arm_Kettlebell_Push_Press|Push press kettlebell un bras|Kettlebell à l'épaule.|Fléchis légèrement puis pousse avec les jambes pour la monter.|Redescends à l'épaule.
+One-Arm_Kettlebell_Row|Rowing kettlebell un bras|Kettlebell devant les pieds, buste penché, dos plat.|Tire-la vers la hanche.|Redescends puis change.
+One-Arm_Kettlebell_Snatch|Arraché kettlebell un bras|Kettlebell entre les pieds, fesses en arrière.|Balance-la puis monte-la d'un seul mouvement au-dessus de la tête.|Redescends entre les jambes.
+One-Arm_Kettlebell_Split_Jerk|Jeté fendu kettlebell un bras|Kettlebell à l'épaule.|Jette-la au-dessus de la tête en passant en fente.|Ramène les pieds puis redescends.
+One-Arm_Kettlebell_Split_Snatch|Arraché fendu kettlebell|Kettlebell dans une main, accroupi.|Explose vers le haut et monte-la au-dessus de la tête en fente.|Ramène les pieds.
+One-Arm_Kettlebell_Swings|Swing kettlebell un bras|Pieds largeur d'épaules, kettlebell au sol devant toi.|Balance-la entre les jambes puis projette-la à hauteur d'épaule avec les hanches.|Laisse-la redescendre et enchaîne.
+One-Arm_Long_Bar_Row|Rowing landmine un bras|Barre fixée au sol, extrémité chargée, buste penché.|Tire l'extrémité vers la hanche.|Redescends puis change.
+One-Arm_Medicine_Ball_Slam|Slam médecine-ball un bras|Debout, ballon dans une main au-dessus de l'épaule.|Écrase le ballon au sol de toutes tes forces.|Récupère et recommence.
+One-Arm_Open_Palm_Kettlebell_Clean|Épaulé kettlebell main ouverte|Kettlebell entre les pieds.|Monte-la vite, lâche la poignée et rattrape le corps main ouverte.|Redescends.
+One-Arm_Overhead_Kettlebell_Squats|Squat kettlebell au-dessus de la tête|Kettlebell verrouillée au-dessus de la tête d'un bras.|Descends en squat, bras toujours tendu.|Remonte.
+One-Arm_Side_Deadlift|Soulevé de terre latéral un bras|Debout à côté du milieu d'une barre.|Plie les genoux et saisis la barre d'une main.|Redresse-toi puis change.
+One-Arm_Side_Laterals|Élévation latérale un bras|Haltère dans une main, l'autre main sur un support.|Monte le bras sur le côté jusqu'à hauteur d'épaule.|Redescends puis change.
+One-Legged_Cable_Kickback|Kickback une jambe à la poulie|Sangle à la cheville, face à la poulie basse.|Pousse la jambe vers l'arrière.|Reviens puis change.
+One_Arm_Against_Wall|Étirement pectoral au mur|Bras plié contre un mur ou un encadrement de porte.|Penche-toi doucement vers l'avant.|Tiens puis change.
+One_Arm_Chin-Up|Traction un bras|Une main sur la barre, l'autre tient une serviette accrochée.|Tire-toi vers le haut.|Redescends lentement puis change.
+One_Arm_Dumbbell_Bench_Press|Développé haltère un bras|Allongé, un haltère à hauteur de poitrine.|Pousse-le vers le haut.|Redescends puis change.
+One_Arm_Dumbbell_Preacher_Curl|Curl pupitre un bras|Bras posé sur le pupitre, haltère en main.|Monte l'haltère vers l'épaule.|Redescends puis change.
+One_Arm_Floor_Press|Développé au sol un bras|Allongé au sol, barre ou haltère dans une main.|Pousse vers le haut.|Redescends jusqu'à toucher le sol avec le coude.
+One_Arm_Lat_Pulldown|Tirage vertical un bras|Assis, genoux calés, poignée dans une main.|Tire la poignée vers l'épaule.|Remonte puis change.
+One_Arm_Pronated_Dumbbell_Triceps_Extension|Extension triceps un bras pronation|Allongé, haltère bras tendu, paume vers les pieds.|Descends l'haltère vers l'épaule opposée.|Tends le bras.
+One_Arm_Supinated_Dumbbell_Triceps_Extension|Extension triceps un bras supination|Allongé, haltère bras tendu, paume vers la tête.|Descends l'haltère vers l'épaule.|Tends le bras.
+One_Half_Locust|Demi-sauterelle|Allongé sur le ventre.|Plie un genou et lève la cuisse en tenant la cheville.|Tiens puis change.
+One_Handed_Hang|Suspension un bras|Une main sur la barre, pieds sur un appui.|Laisse ton poids se transférer sur le bras.|Tiens puis change.
+One_Knee_To_Chest|Un genou contre la poitrine|Sur le dos, une jambe tendue.|Ramène l'autre genou contre la poitrine.|Tiens puis change.
+One_Leg_Barbell_Squat|Squat bulgare à la barre|Barre sur le dos, dos au banc, un pied posé dessus derrière toi.|Descends sur la jambe avant.|Remonte puis change.
+Open_Palm_Kettlebell_Clean|Épaulé main ouverte|Kettlebell entre les pieds.|Monte-la vite et rattrape-la par le corps, main ouverte.|Redescends.
+Otis-Up|Otis-up|Pieds calés, sur le dos, disque tenu contre la poitrine.|Relève le buste puis pousse le disque au-dessus de la tête.|Redescends lentement.
+Overhead_Cable_Curl|Curl aux poulies hautes|Entre deux poulies hautes, bras écartés.|Ramène les mains vers la tête.|Reviens lentement.
+Overhead_Lat|Étirement des dorsaux au-dessus de la tête|Assis, un bras levé, coude plié.|Le partenaire pousse doucement le coude vers l'arrière.|Tiens puis change.
+Overhead_Slam|Slam au-dessus de la tête|Debout, médecine-ball tenu à deux mains.|Monte-le au-dessus de la tête puis écrase-le au sol.|Récupère et recommence.
+Overhead_Squat|Squat bras tendus|Barre verrouillée au-dessus de la tête, prise large.|Descends en squat, bras tendus.|Remonte.
+Overhead_Stretch|Étirement bras au-dessus de la tête|Debout, doigts croisés, paumes vers le plafond.|Tends les bras vers le haut, épaules basses.|Tiens 10 à 20 secondes.
+Overhead_Triceps|Étirement des triceps|Assis, un bras levé, coude plié, main dans le dos.|Le partenaire pousse doucement le coude.|Tiens puis change.
+Pallof_Press|Pallof press|De côté par rapport à la poulie, poignée contre la poitrine.|Tends les bras devant toi sans laisser le buste tourner.|Ramène et répète, puis change de côté.
+Pallof_Press_With_Rotation|Pallof press avec rotation|De côté par rapport à la poulie, poignée en main.|Tourne le buste à l'opposé de la poulie, bras tendus.|Reviens lentement.
+Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench|Curl poignets haltères pronation|À genoux, avant-bras sur un banc, haltères paumes vers le bas.|Monte les poignets.|Redescends lentement.
+Palms-Down_Wrist_Curl_Over_A_Bench|Curl poignets barre pronation|À genoux, avant-bras sur un banc, barre paumes vers le bas.|Monte les poignets.|Redescends lentement.
+Palms-Up_Barbell_Wrist_Curl_Over_A_Bench|Curl poignets barre supination|À genoux, avant-bras sur un banc, barre paumes vers le haut.|Enroule les poignets vers le haut.|Redescends lentement.
+Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench|Curl poignets haltères supination|À genoux, avant-bras sur un banc, haltères paumes vers le haut.|Enroule les poignets vers le haut.|Redescends lentement.
+Parallel_Bar_Dip|Dips aux barres parallèles|Entre les barres, bras tendus.|Descends en pliant les coudes.|Repousse jusqu'à bras tendus.
+Pelvic_Tilt_Into_Bridge|Bascule du bassin en pont|Sur le dos, pieds au sol sous les genoux.|Enroule le bassin puis monte vertèbre par vertèbre.|Redescends de la même façon.
+Peroneals-SMR|Auto-massage des péroniers|Allongé sur le côté, extérieur du mollet sur le rouleau.|Roule de la cheville au genou.|Insiste sur les zones sensibles.
+Peroneals_Stretch|Étirement des péroniers|Assis, sangle autour d'un pied.|Tire le pied vers l'intérieur.|Tiens puis change.
+Physioball_Hip_Bridge|Pont sur swiss-ball|Haut du dos sur le ballon, pieds au sol.|Monte les hanches jusqu'à l'alignement du corps.|Redescends lentement.
+Pin_Presses|Développé sur butées|Barre posée sur les butées à la hauteur voulue.|Pousse la barre depuis l'arrêt jusqu'à bras tendus.|Repose-la sur les butées.
+Piriformis-SMR|Auto-massage du piriforme|Assis sur le rouleau, une cheville sur le genou opposé.|Roule sur le fessier du côté croisé.|Insiste sur les zones sensibles.
+Plank|Gainage (planche)|Sur les avant-bras et les pointes de pieds, corps droit.|Serre les abdos et les fessiers sans creuser le dos.|Tiens le plus longtemps possible en respirant.
+Plate_Pinch|Pince de disques|Deux disques collés, faces lisses à l'extérieur.|Saisis-les du bout des doigts.|Tiens le plus longtemps possible.
+Plate_Twist|Rotations au disque|Assis, buste incliné, disque tenu devant toi.|Tourne le buste d'un côté.|Tourne de l'autre côté.
+Platform_Hamstring_Slides|Glissés ischio-jambiers|Sur le dos, talons sur une serviette, sur un sol lisse.|Monte les hanches et ramène les talons vers les fesses.|Glisse pour tendre les jambes.
+Plie_Dumbbell_Squat|Squat plié à l'haltère|Pieds très écartés, pointes vers l'extérieur, haltère tenu à deux mains.|Descends en pliant les genoux.|Remonte en contractant les fessiers.
+Plyo_Kettlebell_Pushups|Pompes pliométriques sur kettlebell|Une main sur une kettlebell, l'autre au sol.|Pousse fort pour passer de l'autre côté de la kettlebell.|Enchaîne en alternant.
+Plyo_Push-up|Pompe pliométrique|En position de pompe.|Descends puis pousse fort pour décoller les mains du sol.|Réceptionne-toi souplement.
+Posterior_Tibialis_Stretch|Étirement du tibial postérieur|Assis, sangle autour d'un pied.|Tire le pied vers l'extérieur.|Tiens puis change.
+Power_Clean|Épaulé en puissance|Pieds légèrement plus larges que les hanches, barre au sol.|Tire la barre de façon explosive.|Réceptionne-la sur les épaules en demi-squat.
+Power_Clean_from_Blocks|Épaulé en puissance depuis les blocs|Barre posée sur des blocs.|Extension explosive des hanches.|Réceptionne-la sur les épaules en demi-squat.
+Power_Jerk|Jeté en puissance|Barre sur l'avant des épaules.|Fléchis légèrement puis jette la barre au-dessus de la tête.|Réceptionne-la en demi-squat bras tendus.
+Power_Partials|Élévations partielles explosives|Debout, haltères le long du corps.|Monte les bras sur les côtés de façon explosive sur une petite amplitude.|Enchaîne rapidement.
+Power_Snatch|Arraché en puissance|Barre au sol près des tibias, prise large.|Tire la barre de façon explosive jusqu'au-dessus de la tête.|Réceptionne-la en demi-squat bras tendus.
+Power_Snatch_from_Blocks|Arraché en puissance depuis les blocs|Barre sur des blocs, prise large.|Tire la barre de façon explosive jusqu'au-dessus de la tête.|Réceptionne-la en demi-squat.

@@ -1,0 +1,80 @@
+Seated_Dumbbell_Inner_Biceps_Curl|Curl assis prise extérieure|Assis au bout d'un banc, haltères bras tendus.|Monte les haltères en les écartant légèrement vers l'extérieur.|Redescends lentement.
+Seated_Dumbbell_Palms-Down_Wrist_Curl|Curl poignets assis haltères pronation|Assis, avant-bras sur les cuisses, haltères paumes vers le bas.|Monte les poignets.|Redescends lentement.
+Seated_Dumbbell_Palms-Up_Wrist_Curl|Curl poignets assis haltères supination|Assis, avant-bras sur les cuisses, haltères paumes vers le haut.|Enroule les poignets vers le haut.|Redescends lentement.
+Seated_Dumbbell_Press|Développé haltères assis|Assis, dos soutenu, haltères à hauteur d'épaules.|Pousse les haltères au-dessus de la tête.|Redescends lentement.
+Seated_Flat_Bench_Leg_Pull-In|Rapprochés de jambes assis sur banc|Assis sur un banc, jambes tendues, mains derrière toi.|Ramène les genoux vers la poitrine.|Tends les jambes.
+Seated_Floor_Hamstring_Stretch|Étirement ischio assis au sol|Assis, une jambe tendue, l'autre pliée.|Penche-toi vers le pied de la jambe tendue.|Tiens puis change.
+Seated_Front_Deltoid|Étirement de l'avant de l'épaule|Assis, bras tendus sur les côtés.|Le partenaire tire doucement tes bras vers l'arrière.|Tiens 10 à 20 secondes.
+Seated_Glute|Étirement fessier assis|Assis, une cheville sur le genou opposé.|Penche le buste vers l'avant.|Tiens puis change.
+Seated_Good_Mornings|Good morning assis|Assis sur une caisse dans le rack, barre sur le dos.|Penche le buste vers l'avant, dos plat.|Redresse-toi.
+Seated_Hamstring|Étirement ischio assis avec partenaire|Assis, jambes tendues.|Penche-toi en avant, le partenaire appuie doucement sur ton dos.|Tiens 10 à 20 secondes.
+Seated_Hamstring_and_Calf_Stretch|Étirement ischio et mollet à la sangle|Assis, jambes tendues, sangle autour d'un pied.|Tire le pied vers toi.|Tiens puis change.
+Seated_Head_Harness_Neck_Resistance|Renforcement du cou au harnais|Assis au bout d'un banc, harnais lesté sur la tête.|Monte la tête vers l'arrière.|Redescends lentement.
+Seated_Leg_Curl|Leg curl assis|Assis à la machine, mollets sur le boudin.|Ramène les talons sous le siège.|Reviens lentement.
+Seated_Leg_Tucks|Rapprochés assis|Assis sur un banc, jambes tendues, mains sur le banc.|Ramène les genoux vers la poitrine en avançant le buste.|Reviens.
+Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl|Curl poignet un bras pronation|Assis, avant-bras sur la cuisse, haltère paume vers le bas.|Monte le poignet.|Redescends puis change.
+Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl|Curl poignet un bras supination|Assis, avant-bras sur la cuisse, haltère paume vers le haut.|Enroule le poignet vers le haut.|Redescends puis change.
+Seated_One-arm_Cable_Pulley_Rows|Tirage horizontal un bras|Assis à la poulie basse, poignée dans une main.|Tire la poignée vers la hanche.|Reviens puis change.
+Seated_Overhead_Stretch|Étirement assis bras levés|Assis, plantes des pieds jointes.|Lève les bras au-dessus de la tête et étire-toi.|Tiens 10 à 20 secondes.
+Seated_Palm-Up_Barbell_Wrist_Curl|Curl poignets barre assis supination|Assis, avant-bras sur les cuisses, barre paumes vers le haut.|Enroule les poignets vers le haut.|Redescends lentement.
+Seated_Palms-Down_Barbell_Wrist_Curl|Curl poignets barre assis pronation|Assis, avant-bras sur les cuisses, barre paumes vers le bas.|Monte les poignets.|Redescends lentement.
+Seated_Side_Lateral_Raise|Élévations latérales assis|Assis au bout d'un banc, haltères le long du corps.|Monte les bras sur les côtés jusqu'à hauteur d'épaules.|Redescends lentement.
+Seated_Triceps_Press|Extension triceps assis à deux mains|Assis, haltère tenu à deux mains au-dessus de la tête.|Descends-le derrière la tête.|Tends les bras.
+Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl|Curl poignets à la poulie basse|Assis, avant-bras sur les cuisses, barre de la poulie paumes vers le haut.|Enroule les poignets.|Redescends lentement.
+See-Saw_Press_Alternating_Side_Press|Développé balançoire|Debout, haltères aux épaules.|Pousse un haltère vers le haut en penchant le buste de l'autre côté.|Alterne.
+Shadow_Boxing|Shadow boxing|En garde, mains devant le visage, genoux fléchis.|Enchaîne des combinaisons de coups dans le vide.|Déplace-toi et garde la garde haute.
+Shotgun_Row|Rowing fusil à la poulie|Poignée de la poulie basse dans une main, en fente.|Tire la poignée vers la hanche en tournant légèrement la paume.|Reviens puis change.
+Shoulder_Circles|Cercles d'épaules|Bras relâchés.|Fais rouler les épaules vers l'avant.|Puis vers l'arrière.
+Shoulder_Press_-_With_Bands|Développé épaules à l'élastique|Pieds sur l'élastique, poignées aux épaules.|Pousse au-dessus de la tête.|Redescends lentement.
+Shoulder_Raise|Haussement d'épaules|Bras relâchés le long du corps.|Monte les épaules vers les oreilles.|Redescends.
+Shoulder_Stretch|Étirement de l'épaule|Passe un bras tendu devant toi.|Tiens-le avec l'autre bras contre la poitrine.|Tiens puis change.
+Side-Lying_Floor_Stretch|Étirement allongé sur le côté|Allongé sur le côté, genou du dessous plié.|Tends le bras du dessus au-dessus de la tête.|Tiens puis change.
+Side_Bridge|Gainage latéral|Allongé sur le côté, avant-bras au sol, pieds superposés.|Monte les hanches pour aligner le corps.|Tiens puis change de côté.
+Side_Hop-Sprint|Saut latéral et sprint|De côté par rapport à un plot.|Saute par-dessus de côté plusieurs fois.|Enchaîne par un sprint.
+Side_Jackknife|Canif latéral|Allongé sur le côté, main derrière la tête.|Monte la jambe et le buste l'un vers l'autre.|Redescends puis change.
+Side_Lateral_Raise|Élévations latérales|Debout, haltères le long du corps, coudes légèrement fléchis.|Monte les bras sur les côtés jusqu'à hauteur d'épaules.|Redescends lentement.
+Side_Laterals_to_Front_Raise|Élévation latérale puis frontale|Debout, haltères le long du corps.|Monte les bras sur les côtés, ramène-les devant toi en haut.|Redescends devant et recommence.
+Side_Leg_Raises|Élévation latérale de jambe|Debout sur une jambe, tiens-toi à une chaise.|Lève l'autre jambe tendue sur le côté.|Reviens puis change.
+Side_Lying_Groin_Stretch|Étirement de l'aine sur le côté|Allongé sur le côté, genou du dessous plié.|Lève la jambe du dessus.|Tiens puis change.
+Side_Neck_Stretch|Étirement latéral du cou|Épaules relâchées.|Penche doucement la tête vers une épaule.|Tiens puis change.
+Side_Standing_Long_Jump|Saut en longueur latéral|Debout, position athlétique.|Saute le plus loin possible sur le côté.|Réceptionne-toi et recommence de l'autre côté.
+Side_To_Side_Chins|Traction de côté|Suspendu, prise large.|Tire-toi vers une main.|Redescends puis vers l'autre main.
+Side_Wrist_Pull|Étirement du poignet latéral|Bras croisé devant toi.|Tire doucement le poignet avec l'autre main.|Tiens puis change.
+Side_to_Side_Box_Shuffle|Pas chassés sur caisse|Un pied sur la caisse.|Saute pour changer de pied en passant au-dessus.|Enchaîne rapidement.
+Single-Arm_Cable_Crossover|Écarté un bras à la poulie|Poulie haute, poignée dans une main.|Ramène le bras devant toi en arc.|Reviens puis change.
+Single-Arm_Linear_Jammer|Landmine jammer un bras|Barre fixée au sol, extrémité à l'épaule.|Fléchis puis pousse la barre vers le haut d'un bras.|Redescends puis change.
+Single-Arm_Push-Up|Pompe un bras|En appui sur une main et les pieds écartés.|Descends la poitrine vers le sol.|Repousse puis change.
+Single-Cone_Sprint_Drill|Sprint autour d'un plot|À côté d'un plot.|Tourne autour en petits pas rapides.|Enchaîne par un sprint.
+Single-Leg_High_Box_Squat|Squat une jambe sur caisse haute|Debout sur une jambe devant la caisse.|Descends jusqu'à t'asseoir sur la caisse.|Remonte sur une jambe.
+Single-Leg_Hop_Progression|Sauts sur une jambe|Debout sur une jambe, plots devant toi.|Saute vers l'avant sur une jambe.|Enchaîne puis change.
+Single-Leg_Lateral_Hop|Saut latéral une jambe|Sur une jambe, de côté par rapport à un plot.|Saute par-dessus de côté.|Enchaîne puis change.
+Single-Leg_Leg_Extension|Leg extension une jambe|Assis à la machine, une cheville sous le boudin.|Tends la jambe.|Redescends puis change.
+Single-Leg_Stride_Jump|Saut en foulée une jambe|Un pied sur une caisse.|Pousse sur ce pied et saute le plus haut possible.|Réceptionne-toi et recommence.
+Single_Dumbbell_Raise|Élévation d'un haltère|Pieds écartés, haltère tenu à deux mains par la tête.|Monte-le bras tendus devant toi.|Redescends lentement.
+Single_Leg_Butt_Kick|Talon-fesse une jambe|Debout sur une jambe, genou levé.|Saute en ramenant le talon vers les fesses.|Enchaîne puis change.
+Single_Leg_Glute_Bridge|Pont fessier une jambe|Sur le dos, un genou ramené vers la poitrine.|Monte les hanches en poussant sur l'autre pied.|Redescends puis change.
+Single_Leg_Push-off|Poussée une jambe sur caisse|Un pied sur la caisse.|Pousse sur ce pied pour sauter.|Réceptionne-toi et recommence.
+Sit-Up|Relevé de buste|Sur le dos, pieds calés, mains derrière la tête.|Relève le buste jusqu'aux genoux.|Redescends lentement.
+Sit_Squats|Squat assis|Debout, pieds largeur d'épaules.|Descends comme pour t'asseoir.|Remonte.
+Skating|Roller|Équipé de rollers et de protections.|Patine à un rythme régulier.|Continue sur la durée voulue.
+Sled_Drag_-_Harness|Traîneau au harnais|Harnais attaché au traîneau chargé.|Avance en tirant le traîneau.|Continue sur la distance voulue.
+Sled_Overhead_Backward_Walk|Traîneau bras tendus en marche arrière|Face au traîneau, poignées au-dessus de la tête.|Recule en gardant les bras tendus.|Continue sur la distance voulue.
+Sled_Overhead_Triceps_Extension|Extension triceps au traîneau|Dos au traîneau, poignées derrière la tête.|Tends les bras vers l'avant et avance.|Enchaîne.
+Sled_Push|Poussée de traîneau|Mains sur les poignées, corps incliné, bras tendus.|Pousse le traîneau à petits pas puissants.|Continue sur la distance voulue.
+Sled_Reverse_Flye|Oiseau au traîneau|Face au traîneau, poignées en main.|Écarte les bras en reculant.|Enchaîne.
+Sled_Row|Rowing au traîneau|Face au traîneau, poignées en main.|Tire les poignées vers toi en reculant.|Enchaîne.
+Sledgehammer_Swings|Frappes de masse sur pneu|Debout devant un pneu, masse en main.|Monte la masse au-dessus de la tête et frappe le pneu.|Alterne les côtés.
+Smith_Incline_Shoulder_Raise|Élévation d'épaules inclinée à la Smith|Allongé sur un banc incliné sous la Smith, bras tendus.|Pousse les épaules vers le haut.|Redescends.
+Smith_Machine_Behind_the_Back_Shrug|Haussement d'épaules derrière à la Smith|Barre derrière toi à hauteur des cuisses.|Monte les épaules vers les oreilles.|Redescends.
+Smith_Machine_Bench_Press|Développé couché à la Smith|Allongé sous la Smith, barre au-dessus de la poitrine.|Descends la barre vers la poitrine.|Pousse vers le haut.
+Smith_Machine_Bent_Over_Row|Rowing à la Smith|Barre sous les genoux, buste penché, dos plat.|Tire la barre vers le ventre.|Redescends lentement.
+Smith_Machine_Calf_Raise|Mollets debout à la Smith|Avant des pieds sur une cale, barre sur le dos.|Monte sur la pointe des pieds.|Redescends lentement.
+Smith_Machine_Close-Grip_Bench_Press|Développé serré à la Smith|Allongé, prise serrée.|Descends la barre, coudes près du corps.|Pousse vers le haut.
+Smith_Machine_Decline_Press|Développé décliné à la Smith|Allongé sur un banc décliné sous la barre.|Descends la barre vers le bas de la poitrine.|Pousse vers le haut.
+Smith_Machine_Hang_Power_Clean|Épaulé suspendu à la Smith|Barre à hauteur des genoux.|Tire de façon explosive jusqu'aux épaules.|Redescends.
+Smith_Machine_Hip_Raise|Relevé de bassin à la Smith|Allongé, pieds sous la barre.|Monte le bassin pour pousser la barre.|Redescends lentement.
+Smith_Machine_Incline_Bench_Press|Développé incliné à la Smith|Allongé sur un banc incliné sous la barre.|Descends la barre vers le haut de la poitrine.|Pousse vers le haut.
+Smith_Machine_Leg_Press|Presse à la Smith|Allongé sous la barre, pieds dessus.|Pousse la barre avec les pieds.|Redescends lentement.
+Smith_Machine_One-Arm_Upright_Row|Tirage menton un bras à la Smith|Barre à hauteur des cuisses, une main.|Tire la barre vers le menton, coude haut.|Redescends puis change.
+Smith_Machine_Overhead_Shoulder_Press|Développé épaules à la Smith|Assis sous la barre, à hauteur d'épaules.|Pousse au-dessus de la tête.|Redescends lentement.
+Smith_Machine_Pistol_Squat|Squat pistol à la Smith|Barre sur le dos, une jambe tendue devant.|Descends sur une jambe.|Remonte puis change.

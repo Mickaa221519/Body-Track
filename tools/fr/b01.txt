@@ -1,0 +1,80 @@
+Bent_Over_Barbell_Row|Rowing barre buste penché|Barre en pronation, genoux légèrement fléchis, buste penché presque à l'horizontale, dos plat.|Tire la barre vers le bas du ventre en serrant les omoplates.|Redescends lentement bras tendus.
+Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench|Oiseau haltères front sur banc|Debout, buste penché, front posé sur un banc incliné, un haltère dans chaque main.|Écarte les bras sur les côtés, coudes légèrement fléchis.|Redescends lentement.
+Bent_Over_Low-Pulley_Side_Lateral|Oiseau à la poulie basse un bras|Buste penché, poignée de la poulie basse tenue dans une main.|Lève le bras sur le côté jusqu'à hauteur d'épaule.|Redescends lentement puis change de bras.
+Bent_Over_One-Arm_Long_Bar_Row|Rowing T-bar un bras|Barre calée dans un coin, disques à l'autre bout, buste penché, une main près des disques.|Tire l'extrémité de la barre vers la hanche.|Redescends lentement et change de bras.
+Bent_Over_Two-Arm_Long_Bar_Row|Rowing T-bar deux bras|Barre calée dans un coin, debout au-dessus, mains juste sous les disques, buste penché.|Tire la barre vers la poitrine en serrant les omoplates.|Redescends lentement.
+Bent_Over_Two-Dumbbell_Row|Rowing haltères buste penché|Un haltère dans chaque main, buste penché, dos plat, paumes vers toi.|Tire les haltères vers les hanches, coudes près du corps.|Redescends lentement.
+Bent_Over_Two-Dumbbell_Row_With_Palms_In|Rowing haltères prise neutre|Buste penché, dos plat, haltères tenus paumes face à face.|Tire les haltères vers les hanches.|Redescends lentement.
+Bent_Press|Bent press kettlebell|Kettlebell à l'épaule.|Penche le buste de côté sous la kettlebell en tendant le bras.|Redresse-toi avec le bras verrouillé au-dessus de la tête.
+Bicycling|Vélo|Règle la selle à ta hauteur.|Pédale à un rythme régulier.|Ajuste l'intensité selon ton objectif.
+Bicycling_Stationary|Vélo d'appartement|Règle la selle à ta hauteur et choisis un programme.|Pédale à un rythme régulier.|Ajuste la résistance selon ton objectif.
+Board_Press|Board press|Allongé au développé couché, planches posées sur la poitrine (tenues par un partenaire).|Descends la barre jusqu'aux planches.|Pousse fort vers le haut.
+Body-Up|Body-up|En gainage sur les avant-bras.|Pousse sur les mains pour passer en position de pompe, en gardant le corps droit.|Redescends sur les avant-bras.
+Body_Tricep_Press|Extension triceps au poids du corps|Barre à hauteur de poitrine dans un rack, mains dessus, pieds reculés, corps incliné.|Plie les coudes pour amener la tête sous la barre.|Tends les bras pour revenir.
+Bodyweight_Flyes|Écartés au poids du corps|En position de pompe, mains sur deux barres EZ qui roulent.|Écarte lentement les barres sur les côtés.|Ramène-les en contractant les pectoraux.
+Bodyweight_Mid_Row|Rowing suspendu|Suspendu à une barre basse, corps incliné, bras tendus.|Tire la poitrine vers la barre en serrant les omoplates.|Redescends lentement.
+Bodyweight_Squat|Squat au poids du corps|Debout, pieds largeur d'épaules, mains derrière la tête ou devant toi.|Descends en poussant les hanches en arrière jusqu'à cuisses parallèles au sol.|Remonte en poussant dans les talons.
+Bodyweight_Walking_Lunge|Fentes marchées|Debout, mains sur les hanches.|Fais un grand pas en avant et descends jusqu'à ce que le genou arrière frôle le sol.|Enchaîne avec l'autre jambe en avançant.
+Bosu_Ball_Cable_Crunch_With_Side_Bends|Crunch à la poulie sur Bosu|Allongé sur un Bosu, poignées des poulies basses en main.|Enroule le buste vers l'avant.|Ajoute une flexion latérale de chaque côté puis reviens.
+Bottoms-Up_Clean_From_The_Hang_Position|Épaulé kettlebell à l'envers|Debout, kettlebell dans une main.|Balance-la en arrière puis remonte-la, fond vers le haut, à hauteur d'épaule.|Garde-la stable en serrant fort la poignée, puis redescends.
+Bottoms_Up|Relevé de bassin|Allongé sur le dos, jambes tendues, bras le long du corps.|Monte les jambes à la verticale puis décolle le bassin vers le plafond.|Redescends lentement.
+Box_Jump_Multiple_Response|Sauts sur caisse enchaînés|Debout face à la caisse, à environ une longueur de bras.|Saute sur la caisse en balançant les bras, réception souple.|Redescends et enchaîne les sauts.
+Box_Skip|Bonds sur caisses|Plusieurs caisses alignées, face à la première.|Bondis sur une jambe vers la caisse et monte dessus.|Redescends et enchaîne vers la suivante.
+Box_Squat|Box squat|Barre sur le dos, caisse derrière toi à la hauteur voulue.|Descends en poussant les hanches en arrière jusqu'à t'asseoir sur la caisse.|Remonte de façon explosive.
+Box_Squat_with_Bands|Box squat avec élastiques|Élastiques fixés à la barre et au rack, caisse derrière toi.|Descends jusqu'à t'asseoir sur la caisse.|Remonte de façon explosive contre les élastiques.
+Box_Squat_with_Chains|Box squat avec chaînes|Chaînes sur la barre, caisse derrière toi.|Descends jusqu'à t'asseoir sur la caisse.|Remonte de façon explosive.
+Brachialis-SMR|Auto-massage du brachial|Allongé sur le côté, le haut du bras sur le rouleau.|Roule lentement du coude à l'épaule.|Insiste sur les zones sensibles.
+Bradford_Rocky_Presses|Développé Bradford|Assis, barre à hauteur d'épaules devant.|Pousse la barre juste au-dessus de la tête puis descends-la derrière la nuque.|Repasse au-dessus de la tête et redescends devant.
+Burpees|Burpees|Debout, accroupis-toi et pose les mains au sol.|Lance les pieds en arrière en position de pompe, puis ramène-les.|Saute en l'air en levant les bras.
+Butt-Ups|Relevés de fessiers|En gainage sur les avant-bras.|Monte les fesses vers le plafond.|Redescends en position de gainage.
+Butt_Lift_Bridge|Pont fessier|Sur le dos, genoux fléchis, pieds au sol, bras le long du corps.|Monte les hanches en contractant les fessiers.|Redescends lentement.
+Butterfly|Butterfly (pec deck)|Assis à la machine, dos plaqué, poignées en main.|Ramène les bras devant toi en contractant les pectoraux.|Reviens lentement.
+Cable_Chest_Press|Développé poitrine à la poulie|Assis, poignées en main, bras à 45° du buste.|Pousse les poignées vers l'avant jusqu'à bras tendus.|Reviens lentement.
+Cable_Crossover|Écartés à la poulie vis-à-vis|Poulies hautes, une poignée dans chaque main, un pied devant.|Ramène les mains devant toi en arc de cercle.|Reviens lentement en ouvrant les bras.
+Cable_Crunch|Crunch à la poulie haute|À genoux sous la poulie haute, corde tenue près du visage.|Enroule le buste vers le sol en contractant les abdos.|Reviens lentement.
+Cable_Deadlifts|Soulevé de terre aux poulies|Poulies basses, debout entre elles, une poignée dans chaque main.|Redresse-toi en poussant avec les hanches, dos plat.|Redescends lentement.
+Cable_Hammer_Curls_-_Rope_Attachment|Curl marteau à la corde|Face à la poulie basse, corde tenue paumes face à face.|Monte les mains vers les épaules, coudes fixes.|Redescends lentement.
+Cable_Hip_Adduction|Adduction de hanche à la poulie|Sangle à la cheville côté poulie basse.|Ramène la jambe vers l'intérieur devant l'autre.|Reviens lentement et change de jambe.
+Cable_Incline_Pushdown|Extension triceps inclinée à la poulie|Allongé sur un banc incliné dos à la poulie haute, barre en main.|Pousse la barre vers les cuisses en tendant les bras.|Reviens lentement.
+Cable_Incline_Triceps_Extension|Extension triceps sur banc incliné|Allongé sur un banc incliné dos à la poulie haute, barre derrière la tête.|Tends les bras au-dessus de toi, coudes fixes.|Reviens lentement.
+Cable_Internal_Rotation|Rotation interne à la poulie|Assis de côté près de la poulie basse, coude à 90° contre le corps.|Ramène la main vers le ventre en tournant l'avant-bras.|Reviens lentement.
+Cable_Iron_Cross|Croix de fer à la poulie|Poulies hautes, une poignée dans chaque main, bras écartés.|Abaisse les bras devant toi en arc de cercle.|Reviens lentement.
+Cable_Judo_Flip|Projection de judo à la poulie|De côté par rapport à la poulie basse, corde en main.|Tire la corde en diagonale par-dessus l'épaule opposée en tournant le buste.|Reviens lentement.
+Cable_Lying_Triceps_Extension|Extension triceps allongé à la poulie|Allongé sur un banc, barre de la poulie basse tenue au-dessus du front.|Tends les bras vers le plafond, coudes fixes.|Reviens lentement.
+Cable_One_Arm_Tricep_Extension|Extension triceps un bras à la poulie|Poignée de la poulie haute en supination.|Pousse vers le bas jusqu'à bras tendu, coude collé.|Reviens lentement puis change de bras.
+Cable_Preacher_Curl|Curl pupitre à la poulie|Assis au pupitre devant la poulie basse, barre en main.|Monte la barre en pliant les coudes.|Redescends lentement.
+Cable_Rear_Delt_Fly|Oiseau à la poulie vis-à-vis|Poulies hautes, poignées croisées devant toi.|Écarte les bras vers l'arrière en serrant les omoplates.|Reviens lentement.
+Cable_Reverse_Crunch|Crunch inversé à la poulie|Sangles aux chevilles reliées à la poulie basse, allongé sur le dos.|Ramène les genoux vers la poitrine en décollant le bassin.|Reviens lentement.
+Cable_Rope_Overhead_Triceps_Extension|Extension triceps au-dessus de la tête à la corde|Dos à la poulie, corde tenue derrière la tête, coudes pliés.|Tends les bras vers l'avant et le haut.|Reviens lentement.
+Cable_Rope_Rear-Delt_Rows|Rowing arrière d'épaule à la corde|Assis au tirage horizontal, corde en main.|Tire la corde vers le visage en écartant les coudes.|Reviens lentement.
+Cable_Russian_Twists|Rotations russes à la poulie|Allongé sur un swiss-ball, perpendiculaire à la poulie, poignée bras tendus.|Tourne le buste pour amener la poignée de l'autre côté.|Reviens lentement.
+Cable_Seated_Crunch|Crunch assis à la poulie|Assis dos à la poulie haute, corde tenue près des épaules.|Enroule le buste vers l'avant.|Reviens lentement.
+Cable_Seated_Lateral_Raise|Élévations latérales assis aux poulies|Assis entre deux poulies basses, poignées croisées.|Lève les bras sur les côtés jusqu'à hauteur d'épaules.|Redescends lentement.
+Cable_Shoulder_Press|Développé épaules aux poulies|Entre deux poulies basses, poignées à hauteur d'épaules.|Pousse les poignées vers le haut jusqu'à bras tendus.|Redescends lentement.
+Cable_Shrugs|Haussement d'épaules à la poulie|Barre de la poulie basse tenue devant les cuisses.|Monte les épaules vers les oreilles.|Redescends lentement.
+Cable_Wrist_Curl|Curl poignets à la poulie|Assis, avant-bras sur les cuisses, barre de la poulie basse en supination.|Enroule les poignets vers le haut.|Redescends lentement.
+Calf-Machine_Shoulder_Shrug|Haussement d'épaules à la machine à mollets|Sous les épaulières de la machine à mollets, jambes tendues.|Monte les épaules vers les oreilles.|Redescends lentement.
+Calf_Press|Presse à mollets|Assis à la machine, avant des pieds sur la plateforme, jambes presque tendues.|Pousse avec la pointe des pieds le plus loin possible.|Reviens lentement en étirant les mollets.
+Calf_Press_On_The_Leg_Press_Machine|Mollets à la presse|Assis à la presse, avant des pieds au bas de la plateforme, jambes tendues.|Pousse la plateforme avec la pointe des pieds.|Reviens lentement en étirant les mollets.
+Calf_Raise_On_A_Dumbbell|Mollets sur haltère|Tiens-toi à un support, pied posé sur la poignée d'un haltère.|Monte sur la pointe du pied.|Redescends lentement.
+Calf_Raises_-_With_Bands|Mollets à l'élastique|Élastique sous la pointe des pieds, poignées aux épaules.|Monte sur la pointe des pieds.|Redescends lentement.
+Calf_Stretch_Elbows_Against_Wall|Étirement mollets coudes au mur|Face au mur, avant-bras appuyés dessus, pieds reculés.|Garde les talons au sol et penche-toi vers le mur.|Tiens 10 à 20 secondes.
+Calf_Stretch_Hands_Against_Wall|Étirement mollets mains au mur|Face au mur, un pied devant, mains au mur.|Penche-toi en gardant le talon arrière au sol.|Tiens 10 à 20 secondes puis change.
+Calves-SMR|Auto-massage des mollets|Assis, mollet posé sur le rouleau.|Roule lentement de la cheville au genou.|Insiste sur les zones sensibles.
+Car_Deadlift|Soulevé de terre de voiture|Debout entre les poignées de l'appareil.|Plie hanches et genoux, saisis les poignées, dos plat.|Redresse-toi en poussant dans le sol.
+Car_Drivers|Volant au disque|Debout, disque tenu à deux mains devant toi, bras tendus.|Tourne le disque comme un volant d'un côté.|Tourne de l'autre côté.
+Carioca_Quick_Step|Pas chassés carioca|Debout, position athlétique.|Croise un pied devant puis derrière l'autre en te déplaçant latéralement.|Enchaîne rapidement puis change de sens.
+Cat_Stretch|Étirement du chat|À quatre pattes.|Rentre le ventre et arrondis le dos vers le plafond.|Tiens quelques secondes puis relâche.
+Catch_and_Overhead_Throw|Réception et lancer au-dessus de la tête|Face à un mur ou un partenaire, médecine-ball derrière la tête.|Lance le ballon devant toi de toutes tes forces.|Rattrape-le et recommence.
+Chain_Handle_Extension|Extension triceps aux chaînes|Allongé sur un banc, poignées reliées à des chaînes.|Tends les bras vers le plafond.|Reviens lentement.
+Chain_Press|Développé aux chaînes|Allongé sur un banc, poignées reliées à des chaînes.|Pousse vers le haut jusqu'à bras tendus.|Redescends lentement.
+Chair_Leg_Extended_Stretch|Étirement jambe tendue sur chaise|Assis sur une chaise, mains sur les côtés du siège.|Tends une jambe devant toi en ramenant la pointe du pied.|Tiens puis change de jambe.
+Chair_Lower_Back_Stretch|Étirement du bas du dos sur chaise|Assis droit sur une chaise.|Penche-toi sur un côté en passant le bras au-dessus de la tête.|Tiens puis change de côté.
+Chair_Squat|Squat à la machine|Règle la barre à ta hauteur et place-toi dessous.|Descends en pliant les genoux.|Remonte en poussant dans les talons.
+Chair_Upper_Body_Stretch|Étirement du haut du corps sur chaise|Assis au bord d'une chaise, mains sur le dossier derrière toi.|Tends les bras et avance la poitrine.|Tiens 10 à 20 secondes.
+Chest_And_Front_Of_Shoulder_Stretch|Étirement pectoraux et épaules|Debout, bâton tenu à deux mains, prise large.|Passe le bâton derrière toi bras tendus.|Tiens 10 à 20 secondes.
+Chest_Push_from_3_point_stance|Poussée poitrine en appui trois points|Accroupi, une main au sol, médecine-ball contre la poitrine.|Explose vers l'avant en poussant le ballon.|Récupère et recommence.
+Chest_Push_multiple_response|Passes poitrine enchaînées|À genoux face à un mur, ballon contre la poitrine.|Lance le ballon vers le mur de façon explosive.|Rattrape-le et enchaîne.
+Chest_Push_single_response|Passe poitrine|À genoux, ballon contre la poitrine.|Lance le ballon vers l'avant de façon explosive.|Récupère et recommence.
+Chest_Push_with_Run_Release|Passe poitrine avec départ en course|Position athlétique, ballon près des jambes.|Lance le ballon vers l'avant en explosant.|Enchaîne directement par une course.
+Chest_Stretch_on_Stability_Ball|Étirement pectoraux sur swiss-ball|À genoux à côté du ballon, coude posé dessus.|Laisse descendre la poitrine vers le sol.|Tiens puis change de côté.

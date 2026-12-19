@@ -1,0 +1,7 @@
+Wrist_Circles|Cercles de poignets|Debout, bras écartés sur les côtés.|Fais des cercles avec les poignets.|Change de sens.
+Wrist_Roller|Rouleau à poignets|Debout, rouleau tenu bras tendus devant toi.|Enroule la corde en tournant les poignets pour monter le poids.|Déroule lentement pour le redescendre.
+Wrist_Rotations_with_Straight_Bar|Rotations de poignets à la barre|Barre tenue paumes vers le bas, bras tendus devant.|Fais tourner les poignets vers le haut puis vers le bas.|Enchaîne.
+Yoke_Walk|Marche au joug|Joug chargé sur le haut du dos.|Redresse-toi et marche à petits pas.|Continue sur la distance voulue.
+Zercher_Squats|Squat Zercher|Barre tenue au creux des coudes contre le buste.|Descends en squat, buste droit.|Remonte.
+Zottman_Curl|Curl Zottman|Debout, haltères paumes vers l'avant.|Monte en supination puis tourne les paumes vers le bas en haut.|Redescends lentement en pronation.
+Zottman_Preacher_Curl|Curl Zottman au pupitre|Bras sur le pupitre, haltères en supination.|Monte, tourne les paumes vers le bas en haut.|Redescends en pronation.
