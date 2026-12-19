@@ -1,0 +1,164 @@
+// Repas du jour (table Ciqual), repas habituels, totaux, remarques ; widgets créatine et eau.
+import { h, esc, toast, sheet, fmt, pct, fmtDate, confirmBox } from '../ui.js';
+import { addDays, parseDay, remarks, sumNutrients } from '../calc.js';
+import { put, del, all, uid } from '../store.js';
+import { loadFoods, searchFoods, norm } from '../data.js';
+import { today, getDay, saveDay, mealsOf, targetsFor, recentDays, sessionsOf } from '../state.js';
+
+const SLOTS = [['petitdej', 'Petit-déjeuner'], ['dejeuner', 'Déjeuner'], ['collation', 'Collation'], ['diner', 'Dîner']];
+// Portions usuelles (mot-clé dans le nom normalisé → grammes)
+const PORTIONS = [['oeuf', 50, '1 œuf'], ['banane', 120, '1 banane'], ['pomme', 150, '1 pomme'], ['pain', 35, '1 tranche'],
+  ['yaourt', 125, '1 pot'], ['skyr', 150, '1 pot'], ['fromage blanc', 100, '1 portion'], ['lait', 250, '1 verre'], ['thon', 112, '1 boîte']];
+
+let day = null;
+
+export async function render(root) {
+  day = today();
+  const el = h('<div></div>');
+  root.append(el);
+  await draw(el);
+}
+
+function slotFor(date = new Date()) {
+  const hr = date.getHours();
+  return hr < 11 ? 'petitdej' : hr < 15 ? 'dejeuner' : hr < 18 ? 'collation' : 'diner';
+}
+
+async function draw(el) {
+  const [meals, t, d] = await Promise.all([mealsOf(day), targetsFor(day), getDay(day)]);
+  const tot = sumNutrients(meals);
+  const isToday = day === today();
+  const label = isToday ? "Aujourd'hui" : day === addDays(today(), -1) ? 'Hier' : fmtDate(parseDay(day));
+  const macro = (name, v, tg, unit) => `<div><div class="row"><span class="grow">${name}</span><b class="num">${fmt(v)}</b><span class="mute">&nbsp;/ ${tg ? fmt(tg) : '–'} ${unit}</span></div><div class="bar${tg && v >= tg * 0.95 ? ' ok' : ''}"><i style="width:${pct(v, tg)}%"></i></div></div>`;
+  let rem = [];
+  if (isToday && t) {
+    const trained = (await sessionsOf(day)).length > 0;
+    rem = remarks({ totals: tot, targets: t, hour: new Date().getHours(), trainedToday: trained, recentDays: await recentDays(day), creatineTaken: d.creatine > 0 });
+  }
+  el.innerHTML = `
+    <div class="row"><button class="ghost" id="prev" aria-label="Jour précédent">‹</button><h1 class="grow" style="text-align:center;margin:8px 0">${esc(label)}</h1><button class="ghost" id="next" aria-label="Jour suivant" ${isToday ? 'disabled' : ''}>›</button></div>
+    <div class="card">
+      <div class="row" style="align-items:flex-end;margin-bottom:10px"><div class="grow"><div class="big num">${fmt(tot.kcal)}</div><small>kcal sur ${t ? fmt(t.kcal) : '–'}</small></div>
+      ${t ? `<div style="text-align:right"><b class="num">${fmt(Math.max(0, t.kcal - tot.kcal))}</b><br><small>restantes</small></div>` : ''}</div>
+      <div class="bar" style="margin-bottom:14px"><i style="width:${pct(tot.kcal, t?.kcal)}%"></i></div>
+      <div style="display:grid;gap:10px">${macro('Protéines', tot.protein, t?.protein, 'g')}${macro('Glucides', tot.carbs, t?.carbs, 'g')}${macro('Lipides', tot.fat, t?.fat, 'g')}</div>
+      ${t ? '' : '<p class="mute" style="margin-top:10px">Complète ton <a href="#profil">profil</a> pour avoir tes objectifs.</p>'}
+    </div>
+    ${rem.map(r => `<div class="remark">${esc(r)}</div>`).join('')}
+    <div id="widgets" class="grid2"></div>
+    ${SLOTS.map(([k, name]) => {
+      const items = meals.filter(m => m.slot === k);
+      const s = sumNutrients(items);
+      return `<div class="card"><div class="row"><h3 class="grow">${name}</h3><small class="num">${items.length ? `${fmt(s.kcal)} kcal · ${fmt(s.protein)} g prot.` : ''}</small></div>
+        <ul class="list">${items.map(m => `<li><div class="grow"><div>${esc(m.nom)}</div><small class="num">${fmt(m.grams)} g · ${fmt(m.grams * m.kcal100 / 100)} kcal · ${fmt(m.grams * m.prot100 / 100, 1)} g prot.</small></div><button class="ghost small" data-edit="${m.id}" aria-label="Modifier">✎</button></li>`).join('')}</ul>
+        <div class="row" style="margin-top:6px"><button class="small grow" data-add="${k}">+ Ajouter</button>${items.length ? `<button class="small ghost" data-fav="${k}">★ Enregistrer</button>` : ''}</div></div>`;
+    }).join('')}`;
+  el.querySelector('#prev').onclick = () => { day = addDays(day, -1); draw(el); };
+  el.querySelector('#next').onclick = () => { if (!isToday) { day = addDays(day, 1); draw(el); } };
+  const w = el.querySelector('#widgets');
+  w.append(creatineWidget(d, t, () => draw(el)), waterWidget(d, t, () => draw(el)));
+  el.querySelectorAll('[data-add]').forEach(b => b.onclick = () => addSheet(b.dataset.add, () => draw(el)));
+  el.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editSheet(meals.find(m => m.id === b.dataset.edit), () => draw(el)));
+  el.querySelectorAll('[data-fav]').forEach(b => b.onclick = () => saveFav(meals.filter(m => m.slot === b.dataset.fav), SLOTS.find(s => s[0] === b.dataset.fav)[1]));
+}
+
+// ---------- Créatine et eau (réutilisés sur l'accueil) ----------
+export function creatineWidget(d, t, onChange) {
+  const dose = t?.creatine || 5;
+  const el = h(`<div class="card" style="margin:0"><div class="row"><h3 class="grow">Créatine</h3><input type="checkbox" id="cr" aria-label="Créatine prise" ${d.creatine > 0 ? 'checked' : ''}></div>
+    <div class="row"><input id="crg" type="number" inputmode="decimal" step="0.5" min="0" value="${d.creatine || dose}" style="width:80px" aria-label="Quantité de créatine en grammes"><span class="mute">g</span></div></div>`);
+  const cb = el.querySelector('#cr'), g = el.querySelector('#crg');
+  const save = async () => { d.creatine = cb.checked ? (+g.value || dose) : 0; await saveDay(d); onChange?.(); };
+  cb.onchange = save;
+  g.onchange = () => { if (+g.value > 0) cb.checked = true; save(); };
+  return el;
+}
+
+export function waterWidget(d, t, onChange) {
+  const tg = t?.water || 0;
+  const el = h(`<div class="card" style="margin:0"><div class="row"><h3 class="grow">Eau</h3><small class="num">${fmt(d.water / 1000, 2)} / ${tg ? fmt(tg / 1000, 1) : '–'} L</small></div>
+    <div class="bar${tg && d.water >= tg ? ' ok' : ''}" style="margin:6px 0 10px"><i style="width:${pct(d.water, tg)}%"></i></div>
+    <div class="row"><button class="small grow" style="padding:6px 4px" data-ml="250">+25cl</button><button class="small grow" style="padding:6px 4px" data-ml="500">+50cl</button><button class="small ghost" data-ml="-250" aria-label="Retirer 25 cl">−</button></div></div>`);
+  el.querySelectorAll('[data-ml]').forEach(b => b.onclick = async () => {
+    d.water = Math.max(0, (d.water || 0) + +b.dataset.ml); await saveDay(d); onChange?.();
+  });
+  return el;
+}
+
+// ---------- Ajout d'aliments ----------
+function portionsFor(food) {
+  const n = norm(food.nom);
+  const out = [[100, '100 g']];
+  for (const [kw, g, lbl] of PORTIONS) if (n.startsWith(kw) || n.includes(' ' + kw)) { out.unshift([g, lbl]); break; }
+  return out;
+}
+
+async function addSheet(slot, done) {
+  const foods = await loadFoods();
+  const favs = await all('favMeals');
+  const el = h(`<div><h2 style="margin-top:0">Ajouter — ${esc(SLOTS.find(s => s[0] === slot)[1])}</h2>
+    <input id="q" type="search" placeholder="Rechercher un aliment (riz, œuf, poulet…)" autocomplete="off">
+    <div id="favs"></div><ul class="list" id="res"></ul></div>`);
+  const close = sheet(el);
+  const q = el.querySelector('#q'), res = el.querySelector('#res'), fv = el.querySelector('#favs');
+  fv.innerHTML = favs.length ? `<h3 style="margin-top:14px">Repas habituels</h3><ul class="list">${favs.map(f => `<li><button class="item" data-fav="${f.id}"><div><div>★ ${esc(f.nom)}</div><small class="num">${fmt(sumNutrients(f.items).kcal)} kcal · ${fmt(sumNutrients(f.items).protein)} g prot.</small></div></button><button class="ghost small" data-delfav="${f.id}" aria-label="Supprimer">✕</button></li>`).join('')}</ul>` : '';
+  fv.querySelectorAll('[data-fav]').forEach(b => b.onclick = async () => {
+    const f = favs.find(x => x.id === b.dataset.fav);
+    const t0 = Date.now();
+    for (const [i, it] of f.items.entries()) await put('meals', { ...it, id: uid(), day, slot, t: t0 + i });
+    toast(`${f.nom} ajouté`); close(); done();
+  });
+  fv.querySelectorAll('[data-delfav]').forEach(b => b.onclick = async () => {
+    if (await confirmBox('Supprimer ce repas habituel ?', 'Supprimer', true)) { await del('favMeals', b.dataset.delfav); close(); addSheet(slot, done); }
+  });
+  q.oninput = () => {
+    const hits = searchFoods(foods, q.value, 40);
+    fv.classList.toggle('hidden', !!q.value.trim());
+    res.innerHTML = hits.map(f => `<li><button class="item" data-id="${f.id}"><div><div>${esc(f.nom)}</div><small class="num">${f.kcal} kcal · ${fmt(f.p, 1)} g prot. / 100 g</small></div></button></li>`).join('')
+      || (q.value.trim() ? '<li class="empty">Aucun aliment trouvé. Essaie un autre mot.</li>' : '');
+    res.querySelectorAll('[data-id]').forEach(b => b.onclick = () => qtySheet(foods.find(f => f.id === +b.dataset.id), slot, () => { close(); done(); }));
+  };
+}
+
+function qtySheet(food, slot, done, existing) {
+  const ports = portionsFor(food);
+  const el = h(`<div><h2 style="margin-top:0">${esc(food.nom)}</h2>
+    <p class="mute num">Pour 100 g : ${fmt(food.kcal100 ?? food.kcal)} kcal · ${fmt(food.prot100 ?? food.p, 1)} g prot. · ${fmt(food.carb100 ?? food.g, 1)} g gluc. · ${fmt(food.fat100 ?? food.l, 1)} g lip.</p>
+    <div class="field"><label for="gr">Quantité (g)</label><input id="gr" type="number" inputmode="decimal" min="1" value="${existing?.grams ?? ports[0][0]}"></div>
+    <div class="chips" style="margin-bottom:12px">${ports.map(([g, l]) => `<button type="button" data-g="${g}">${esc(l)}</button>`).join('')}</div>
+    <p id="pv" class="num"></p>
+    <div class="grid2">${existing ? '<button class="danger" id="rm">Supprimer</button>' : '<span></span>'}<button class="primary" id="ok">${existing ? 'Enregistrer' : 'Ajouter'}</button></div></div>`);
+  const close = sheet(el);
+  const gr = el.querySelector('#gr'), pv = el.querySelector('#pv');
+  const k = food.kcal100 ?? food.kcal, p = food.prot100 ?? food.p;
+  const upd = () => { const g = +gr.value || 0; pv.textContent = `${fmt(g * k / 100)} kcal · ${fmt(g * p / 100, 1)} g de protéines`; };
+  gr.oninput = upd; upd();
+  el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { gr.value = b.dataset.g; upd(); });
+  el.querySelector('#ok').onclick = async () => {
+    const g = +gr.value;
+    if (!(g > 0)) { toast('Indique une quantité'); return; }
+    const row = existing ? { ...existing, grams: g } : {
+      id: uid(), day, slot, t: Date.now(), foodId: food.id, nom: food.nom, grams: g,
+      kcal100: food.kcal, prot100: food.p, carb100: food.g, fat100: food.l,
+    };
+    await put('meals', row); close(); done();
+  };
+  el.querySelector('#rm')?.addEventListener('click', async () => { await del('meals', existing.id); close(); done(); });
+}
+
+function editSheet(meal, done) { qtySheet(meal, meal.slot, done, meal); }
+
+async function saveFav(items, slotName) {
+  const el = h(`<div><h2 style="margin-top:0">Enregistrer comme repas habituel</h2>
+    <div class="field"><label for="fn">Nom</label><input id="fn" value="${esc(slotName)} habituel"></div>
+    <p class="mute">${items.map(i => esc(i.nom) + ' (' + fmt(i.grams) + ' g)').join(', ')}</p>
+    <button class="primary block" id="ok">Enregistrer</button></div>`);
+  const close = sheet(el);
+  el.querySelector('#ok').onclick = async () => {
+    const nom = el.querySelector('#fn').value.trim() || slotName;
+    await put('favMeals', { id: uid(), nom, items: items.map(({ foodId, nom, grams, kcal100, prot100, carb100, fat100 }) => ({ foodId, nom, grams, kcal100, prot100, carb100, fat100 })) });
+    toast('Repas habituel enregistré'); close();
+  };
+}
+
+export { slotFor };

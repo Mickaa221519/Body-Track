@@ -55,3 +55,41 @@ export const ICON = {
   body: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><path d="M5 10h14M12 10v5M12 15l-4 6M12 15l4 6"/></svg>',
   user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
 };
+
+// Courbe simple dessinée à la largeur du conteneur. pts = [{label, y}]
+export function lineChart(container, pts, unit = '') {
+  const draw = () => {
+    const W = container.clientWidth || 320, H = 160, pl = 36, pr = 10, pt = 12, pb = 22;
+    if (pts.length < 2) { container.innerHTML = '<p class="mute">Il faut au moins deux valeurs pour tracer une courbe.</p>'; return; }
+    const ys = pts.map(p => p.y);
+    let lo = Math.min(...ys), hi = Math.max(...ys);
+    if (hi - lo < 1) { lo -= 1; hi += 1; }
+    const x = i => pl + (i * (W - pl - pr)) / (pts.length - 1);
+    const y = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb);
+    const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.y).toFixed(1)}`).join('');
+    const last = pts[pts.length - 1];
+    container.innerHTML = `<svg class="chart" width="${W}" height="${H}" role="img" aria-label="Courbe">
+      <line x1="${pl}" x2="${W - pr}" y1="${y(hi)}" y2="${y(hi)}" stroke="var(--line)"/><line x1="${pl}" x2="${W - pr}" y1="${y(lo)}" y2="${y(lo)}" stroke="var(--line)"/>
+      <text x="0" y="${y(hi) + 4}">${fmt(hi, 1)}</text><text x="0" y="${y(lo) + 4}">${fmt(lo, 1)}</text>
+      <path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="${x(pts.length - 1)}" cy="${y(last.y)}" r="4" fill="var(--acc)"/>
+      <text x="${pl}" y="${H - 4}">${esc(pts[0].label)}</text><text x="${W - pr}" y="${H - 4}" text-anchor="end">${esc(last.label)} · ${fmt(last.y, 1)} ${esc(unit)}</text>
+    </svg>`;
+  };
+  draw();
+  const ro = new ResizeObserver(() => draw());
+  ro.observe(container);
+}
+
+// Réduit une image (fichier) à `max` px de large au plus, en JPEG.
+export async function resizeImage(file, max = 1200, quality = 0.8) {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, max / bmp.width);
+  const w = Math.round(bmp.width * scale), hgt = Math.round(bmp.height * scale);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = hgt;
+  c.getContext('2d').drawImage(bmp, 0, 0, w, hgt);
+  bmp.close?.();
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', quality));
+  return { blob, w, h: hgt };
+}

@@ -1,0 +1,159 @@
+// Parcours principaux dans un iPhone simulé. Lancer : node tests/e2e.mjs (serveur sur :8765)
+import { createRequire } from 'node:module';
+const { chromium, devices } = createRequire(import.meta.url)('playwright');
+import assert from 'node:assert/strict';
+
+const BASE = process.env.BASE || 'http://localhost:8765/';
+const SHOTS = process.env.SHOTS || '';
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+const page = await ctx.newPage();
+const errors = [];
+page.on('pageerror', e => errors.push(e.message));
+page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+const shot = async n => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${n}.png` }); };
+const step = async (name, fn) => { await fn(); console.log('ok -', name); };
+
+await step('les 5 onglets s\'affichent', async () => {
+  await page.goto(BASE);
+  for (const t of ['accueil', 'seance', 'repas', 'corps', 'profil']) {
+    await page.click(`nav a[data-tab="${t}"]`);
+    await page.waitForSelector('main h1');
+  }
+});
+
+await step('profil -> kcal 3059', async () => {
+  await page.goto(BASE + '#profil');
+  await page.click('[data-sex="h"]');
+  await page.fill('#age', '30'); await page.fill('#heightCm', '180'); await page.fill('#weightKg', '80');
+  await page.selectOption('#activity', 'modere'); await page.selectOption('#goal', 'prise');
+  await page.waitForFunction(() => document.querySelector('#t-kcal')?.value === '3059');
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector('#t-kcal')?.value === '3059');
+  await shot('profil');
+});
+
+await step('restaurer un fichier invalide -> message, données intactes', async () => {
+  await page.setInputFiles('#rsf', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"autre"}') });
+  await page.waitForSelector('.toast');
+  assert.match(await page.textContent('.toast'), /pas une sauvegarde/);
+  await page.reload();
+  assert.equal(await page.inputValue('#age'), '30');
+});
+
+await step('repas : riz 150 g met les totaux à jour', async () => {
+  await page.goto(BASE + '#repas');
+  await page.click('[data-add="dejeuner"]');
+  await page.fill('#q', 'riz blanc cuit');
+  await page.click('#res [data-id]');
+  await page.fill('#gr', '150');
+  await page.click('#ok');
+  await page.waitForSelector('[data-edit]');
+  const big = await page.textContent('.big');
+  assert.ok(+big.replace(/\D/g, '') > 100, 'kcal du jour > 100');
+  await page.click('[data-fav="dejeuner"]');
+  await page.fill('#fn', 'Riz midi');
+  await page.click('#ok');
+  await page.click('[data-add="diner"]');
+  await page.click('text=★ Riz midi');
+  await page.waitForFunction(() => document.querySelectorAll('[data-edit]').length === 2);
+  await shot('repas');
+});
+
+await step('recherche avec accents : Œuf trouve Oeuf', async () => {
+  await page.click('[data-add="petitdej"]');
+  await page.fill('#q', 'Œuf dur');
+  const first = await page.textContent('#res li');
+  assert.match(first, /Oeuf dur/);
+  await page.keyboard.press('Escape');
+});
+
+await step('créatine cochée -> visible sur l\'accueil', async () => {
+  await page.check('#cr');
+  await page.goto(BASE + '#accueil');
+  await page.waitForSelector('#cr');
+  assert.equal(await page.isChecked('#cr'), true);
+});
+
+await step('corps : photo 4000x3000 réduite à 1200 px, pesée', async () => {
+  await page.goto(BASE + '#corps');
+  const png = await page.evaluate(async () => {
+    const c = new OffscreenCanvas(4000, 3000); const g = c.getContext('2d'); g.fillStyle = '#c84'; g.fillRect(0, 0, 4000, 3000);
+    const b = await c.convertToBlob({ type: 'image/jpeg' }); return Array.from(new Uint8Array(await b.arrayBuffer()));
+  });
+  await page.setInputFiles('input[data-angle="face"]', { name: 'p.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(png) });
+  await page.waitForSelector('#gal img');
+  const w = await page.evaluate(() => new Promise(r => { const q = indexedDB.open('appli-sport'); q.onsuccess = () => { const t = q.result.transaction('photos').objectStore('photos').getAll(); t.onsuccess = () => r(t.result[0].w); }; }));
+  assert.equal(w, 1200);
+  await page.click('#addw'); await page.fill('#kg', '79.4'); await page.click('#ok');
+  await page.waitForFunction(() => document.querySelector('.big').textContent.includes('79,4'));
+  await shot('corps');
+});
+
+await step('programme -> accueil -> séance -> 2 séries -> historique ; eau augmente', async () => {
+  await page.goto(BASE + '#accueil');
+  const waterBefore = await page.textContent('#w .card:nth-child(2) small');
+  await page.goto(BASE + '#seance');
+  await page.click('#newp');
+  await page.fill('#pn', 'Haut du corps');
+  const wd = await page.evaluate(() => (new Date().getDay() + 6) % 7);
+  await page.click(`[data-j="${wd}"]`);
+  for (const q of ['développé couché barre', 'curl haltères']) {
+    await page.click('#addx');
+    await page.fill('#xq', q);
+    await page.waitForTimeout(300);
+    await page.click('#xl [data-id] >> nth=0');
+    await page.waitForSelector('.anim, h2');
+    await shot('fiche');
+    await page.click('#acts button.primary');
+  }
+  await page.click('#savep');
+  await page.goto(BASE + '#accueil');
+  await page.waitForSelector('#go');
+  await shot('accueil');
+  await page.click('#go');
+  await page.waitForSelector('.set input');
+  await page.fill('[data-i="0"][data-k="0"][data-f="kg"]', '60');
+  await page.dispatchEvent('[data-i="0"][data-k="0"][data-f="kg"]', 'change');
+  await page.click('[data-done="0:0"]');
+  await page.waitForSelector('.timer');
+  await shot('seance');
+  await page.click('#sk');
+  await page.click('[data-done="0:1"]');
+  await page.click('#sk');
+  // simuler 61 min de séance
+  await page.evaluate(() => new Promise(r => { const q = indexedDB.open('appli-sport'); q.onsuccess = () => { const s = q.result.transaction('kv', 'readwrite').objectStore('kv'); const g = s.get('current'); g.onsuccess = () => { g.result.value.start -= 61 * 60000; s.put(g.result).onsuccess = r; }; }; }));
+  await page.reload();
+  await page.waitForSelector('#finish');
+  await page.click('#finish');
+  await page.waitForSelector('#hist .card');
+  assert.match(await page.textContent('#hist'), /Haut du corps/);
+  await page.waitForSelector('#prog svg, #prog p');
+  await page.goto(BASE + '#accueil');
+  const waterAfter = await page.textContent('#w .card:nth-child(2) small');
+  assert.notEqual(waterBefore, waterAfter, `eau ${waterBefore} -> ${waterAfter}`);
+  await shot('accueil-apres');
+});
+
+await step('bibliothèque : filtre barre', async () => {
+  await page.goto(BASE + '#exercices');
+  await page.click('#xe button[data-v="barre"]');
+  assert.match(await page.textContent('#xc'), /^1\d\d exercices/);
+  await shot('biblio');
+});
+
+await step('service worker actif et appli hors ligne', async () => {
+  await page.goto(BASE);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await ctx.setOffline(true);
+  await page.reload();
+  await page.waitForSelector('main h1');
+  await page.goto(BASE + '#repas');
+  await page.waitForSelector('main h1');
+  await ctx.setOffline(false);
+});
+
+assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));
+console.log('tous les parcours passent');
+await browser.close();
