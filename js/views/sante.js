@@ -50,31 +50,35 @@ function pasteSheet(done) {
 }
 
 function guide() {
-  const step = (n, title, body) => `<li><b>${title}</b>${body ? `<div class="mute" style="font-size:15px">${body}</div>` : ''}</li>`;
-  const send = (cle, type, unite) => step('', `Envoyer « ${cle} »`,
-    `Ajoute <b>Obtenir la valeur du dictionnaire</b> → clé <b>${cle}</b>.<br>Ajoute <b>Si</b> → « Valeur du dictionnaire » <b>est supérieur à</b> 0.<br>Dans le Si, ajoute <b>Enregistrer un échantillon de santé</b> (cherche « échantillon ») → type <b>${type}</b>, valeur « Valeur du dictionnaire », unité <b>${unite}</b>.`);
+  const li = (title, body) => `<li><b>${title}</b>${body ? `<div class="mute" style="font-size:15px">${body}</div>` : ''}</li>`;
+  const send = (cle, type, unite) => li(`Envoyer « ${cle} »`,
+    `<b>Obtenir la valeur du dictionnaire</b> → clé <b>${cle}</b> ; puis <b>Si</b> « Valeur du dictionnaire » <b>est supérieur à</b> 0 ; dans le Si : <b>Enregistrer un échantillon de santé</b> → <b>${type}</b>, valeur « Valeur du dictionnaire », unité <b>${unite}</b>.`);
   const el = h(`<div class="guide"><h2 style="margin-top:0">Relier BODY TRACK à Santé</h2>
-    <p>L'iPhone ne laisse pas une appli web parler à Santé directement. On passe donc par un <b>raccourci</b>, à créer une seule fois (10 minutes) dans l'app <b>Raccourcis</b>.</p>
-    <h3>1. Créer le raccourci</h3>
+    <p>On crée un <b>raccourci</b> dans l'app <b>Raccourcis</b> (déjà sur ton iPhone), une seule fois.</p>
+    <h3>Version simple : tes pas et tes calories brûlées (4 étapes)</h3>
     <ol>
-      ${step(1, 'Ouvre Raccourcis → « + » en haut à droite.', `Nomme-le exactement <b>${esc(SHORTCUT)}</b> (touche le nom en haut).`)}
-      ${step(2, 'Ajoute « Obtenir le dictionnaire à partir de l\'entrée ».', 'Entrée : <b>Entrée du raccourci</b>. En haut, règle « Recevoir <b>Texte</b> » et « Si aucune entrée : <b>Continuer</b> ».')}
-      ${send('eau', 'Eau', 'mL')}
-      ${send('kcal', 'Énergie alimentaire', 'kcal')}
-      ${send('prot', 'Protéines', 'g')}
-      ${send('poids', 'Poids', 'kg')}
-      ${step(7, 'Lire les pas', 'Ajoute <b>Rechercher des échantillons de santé</b> → type <b>Pas</b>, « Date de début » <b>est aujourd\'hui</b>, « Grouper par » <b>Jour</b>. Puis <b>Obtenir les détails des échantillons de santé</b> → <b>Valeur</b>.')}
-      ${step(8, 'Lire les calories brûlées', 'Pareil avec le type <b>Énergie active</b> : Rechercher (aujourd\'hui, groupé par jour), puis détails → <b>Valeur</b>.')}
-      ${step(9, 'Ajoute « Texte » et écris :', '<code>BT;pas=</code> puis la valeur des pas, puis <code>;actif=</code> puis la valeur de l\'énergie active. (Pour insérer une valeur : touche longuement → « Sélectionner la variable » → touche le résultat de l\'étape 7 ou 8.)')}
-      ${step(10, 'Ajoute « Copier dans le presse-papiers ».', 'Optionnel : « Afficher la notification » avec « Reviens dans BODY TRACK ».')}
-      ${step(11, 'Touche OK.', 'Au premier lancement, l\'iPhone demande l\'accès à Santé : autorise la lecture des pas et de l\'énergie active, et l\'écriture de l\'eau, de l\'énergie alimentaire, des protéines et du poids.')}
+      ${li('Ouvre Raccourcis, touche « + » en haut à droite.', 'Touche le titre en haut → <b>Renommer</b> → écris <b>BODY TRACK</b>.')}
+      ${li('Cherche « échantillons » en bas et touche « Rechercher des échantillons de santé ».', 'Règle : type <b>Pas</b> · date de début <b>aujourd\'hui</b> · « Grouper par » <b>Jour</b> (sous « Afficher plus » si besoin).')}
+      ${li('Ajoute la même action une 2ᵉ fois.', 'Cette fois type <b>Énergie active</b> · aujourd\'hui · groupé par jour.')}
+      ${li('Cherche « texte » et touche « Texte ». Écris :', '<code>BT;pas=</code> puis touche <b>Échantillons de santé</b> (le 1ᵉʳ) au-dessus du clavier, puis <code>;actif=</code> puis <b>Échantillons de santé</b> (le 2ᵉ).')}
+      ${li('Cherche « presse » et touche « Copier dans le presse-papiers ». Touche OK.', 'Au premier essai, autorise Raccourcis à lire tes <b>pas</b> et ton <b>énergie active</b>.')}
     </ol>
-    <h3>2. À chaque fois</h3>
+    <h3>À chaque fois</h3>
     <ol>
-      ${step(1, 'Dans BODY TRACK, touche « Synchroniser ».', 'Le raccourci s\'ouvre, envoie tes repas, ton eau et ta pesée à Santé, et copie tes pas.')}
-      ${step(2, 'Reviens dans BODY TRACK et touche « Récupérer le résultat ».', 'Si l\'iPhone affiche « Coller », touche-le.')}
+      ${li('Dans BODY TRACK, touche « Synchroniser ».', 'Le raccourci s\'ouvre et copie tes chiffres.')}
+      ${li('Reviens dans BODY TRACK, touche « Récupérer le résultat ».', 'Si l\'iPhone affiche « Coller », touche-le.')}
     </ol>
-    <p class="mute" style="font-size:14px">Seul ce qui est nouveau depuis la dernière synchronisation est envoyé : pas de doublons dans Santé. Un repas supprimé après coup ne peut pas être retiré de Santé automatiquement.</p>
+    <details><summary><b>Version complète (optionnel) : envoyer aussi repas, eau et poids à Santé</b></summary>
+      <ol>
+        ${li('Tout en haut du raccourci, ajoute « Obtenir le dictionnaire à partir de l\'entrée ».', 'Entrée : <b>Entrée du raccourci</b>. Règle « Recevoir <b>Texte</b> », « Si aucune entrée : <b>Continuer</b> ».')}
+        ${send('eau', 'Eau', 'mL')}
+        ${send('kcal', 'Énergie alimentaire', 'kcal')}
+        ${send('prot', 'Protéines', 'g')}
+        ${send('poids', 'Poids', 'kg')}
+        ${li('À la fin du texte, ajoute <code>;envoi=1</code>', 'Ça dit à BODY TRACK que l\'envoi a marché : la fois suivante, seul le nouveau part (pas de doublons).')}
+      </ol>
+    </details>
+    <p class="mute" style="font-size:14px;margin-top:12px">Bloqué ? Envoie une capture d'écran du raccourci à celui qui t'a donné l'appli.</p>
     <button class="block" id="x">Fermer</button></div>`);
   const close = sheet(el);
   el.querySelector('#x').onclick = close;

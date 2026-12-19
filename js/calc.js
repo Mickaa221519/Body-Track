@@ -153,7 +153,8 @@ export function parseHealth(text) {
   if (!t.startsWith('BT;')) return null;
   const o = {};
   for (const part of t.slice(3).split(';')) { const [k, v] = part.split('='); if (k) o[k.trim()] = v; }
-  return { pas: Math.round(num(o.pas)), actif: Math.round(num(o.actif)) };
+  const total = v => String(v ?? '').split(/[\r\n]+/).reduce((n, line) => n + num(line), 0); // une valeur par ligne -> somme
+  return { pas: Math.round(total(o.pas)), actif: Math.round(total(o.actif)), envoi: String(o.envoi ?? '').trim() === '1' };
 }
 /** Ce qu'il reste à envoyer à Santé : différence avec ce qui a déjà été envoyé ce jour-là (jamais négatif). */
 export function healthPayload(day, sent = {}) {

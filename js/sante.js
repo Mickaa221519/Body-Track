@@ -28,9 +28,11 @@ export async function importHealth(text) {
   if (!r) return null;
   const k = today();
   const d = await getDay(k);
-  d.sante = { ...r, t: Date.now() };
+  d.sante = { pas: r.pas, actif: r.actif, t: Date.now() };
   const pending = await kvGet('santePending');
-  if (pending?.day === k) { d.santeSent = { ...pending.data, day: k }; await kvSet('santePending', null); }
+  // On ne note « envoyé » que si le raccourci confirme avoir écrit dans Santé (version complète).
+  if (pending?.day === k && r.envoi) d.santeSent = { ...pending.data, day: k };
+  await kvSet('santePending', null);
   await saveDay(d);
   return r;
 }

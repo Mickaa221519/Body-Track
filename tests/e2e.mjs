@@ -270,7 +270,7 @@ await step('santé : synchroniser -> raccourci, récupérer pas + kcal actives -
   assert.match(url, /^shortcuts:\/\/run-shortcut\?name=BODY%20TRACK&input=text&text=/);
   assert.deepEqual(JSON.parse(decodeURIComponent(url.split('&text=')[1])), { eau: 1500, kcal: 260, prot: 5, poids: 79.4 });
   // le raccourci a copié son résultat
-  await p5.evaluate(() => navigator.clipboard.writeText('BT;pas=8 123;actif=900,4'));
+  await p5.evaluate(() => navigator.clipboard.writeText('BT;pas=8 123;actif=900,4;envoi=1'));
   await p5.waitForFunction(() => /Récupérer/.test(document.querySelector('#paste')?.textContent || ''));
   await p5.click('#paste');
   await p5.waitForFunction(() => /8\s?123/.test(document.querySelector('#sante')?.textContent || ''));

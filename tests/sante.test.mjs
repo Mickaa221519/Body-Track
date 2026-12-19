@@ -26,12 +26,24 @@ test('targets : un objectif kcal perso reste prioritaire', () => {
 });
 
 test('parseHealth : formats du raccourci (virgule, espaces, vide)', () => {
-  assert.deepEqual(parseHealth('BT;pas=8 123;actif=345,6'), { pas: 8123, actif: 346 });
-  assert.deepEqual(parseHealth('BT;pas=12\u202f034;actif=1\u00a0020,4'), { pas: 12034, actif: 1020 });
-  assert.deepEqual(parseHealth('BT;pas=;actif='), { pas: 0, actif: 0 });
-  assert.deepEqual(parseHealth('  BT;actif=10;pas=5\n'), { pas: 5, actif: 10 });
+  assert.deepEqual(parseHealth('BT;pas=8 123;actif=345,6'), { pas: 8123, actif: 346, envoi: false });
+  assert.deepEqual(parseHealth('BT;pas=12\u202f034;actif=1\u00a0020,4'), { pas: 12034, actif: 1020, envoi: false });
+  assert.deepEqual(parseHealth('BT;pas=;actif='), { pas: 0, actif: 0, envoi: false });
+  assert.deepEqual(parseHealth('  BT;actif=10;pas=5\n'), { pas: 5, actif: 10, envoi: false });
   assert.equal(parseHealth('bonjour'), null);
   assert.equal(parseHealth(''), null);
+});
+
+test('parseHealth : valeurs avec unité (version mini du raccourci)', () => {
+  assert.deepEqual(parseHealth('BT;pas=8 123 pas;actif=412,3 kcal'), { pas: 8123, actif: 412, envoi: false });
+});
+
+test('parseHealth : plusieurs valeurs sur des lignes -> additionnées', () => {
+  assert.deepEqual(parseHealth('BT;pas=1 200\n3 400;actif=100\n50,5'), { pas: 4600, actif: 151, envoi: false });
+});
+
+test('parseHealth : envoi=1 seulement si le raccourci a écrit dans Santé', () => {
+  assert.equal(parseHealth('BT;pas=5;actif=1;envoi=1').envoi, true);
 });
 
 test('healthPayload : envoie seulement ce qui n\'a pas encore été envoyé', () => {
