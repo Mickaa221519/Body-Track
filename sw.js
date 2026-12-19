@@ -1,7 +1,7 @@
 // Service worker : l'appli fonctionne hors ligne.
 // Coquille et données : servies depuis le cache, mises à jour en arrière-plan.
 // Images d'exercices : cache d'abord.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `shell-${VERSION}`;
 const IMG = 'img-v1';
 const FILES = [
@@ -10,7 +10,7 @@ const FILES = [
   'js/views/accueil.js', 'js/views/seance.js', 'js/views/exercices.js', 'js/views/repas.js',
   'js/views/corps.js', 'js/views/profil.js',
   'data/exercises.json', 'data/foods.json',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable.png', 'icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', e => {
