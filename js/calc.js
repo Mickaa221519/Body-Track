@@ -1,0 +1,125 @@
+// Calculs purs : objectifs, totaux, séries, remarques.
+
+const ACTIVITY = { sed: 1.2, leger: 1.375, modere: 1.55, actif: 1.725, tresactif: 1.9 };
+const GOAL_KCAL = { prise: 300, perte: -400, maintien: 0 };
+const GOAL_PROT = { prise: 2.0, perte: 2.0, maintien: 1.8 };
+
+const r1 = x => Math.round(x * 10) / 10;
+const pad = n => String(n).padStart(2, '0');
+
+export function dayKey(d = new Date()) {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+export function parseDay(k) {
+  const [y, m, d] = k.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+export function addDays(k, n) {
+  const d = parseDay(k);
+  d.setDate(d.getDate() + n);
+  return dayKey(d);
+}
+
+export function targets(p, overrides = {}, trainingMinutes = 0) {
+  if (!p || !(p.heightCm > 0) || !(p.weightKg > 0) || !(p.age > 0) || !p.sex) return null;
+  const bmr = 10 * p.weightKg + 6.25 * p.heightCm - 5 * p.age + (p.sex === 'f' ? -161 : 5);
+  const goal = p.goal in GOAL_KCAL ? p.goal : 'maintien';
+  const kcal = Math.round(bmr * (ACTIVITY[p.activity] || 1.55) + GOAL_KCAL[goal]);
+  const protein = Math.round(GOAL_PROT[goal] * p.weightKg);
+  const fat = Math.round(0.9 * p.weightKg);
+  const t = {
+    kcal,
+    protein,
+    fat,
+    carbs: Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4)),
+    water: Math.round(35 * p.weightKg + 500 * (trainingMinutes / 60)),
+    creatine: p.creatineG > 0 ? p.creatineG : 5,
+  };
+  for (const k of Object.keys(t)) if (overrides[k] > 0) t[k] = overrides[k];
+  t.goal = goal;
+  return t;
+}
+
+export function sumNutrients(items) {
+  const s = { kcal: 0, protein: 0, carbs: 0, fat: 0 };
+  for (const i of items) {
+    const f = (i.grams || 0) / 100;
+    s.kcal += f * (i.kcal100 || 0);
+    s.protein += f * (i.prot100 || 0);
+    s.carbs += f * (i.carb100 || 0);
+    s.fat += f * (i.fat100 || 0);
+  }
+  return { kcal: Math.round(s.kcal), protein: r1(s.protein), carbs: r1(s.carbs), fat: r1(s.fat) };
+}
+
+export function streak(keys, today) {
+  const set = new Set(keys);
+  let k = set.has(today) ? today : addDays(today, -1);
+  let n = 0;
+  while (set.has(k)) { n++; k = addDays(k, -1); }
+  return n;
+}
+
+function mondayOf(k) {
+  const d = parseDay(k);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return dayKey(d);
+}
+
+export function weekStreak(keys, today) {
+  const weeks = new Set(keys.map(mondayOf));
+  let w = mondayOf(today);
+  if (!weeks.has(w)) w = addDays(w, -7);
+  let n = 0;
+  while (weeks.has(w)) { n++; w = addDays(w, -7); }
+  return n;
+}
+
+const PROT_IDEAS = [
+  [30, 'un blanc de poulet (120 g, ≈ 30 g)'],
+  [25, 'une boîte de thon (≈ 25 g)'],
+  [15, 'un skyr (150 g, ≈ 15 g)'],
+  [12, '2 œufs (≈ 12 g)'],
+];
+
+function protIdeas(missing) {
+  const out = [];
+  let left = missing;
+  for (const [g, txt] of PROT_IDEAS) {
+    if (left <= 0 || out.length >= 2) break;
+    if (g <= left + 8) { out.push(txt); left -= g; }
+  }
+  if (!out.length) out.push(PROT_IDEAS[PROT_IDEAS.length - 1][1]);
+  return out.join(' et ');
+}
+
+export function remarks({ totals, targets: t, hour, trainedToday, recentDays = [], creatineTaken }) {
+  const out = [];
+  if (!t) return out;
+  const evening = hour >= 18;
+  const missP = Math.round(t.protein - totals.protein);
+  if (evening && missP > 15) {
+    out.push(`Il te manque ${missP} g de protéines aujourd'hui : ${protIdeas(missP)} peuvent suffire.`);
+  }
+  if (evening && trainedToday && totals.kcal < 0.7 * t.kcal) {
+    out.push(`Jour d'entraînement : tu es à ${totals.kcal} kcal sur ${t.kcal}. Un vrai repas ce soir aidera la récupération.`);
+  }
+  const last3 = recentDays.slice(-3);
+  if (last3.length === 3) {
+    if (t.goal === 'prise' && last3.every(d => d.kcal < 0.85 * t.kcal)) {
+      out.push(`Ces 3 derniers jours, tu manges trop peu pour ta prise de muscle (moins de ${Math.round(0.85 * t.kcal)} kcal). Ajoute une collation : fromage blanc, fruits secs, pain complet.`);
+    }
+    if (t.goal === 'perte' && last3.every(d => d.kcal > 1.1 * t.kcal)) {
+      out.push(`Ces 3 derniers jours, tu dépasses ton objectif de plus de 10 %. Pas grave : vise des repas plus riches en légumes et en protéines.`);
+    }
+  }
+  if (evening && !creatineTaken) out.push(`Pense à ta créatine (${t.creatine} g) avant la fin de la journée.`);
+  return out;
+}
+
+export function estimate1RM(weight, reps) {
+  if (!(weight > 0) || !(reps > 0)) return 0;
+  return reps === 1 ? weight : r1(weight * (1 + reps / 30));
+}
