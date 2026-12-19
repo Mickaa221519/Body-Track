@@ -5,6 +5,7 @@ import { all, kvGet } from '../store.js';
 import { today, getDay, mealsOf, targetsFor, recentDays, getPrograms, getProfile, sessionsOf } from '../state.js';
 import { creatineWidget, waterWidget } from './repas.js';
 import { startSession, weekday } from './seance.js';
+import { santeCard } from './sante.js';
 
 export async function render(root) {
   const k = today();
@@ -38,10 +39,13 @@ export async function render(root) {
         <div><div class="big num" style="font-size:26px">${fmt(tot.protein)}</div><small>/ ${t ? fmt(t.protein) : '–'} g protéines</small><div class="bar${t && tot.protein >= t.protein * 0.95 ? ' ok' : ''}" style="margin-top:6px"><i style="width:${pct(tot.protein, t?.protein)}%"></i></div></div>
       </div></a>
     <div class="grid2" id="w"></div>
+    <div id="sa" style="margin-top:12px"></div>
     ${crStreak > 1 ? `<p class="mute" style="margin-top:10px">Créatine : ${crStreak} jours d'affilée.</p>` : ''}
   </div>`);
   root.append(el);
   const redraw = () => { root.replaceChildren(); render(root); };
   el.querySelector('#w').append(creatineWidget(d, t, redraw), waterWidget(d, t, redraw));
+  const sc = await santeCard(d, t, redraw);
+  if (sc) el.querySelector('#sa').append(sc);
   el.querySelector('#go')?.addEventListener('click', () => startSession(todays[0]));
 }

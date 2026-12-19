@@ -183,3 +183,7 @@ button[data-j][aria-pressed="true"] { background: var(--acc); color: var(--acc-i
 .chip { display: inline-flex; justify-content: center; min-width: 40px; padding: 4px 12px; border-radius: 999px; background: var(--card2); font-size: 14px; }
 .chip.on { background: color-mix(in srgb, var(--ok) 25%, transparent); color: var(--ok); }
 .chip.cur { outline: 2px solid var(--acc); }
+
+.guide ol { padding-left: 22px; margin: 0 0 12px; }
+.guide li { margin-bottom: 10px; }
+.guide code { background: var(--card2); padding: 1px 6px; border-radius: 6px; }

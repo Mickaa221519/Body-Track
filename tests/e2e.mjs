@@ -249,6 +249,51 @@ await step('chrono : séance choisie, série faite -> repos, alerte à 15 s, fin
   await c4.close();
 });
 
+await step('santé : synchroniser -> raccourci, récupérer pas + kcal actives -> objectif ajusté', async () => {
+  const c5 = await browser.newContext({ ...devices['iPhone 13'], permissions: ['clipboard-read', 'clipboard-write'] });
+  const p5 = await c5.newPage();
+  await p5.goto(BASE);
+  await p5.evaluate(async () => {
+    const { setProfile, saveDay, today } = await import('./js/state.js');
+    const { put } = await import('./js/store.js');
+    await setProfile({ sex: 'h', age: 30, heightCm: 180, weightKg: 80, activity: 'modere', goal: 'prise', creatineG: 5 });
+    await saveDay({ id: today(), creatine: 0, water: 1500 });
+    await put('weights', { id: 'w1', day: today(), kg: 79.4 });
+    await put('meals', { id: 'm1', day: today(), slot: 'dejeuner', t: 1, foodId: 'x', nom: 'Riz', grams: 200, kcal100: 130, prot100: 2.7, carb100: 28, fat100: 0.3 });
+  });
+  await p5.reload();
+  await p5.waitForSelector('#sante');
+  assert.match(await p5.textContent('main'), /3\s?059 kcal/);
+  await p5.click('#sync');
+  await p5.waitForFunction(() => !!window.__raccourci);
+  const url = await p5.evaluate(() => window.__raccourci);
+  assert.match(url, /^shortcuts:\/\/run-shortcut\?name=BODY%20TRACK&input=text&text=/);
+  assert.deepEqual(JSON.parse(decodeURIComponent(url.split('&text=')[1])), { eau: 1500, kcal: 260, prot: 5, poids: 79.4 });
+  // le raccourci a copié son résultat
+  await p5.evaluate(() => navigator.clipboard.writeText('BT;pas=8 123;actif=900,4'));
+  await p5.waitForFunction(() => /Récupérer/.test(document.querySelector('#paste')?.textContent || ''));
+  await p5.click('#paste');
+  await p5.waitForFunction(() => /8\s?123/.test(document.querySelector('#sante')?.textContent || ''));
+  assert.match(await p5.textContent('main'), /3\s?158 kcal/);
+  assert.match(await p5.textContent('#sante'), /objectif calories en tient compte/);
+  // 2e synchro : seul le nouveau part (250 mL d'eau)
+  await p5.evaluate(async () => { const { getDay, saveDay, today } = await import('./js/state.js'); const d = await getDay(today()); d.water += 250; await saveDay(d); });
+  await p5.reload(); await p5.waitForSelector('#sync');
+  await p5.evaluate(() => { window.__raccourci = null; });
+  await p5.click('#sync');
+  await p5.waitForFunction(() => !!window.__raccourci);
+  const url2 = await p5.evaluate(() => window.__raccourci);
+  assert.deepEqual(JSON.parse(decodeURIComponent(url2.split('&text=')[1])), { eau: 250, kcal: 0, prot: 0, poids: 0 });
+  // texte non reconnu -> fenêtre pour coller à la main
+  await p5.evaluate(() => navigator.clipboard.writeText('bonjour'));
+  await p5.click('#paste');
+  await p5.waitForSelector('#pt');
+  await p5.fill('#pt', 'BT;pas=9000;actif=950');
+  await p5.click('#ok');
+  await p5.waitForFunction(() => /9\s?000/.test(document.querySelector('#sante')?.textContent || ''));
+  await c5.close();
+});
+
 assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));
 console.log('tous les parcours passent');
 await browser.close();

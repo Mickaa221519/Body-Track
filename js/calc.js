@@ -22,11 +22,16 @@ export function addDays(k, n) {
   return dayKey(d);
 }
 
-export function targets(p, overrides = {}, trainingMinutes = 0) {
+/**
+ * Objectifs du jour. `activeKcal` : calories actives venues de Santé (null si inconnues).
+ * Avec Santé : BMR × 1,1 + calories actives, jamais moins qu'une journée sédentaire (BMR × 1,2).
+ */
+export function targets(p, overrides = {}, trainingMinutes = 0, activeKcal = null) {
   if (!p || !(p.heightCm > 0) || !(p.weightKg > 0) || !(p.age > 0) || !p.sex) return null;
   const bmr = 10 * p.weightKg + 6.25 * p.heightCm - 5 * p.age + (p.sex === 'f' ? -161 : 5);
   const goal = p.goal in GOAL_KCAL ? p.goal : 'maintien';
-  const kcal = Math.round(bmr * (ACTIVITY[p.activity] || 1.55) + GOAL_KCAL[goal]);
+  const sante = Number.isFinite(activeKcal) && activeKcal >= 0;
+  const kcal = Math.round((sante ? Math.max(bmr * 1.2, bmr * 1.1 + activeKcal) : bmr * (ACTIVITY[p.activity] || 1.55)) + GOAL_KCAL[goal]);
   const protein = Math.round(GOAL_PROT[goal] * p.weightKg);
   const fat = Math.round(0.9 * p.weightKg);
   const t = {
@@ -39,6 +44,7 @@ export function targets(p, overrides = {}, trainingMinutes = 0) {
   };
   for (const k of Object.keys(t)) if (overrides[k] > 0) t[k] = overrides[k];
   t.goal = goal;
+  t.kcalSource = sante ? 'sante' : 'profil';
   return t;
 }
 
@@ -137,4 +143,20 @@ export function fmtClock(sec) {
   const s = Math.max(0, Math.round(sec));
   const hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = String(s % 60).padStart(2, '0');
   return hh ? `${hh}:${String(mm).padStart(2, '0')}:${ss}` : `${mm}:${ss}`;
+}
+
+// ---------- Lien avec Santé (via un raccourci Apple) ----------
+const num = v => { const n = parseFloat(String(v ?? '').replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); return Number.isFinite(n) ? n : 0; };
+/** Texte renvoyé par le raccourci, « BT;pas=8 123;actif=345,6 » -> { pas, actif } (null si ce n'en est pas un). */
+export function parseHealth(text) {
+  const t = String(text || '').trim();
+  if (!t.startsWith('BT;')) return null;
+  const o = {};
+  for (const part of t.slice(3).split(';')) { const [k, v] = part.split('='); if (k) o[k.trim()] = v; }
+  return { pas: Math.round(num(o.pas)), actif: Math.round(num(o.actif)) };
+}
+/** Ce qu'il reste à envoyer à Santé : différence avec ce qui a déjà été envoyé ce jour-là (jamais négatif). */
+export function healthPayload(day, sent = {}) {
+  const d = k => Math.max(0, Math.round((day[k] || 0) - (sent[k] || 0)));
+  return { eau: d('eau'), kcal: d('kcal'), prot: d('prot'), poids: day.poids > 0 && day.poids !== sent.poids ? day.poids : 0 };
 }
