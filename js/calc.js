@@ -123,3 +123,18 @@ export function estimate1RM(weight, reps) {
   if (!(weight > 0) || !(reps > 0)) return 0;
   return reps === 1 ? weight : r1(weight * (1 + reps / 30));
 }
+
+// ---------- Chronomètre de repos ----------
+export const REST_WARN_MS = 15_000;
+/** Phase du repos selon le temps restant (ms). Si le repos total est ≤ 15 s, pas d'alerte anticipée. */
+export function restPhase(leftMs, totalMs = Infinity) {
+  if (leftMs <= 0) return 'fini';
+  if (totalMs > REST_WARN_MS && leftMs <= REST_WARN_MS) return 'alerte';
+  return 'repos';
+}
+/** Secondes -> « m:ss » ou « h:mm:ss ». */
+export function fmtClock(sec) {
+  const s = Math.max(0, Math.round(sec));
+  const hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = String(s % 60).padStart(2, '0');
+  return hh ? `${hh}:${String(mm).padStart(2, '0')}:${ss}` : `${mm}:${ss}`;
+}

@@ -14,9 +14,9 @@ page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 const shot = async n => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${n}.png` }); };
 const step = async (name, fn) => { await fn(); console.log('ok -', name); };
 
-await step('les 5 onglets s\'affichent', async () => {
+await step('les 6 onglets s\'affichent', async () => {
   await page.goto(BASE);
-  for (const t of ['accueil', 'seance', 'repas', 'corps', 'profil']) {
+  for (const t of ['accueil', 'seance', 'chrono', 'repas', 'corps', 'profil']) {
     await page.click(`nav a[data-tab="${t}"]`);
     await page.waitForSelector('main h1');
   }
@@ -197,6 +197,56 @@ await step('mise à jour : message affiché, un toucher met à jour', async () =
   assert.equal(await p3.evaluate(() => window.__avant), undefined, 'la page a été rechargée');
   assert.equal(await p3.locator('#maj').count(), 0);
   await c3.close();
+});
+
+await step('chrono : séance choisie, série faite -> repos, alerte à 15 s, fin', async () => {
+  const c4 = await browser.newContext({ ...devices['iPhone 13'] });
+  const p4 = await c4.newPage();
+  await p4.clock.install();
+  await p4.goto(BASE + '#chrono');
+  await p4.waitForSelector('#free');
+  await p4.evaluate(async () => {
+    const { setPrograms } = await import('./js/state.js');
+    await setPrograms([{ id: 'pc', nom: 'Pecs test', jours: [], items: [
+      { exId: 'Barbell_Bench_Press_-_Medium_Grip', nom: 'Développé couché', cardio: false, sets: 2, reps: 8, rest: 30 },
+      { exId: 'Barbell_Squat', nom: 'Squat', cardio: false, sets: 1, reps: 5, rest: 60 }] }]);
+  });
+  await p4.reload();
+  await p4.click('[data-start="pc"]');
+  await p4.waitForSelector('#sw');
+  assert.match(await p4.textContent('#ex'), /Développé couché[\s\S]*Série 1 \/ 2/);
+  assert.match(await p4.textContent('#ex'), /À suivre : Squat/);
+  await p4.clock.runFor(65_000);
+  assert.equal(await p4.textContent('#sw'), '1:05');
+  await p4.fill('#v1', '8'); await p4.fill('#v2', '60');
+  await p4.click('#done');
+  assert.equal((await p4.textContent('.rest #rt')).trim(), '0:30');
+  assert.match(await p4.textContent('#ex'), /Série 2 \/ 2/);
+  assert.equal(await p4.inputValue('#v2'), '60', 'série suivante pré-remplie');
+  await p4.clock.runFor(14_000);
+  assert.equal(await p4.locator('.rest.alerte').count(), 0);
+  await p4.clock.runFor(2_000);
+  await p4.waitForSelector('.rest.alerte');
+  assert.match(await p4.textContent('.rest'), /Plus que 15 s/);
+  // le repos continue sur un autre onglet (petite barre, aussi en alerte)
+  await p4.click('nav a[data-tab="repas"]');
+  await p4.waitForSelector('.timer.alerte');
+  await p4.click('nav a[data-tab="chrono"]');
+  await p4.waitForSelector('.rest.alerte');
+  assert.equal(await p4.locator('.timer').count(), 0);
+  await p4.clock.runFor(15_000);
+  await p4.waitForSelector('[data-p]');
+  assert.match(await p4.textContent('#rest'), /C'est reparti/);
+  const cur = await p4.evaluate(async () => (await import('./js/store.js')).kvGet('current'));
+  assert.equal(cur.items[0].sets[0].done, true);
+  assert.equal(cur.items[0].sets[0].kg, 60);
+  // fin : dernière série -> pas de repos, bouton Terminer
+  await p4.click('#done');
+  assert.match(await p4.textContent('#ex'), /Squat/);
+  await p4.click('#done');
+  assert.equal(await p4.locator('.rest #rt').count(), 0, 'pas de repos après la dernière série');
+  assert.match(await p4.textContent('#ex'), /Tout est fait/);
+  await c4.close();
 });
 
 assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));

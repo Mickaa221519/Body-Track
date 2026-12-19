@@ -1,10 +1,12 @@
 // Démarrage, navigation par onglets, service worker.
 import { persist, kvGet, kvSet } from './store.js';
 import { ICON } from './ui.js';
+import './timer.js';
 
 const TABS = [
   ['accueil', 'Accueil', ICON.home],
   ['seance', 'Séance', ICON.lift],
+  ['chrono', 'Chrono', ICON.timer],
   ['repas', 'Repas', ICON.food],
   ['corps', 'Corps', ICON.body],
   ['profil', 'Profil', ICON.user],
@@ -13,6 +15,7 @@ const VIEWS = {
   accueil: () => import('./views/accueil.js'),
   seance: () => import('./views/seance.js'),
   exercices: () => import('./views/exercices.js'),
+  chrono: () => import('./views/chrono.js'),
   repas: () => import('./views/repas.js'),
   corps: () => import('./views/corps.js'),
   profil: () => import('./views/profil.js'),

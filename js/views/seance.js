@@ -5,11 +5,11 @@ import { all, put, del, kvGet, kvSet, uid } from '../store.js';
 import { loadExercises } from '../data.js';
 import { today, getPrograms, setPrograms } from '../state.js';
 import { pickExercise, openExercise, imgSrc } from './exercices.js';
+import { startRest, stopRest } from '../timer.js';
 
 export const JOURS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 export const weekday = (d = new Date()) => (d.getDay() + 6) % 7; // 0 = lundi
 const isCardio = e => e?.cat === 'cardio';
-let timer = null;
 
 export async function render(root) {
   const cur = await kvGet('current');
@@ -146,7 +146,7 @@ async function lastSetsFor(exId) {
   return s ? s.items.find(i => i.exId === exId).sets.filter(x => x.done) : [];
 }
 
-async function makeItem(src) {
+export async function makeItem(src) {
   const prev = await lastSetsFor(src.exId);
   const n = src.cardio ? 1 : (src.sets || 3);
   const sets = Array.from({ length: n }, (_, k) => {
@@ -156,12 +156,12 @@ async function makeItem(src) {
   return { exId: src.exId, nom: src.nom, cardio: !!src.cardio, rest: src.rest ?? 90, sets };
 }
 
-export async function startSession(program) {
+export async function startSession(program, hash = '#seance') {
   const items = [];
   for (const it of program?.items || []) items.push(await makeItem(it));
   const cur = { id: uid(), start: Date.now(), programId: program?.id || null, nom: program?.nom || 'Séance libre', items };
   await kvSet('current', cur);
-  location.hash = '#seance';
+  location.hash = hash;
 }
 
 async function sessionView(root, cur) {
@@ -192,7 +192,7 @@ async function sessionView(root, cur) {
       s.done = !s.done;
       b.setAttribute('aria-pressed', s.done);
       save();
-      if (s.done && !cur.items[i].cardio && cur.items[i].rest > 0) startTimer(cur.items[i].rest);
+      if (s.done && !cur.items[i].cardio && cur.items[i].rest > 0) startRest(cur.items[i].rest);
     });
     el.querySelectorAll('[data-adds]').forEach(b => b.onclick = () => { const it = cur.items[+b.dataset.adds]; const l = it.sets[it.sets.length - 1]; it.sets.push({ reps: l?.reps ?? 10, kg: l?.kg ?? '', done: false }); save(); draw(); });
     el.querySelectorAll('[data-rms]').forEach(b => b.onclick = () => { cur.items[+b.dataset.rms].sets.pop(); save(); draw(); });
@@ -204,12 +204,12 @@ async function sessionView(root, cur) {
     };
     el.querySelector('#cancel').onclick = async () => {
       if (!await confirmBox('Abandonner cette séance ? Rien ne sera enregistré.', 'Abandonner', true)) return;
-      stopTimer(); await kvSet('current', null); root.replaceChildren(); render(root);
+      stopRest(); await kvSet('current', null); root.replaceChildren(); render(root);
     };
     el.querySelector('#finish').onclick = async () => {
       const doneSets = cur.items.reduce((n, it) => n + it.sets.filter(s => s.done).length, 0);
       if (!doneSets && !await confirmBox('Aucune série cochée. Terminer quand même ?', 'Terminer')) return;
-      stopTimer();
+      stopRest();
       const end = Date.now();
       const cardioMin = cur.items.filter(i => i.cardio).reduce((n, i) => n + i.sets.reduce((m, s) => m + (s.done ? +s.min || 0 : 0), 0), 0);
       const minutes = Math.max(1, Math.round((end - cur.start) / 60000), cardioMin);
@@ -222,25 +222,3 @@ async function sessionView(root, cur) {
   };
   draw();
 }
-
-function stopTimer() { if (timer) { clearInterval(timer.iv); timer.el.remove(); timer = null; } }
-
-function startTimer(sec) {
-  stopTimer();
-  const end = Date.now() + sec * 1000;
-  const el = h('<div class="timer" role="timer" aria-live="polite"><div class="grow"><small style="color:inherit;opacity:.7">Repos</small><div class="big num" id="tt"></div></div><button class="small" id="m15">−15</button><button class="small" id="p15">+15</button><button class="small" id="sk">Passer</button></div>');
-  document.body.append(el);
-  timer = { el, end };
-  const tick = () => {
-    const left = Math.max(0, Math.round((timer.end - Date.now()) / 1000));
-    el.querySelector('#tt').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
-    if (left <= 0) { try { navigator.vibrate?.([200, 100, 200]); } catch { /* */ } toast('Repos terminé, série suivante !'); stopTimer(); }
-  };
-  timer.iv = setInterval(tick, 250);
-  el.querySelector('#m15').onclick = () => { timer.end -= 15000; tick(); };
-  el.querySelector('#p15').onclick = () => { timer.end += 15000; tick(); };
-  el.querySelector('#sk').onclick = stopTimer;
-  tick();
-}
-
-addEventListener('hashchange', () => { if (!location.hash.startsWith('#seance')) stopTimer(); });
