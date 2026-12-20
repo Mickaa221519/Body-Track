@@ -1,10 +1,10 @@
 // Onglet Chrono : la séance choisie, exercice par exercice, avec le chronomètre
 // de séance et le minuteur de repos (alerte 15 s avant la fin).
 import { h, esc } from '../ui.js';
-import { fmtClock } from '../calc.js';
+import { fmtClock, playlistLink } from '../calc.js';
 import { kvGet, kvSet } from '../store.js';
 import { loadExercises } from '../data.js';
-import { getPrograms } from '../state.js';
+import { getPrograms, getProfile } from '../state.js';
 import { startSession, weekday } from './seance.js';
 import { imgSrc, openExercise } from './exercices.js';
 import { onRest, startRest, adjustRest, stopRest, info } from '../timer.js';
@@ -14,7 +14,8 @@ let cleanup = () => {};
 
 export async function render(root) {
   cleanup();
-  const cur = await kvGet('current');
+  const [cur, profile] = await Promise.all([kvGet('current'), getProfile()]);
+  const music = musicButton(profile.playlist);
   const el = h('<div></div>');
   root.append(el);
   const offs = [];
@@ -31,7 +32,8 @@ export async function render(root) {
           <button class="block" id="free" style="margin-top:8px">Séance libre</button></div>
         ${programs.length ? '' : '<p class="mute" style="margin-top:10px">Astuce : crée tes programmes dans l\'onglet Séance pour les retrouver ici.</p>'}
       </div>
-      <h2>Minuteur de repos</h2><div id="rest"></div>`;
+      <h2>Minuteur de repos</h2><div id="rest"></div>
+      <div style="margin-top:12px">${music}</div>`;
     const go = async p => { await startSession(p, '#chrono'); root.replaceChildren(); render(root); };
     el.querySelectorAll('[data-start]').forEach(b => b.onclick = () => go(programs.find(p => p.id === b.dataset.start)));
     el.querySelector('#free').onclick = () => go(null);
@@ -51,6 +53,7 @@ export async function render(root) {
   el.innerHTML = `<div class="row" style="align-items:flex-end"><div class="grow"><small>${esc(cur.nom)}</small>
       <div class="big num" id="sw" aria-label="Temps de séance" style="font-size:40px;font-weight:700;line-height:1.1"></div></div>
       <a class="btn small ghost" href="#seance">Voir tout</a></div>
+    <div style="margin-top:10px">${music}</div>
     <div id="rest" style="margin-top:12px"></div>
     <div id="ex"></div>`;
 
@@ -117,6 +120,14 @@ export async function render(root) {
     };
   };
   drawEx();
+}
+
+// Bouton « Ma playlist » : ouvre la playlist dans Deezer / Apple Music / Spotify.
+function musicButton(link) {
+  const r = playlistLink(link);
+  if (!r) return '<a class="btn block ghost" id="music" href="#profil">🎵 Ajouter ma playlist</a>';
+  const href = r.app || r.url;
+  return `<a class="btn block" id="music" href="${esc(href)}"${r.app ? '' : ' target="_blank" rel="noopener"'}>🎵 Ma playlist <small style="color:inherit;opacity:.7">· ${esc(r.service)}</small></a>`;
 }
 
 // Carte du minuteur de repos (grand affichage).

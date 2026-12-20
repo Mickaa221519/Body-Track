@@ -168,3 +168,25 @@ export function needsSyncReminder({ now = Date.now(), lastSync = null, used = fa
   if (!used || new Date(now).getHours() < 18) return false;
   return !lastSync || now - lastSync > 3 * 3600_000;
 }
+
+// ---------- Ma playlist ----------
+/** Lien de playlist collé (avec ou sans texte autour) -> { service, url, app } ; app = lien qui ouvre directement l'appli (ou null). */
+export function playlistLink(text) {
+  const m = String(text || '').match(/https:\/\/[^\s"'<>]+/);
+  if (!m) return null;
+  let u;
+  try { u = new URL(m[0]); } catch { return null; }
+  const host = u.hostname.replace(/^www\./, '');
+  const url = u.href;
+  if (host === 'deezer.com') {
+    const p = u.pathname.match(/\/(playlist|album|artist|track)\/(\d+)/);
+    return { service: 'Deezer', url, app: p ? `deezer://www.deezer.com/${p[1]}/${p[2]}` : null };
+  }
+  if (host === 'link.deezer.com' || host === 'deezer.page.link') return { service: 'Deezer', url, app: null };
+  if (host === 'music.apple.com') return { service: 'Apple Music', url, app: url.replace(/^https:/, 'music:') };
+  if (host === 'open.spotify.com') {
+    const p = u.pathname.match(/\/(playlist|album|artist|track)\/([A-Za-z0-9]+)/);
+    return { service: 'Spotify', url, app: p ? `spotify:${p[1]}:${p[2]}` : null };
+  }
+  return null;
+}

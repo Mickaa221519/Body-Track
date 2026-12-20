@@ -1,6 +1,6 @@
 // Profil, objectifs calculés (modifiables), sauvegarde / restauration.
 import { h, esc, toast, confirmBox, fmt } from '../ui.js';
-import { targets, dayKey } from '../calc.js';
+import { targets, dayKey, playlistLink } from '../calc.js';
 import { getProfile, setProfile, getOverrides, setOverrides } from '../state.js';
 import { exportBackup, importBackup, validateBackup } from '../store.js';
 
@@ -28,6 +28,12 @@ export async function render(root) {
     </form>
     <h2>Mes objectifs du jour</h2>
     <div class="card" id="tg"></div>
+    <h2>Ma musique</h2>
+    <div class="card">
+      <div class="field" style="margin:0"><label for="pl">Lien de ma playlist muscu</label>
+        <input id="pl" type="url" inputmode="url" autocomplete="off" placeholder="Colle le lien Deezer, Apple Music ou Spotify" value="${esc(p.playlist ?? '')}"></div>
+      <small class="mute" id="plm">Dans Deezer ou Apple Music : ta playlist → Partager → Copier le lien, puis colle-le ici. Un bouton 🎵 l'ouvrira depuis l'onglet Chrono.</small>
+    </div>
     <h2>Sauvegarde</h2>
     <div class="card">
       <p class="mute">Tes données restent sur ce téléphone. Fais une sauvegarde de temps en temps (photos comprises) pour ne rien perdre, ou pour changer de téléphone.</p>
@@ -47,6 +53,20 @@ export async function render(root) {
   });
   const save = async () => { Object.assign(p, read()); await setProfile(p); drawTargets(); };
   form.addEventListener('change', save);
+  const pl = el.querySelector('#pl'), plm = el.querySelector('#plm');
+  const showPl = () => {
+    const r = playlistLink(pl.value);
+    if (!pl.value.trim()) plm.textContent = 'Dans Deezer ou Apple Music : ta playlist → Partager → Copier le lien, puis colle-le ici. Un bouton 🎵 l\'ouvrira depuis l\'onglet Chrono.';
+    else plm.innerHTML = r ? `<b style="color:var(--ok)">✓ Playlist ${esc(r.service)} enregistrée</b>` : '<b style="color:var(--warn)">Lien non reconnu : il faut un lien Deezer, Apple Music ou Spotify.</b>';
+  };
+  pl.onchange = async () => {
+    const r = playlistLink(pl.value);
+    if (r) pl.value = r.url;
+    p.playlist = r ? r.url : (pl.value.trim() ? p.playlist : '');
+    await setProfile(p);
+    showPl();
+  };
+  showPl();
   form.addEventListener('input', e => { if (e.target.tagName === 'INPUT') save(); });
   form.querySelectorAll('[data-sex]').forEach(b => b.onclick = () => {
     sex = b.dataset.sex;

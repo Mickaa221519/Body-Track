@@ -65,7 +65,7 @@ button.primary, .btn.primary { background: var(--acc); color: var(--acc-ink); }
 button.ghost { background: transparent; color: var(--mute); }
 button.danger { background: transparent; color: #f87171; }
 button.small { min-height: 36px; padding: 6px 12px; font-size: 14px; }
-button.block { width: 100%; }
+button.block, .btn.block { width: 100%; }
 button:disabled { opacity: .45; }
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
 input, select, textarea {

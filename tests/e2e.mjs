@@ -322,6 +322,29 @@ await step('rappel du soir : synchro Santé proposée après 18 h, disparaît un
   await c6.close();
 });
 
+await step('ma playlist : lien collé dans le profil -> bouton dans Chrono', async () => {
+  const c7 = await browser.newContext({ ...devices['iPhone 13'] });
+  const p7 = await c7.newPage();
+  await p7.goto(BASE + '#chrono');
+  await p7.waitForSelector('#music');
+  assert.equal(await p7.getAttribute('#music', 'href'), '#profil');
+  await p7.click('#music');
+  await p7.waitForSelector('#pl');
+  await p7.fill('#pl', 'pas un lien'); await p7.dispatchEvent('#pl', 'change');
+  await p7.waitForFunction(() => /non reconnu/.test(document.querySelector('#plm').textContent));
+  await p7.fill('#pl', 'Écoute ma playlist sur Deezer https://www.deezer.com/fr/playlist/1234567890'); await p7.dispatchEvent('#pl', 'change');
+  await p7.waitForFunction(() => /Deezer enregistrée/.test(document.querySelector('#plm').textContent));
+  assert.equal(await p7.inputValue('#pl'), 'https://www.deezer.com/fr/playlist/1234567890');
+  await p7.goto(BASE + '#chrono');
+  await p7.waitForSelector('#music');
+  assert.equal(await p7.getAttribute('#music', 'href'), 'deezer://www.deezer.com/playlist/1234567890');
+  assert.match(await p7.textContent('#music'), /Ma playlist.*Deezer/);
+  await p7.click('#free');
+  await p7.waitForSelector('#sw');
+  assert.equal(await p7.getAttribute('#music', 'href'), 'deezer://www.deezer.com/playlist/1234567890', 'aussi pendant la séance');
+  await c7.close();
+});
+
 assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));
 console.log('tous les parcours passent');
 await browser.close();
