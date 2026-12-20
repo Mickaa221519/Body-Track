@@ -345,6 +345,33 @@ await step('ma playlist : lien collé dans le profil -> bouton dans Chrono', asy
   await c7.close();
 });
 
+await step('historique des repas : jours passés, moyennes, ouvrir un jour', async () => {
+  const c8 = await browser.newContext({ ...devices['iPhone 13'] });
+  const p8 = await c8.newPage();
+  await p8.goto(BASE + '#repas');
+  const days = await p8.evaluate(async () => {
+    const { put } = await import('./js/store.js'); const { today } = await import('./js/state.js'); const { addDays } = await import('./js/calc.js');
+    const k = today(), d2 = addDays(k, -2), d10 = addDays(k, -10);
+    const meal = (id, day, nom, grams, kcal100, prot100) => put('meals', { id, day, slot: 'dejeuner', t: 1, foodId: id, nom, grams, kcal100, prot100, carb100: 20, fat100: 5 });
+    await meal('a', k, 'Riz', 200, 130, 2.7); await meal('b', d2, 'Poulet', 200, 165, 31); await meal('c', d10, 'Pâtes', 100, 350, 12);
+    return { k, d2, d10 };
+  });
+  await p8.reload();
+  await p8.click('#hist');
+  await p8.waitForSelector('#days');
+  assert.equal(await p8.locator('#days .day').count(), 2, '7 jours : aujourd\'hui et avant-hier');
+  assert.match(await p8.textContent('#days'), /Aujourd'hui[\s\S]*260 kcal[\s\S]*330 kcal/);
+  assert.match(await p8.textContent('main'), /Moyenne par jour noté \(2 jours\)[\s\S]*295/);
+  await p8.waitForSelector('#ch svg');
+  await p8.click('#per button[data-n="30"]');
+  await p8.waitForFunction(() => document.querySelectorAll('#days .day').length === 3);
+  await p8.click(`a[href="#repas-${days.d2}"]`);
+  await p8.waitForSelector('#prev');
+  assert.match(await p8.textContent('main'), /Poulet/);
+  assert.doesNotMatch(await p8.textContent('main'), /Riz/);
+  await c8.close();
+});
+
 assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));
 console.log('tous les parcours passent');
 await browser.close();

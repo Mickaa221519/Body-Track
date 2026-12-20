@@ -1,6 +1,6 @@
 // Repas du jour (table Ciqual), repas habituels, totaux, remarques ; widgets créatine et eau.
-import { h, esc, toast, sheet, fmt, pct, fmtDate, confirmBox } from '../ui.js';
-import { addDays, parseDay, remarks, sumNutrients } from '../calc.js';
+import { h, esc, toast, sheet, fmt, pct, fmtDate, confirmBox, lineChart } from '../ui.js';
+import { addDays, parseDay, remarks, sumNutrients, mealHistory, historyAverages } from '../calc.js';
 import { put, del, all, uid } from '../store.js';
 import { loadFoods, searchFoods, norm } from '../data.js';
 import { today, getDay, saveDay, mealsOf, targetsFor, recentDays, sessionsOf } from '../state.js';
@@ -12,8 +12,10 @@ const PORTIONS = [['oeuf', 50, '1 œuf'], ['banane', 120, '1 banane'], ['pomme',
 
 let day = null;
 
-export async function render(root) {
-  day = today();
+export async function render(root, hash = '') {
+  if (hash === 'repas-historique') return historyView(root);
+  const m = hash.match(/^repas-(\d{4}-\d{2}-\d{2})$/);
+  day = m && m[1] <= today() ? m[1] : today();
   const el = h('<div></div>');
   root.append(el);
   await draw(el);
@@ -37,6 +39,7 @@ async function draw(el) {
   }
   el.innerHTML = `
     <div class="row"><button class="ghost" id="prev" aria-label="Jour précédent">‹</button><h1 class="grow" style="text-align:center;margin:8px 0">${esc(label)}</h1><button class="ghost" id="next" aria-label="Jour suivant" ${isToday ? 'disabled' : ''}>›</button></div>
+    <a class="btn block ghost" id="hist" href="#repas-historique" style="margin-bottom:12px">📅 Historique des repas</a>
     <div class="card">
       <div class="row" style="align-items:flex-end;margin-bottom:10px"><div class="grow"><div class="big num">${fmt(tot.kcal)}</div><small>kcal sur ${t ? fmt(t.kcal) : '–'}</small></div>
       ${t ? `<div style="text-align:right"><b class="num">${fmt(Math.max(0, t.kcal - tot.kcal))}</b><br><small>restantes</small></div>` : ''}</div>
@@ -162,3 +165,47 @@ async function saveFav(items, slotName) {
 }
 
 export { slotFor };
+
+// ---------- Historique ----------
+const PERIODS = [[7, '7 jours'], [30, '30 jours'], [Infinity, 'Tout']];
+let period = 7;
+
+async function historyView(root) {
+  const k = today();
+  const meals = await all('meals');
+  const rows = mealHistory(meals, k, period);
+  const tgs = await Promise.all(rows.map(r => targetsFor(r.day)));
+  const avg = historyAverages(rows);
+  const tAvg = tgs.filter(Boolean);
+  const avgT = tAvg.length ? { kcal: Math.round(tAvg.reduce((n, t) => n + t.kcal, 0) / tAvg.length), protein: Math.round(tAvg.reduce((n, t) => n + t.protein, 0) / tAvg.length) } : null;
+  const label = d => d === k ? "Aujourd'hui" : d === addDays(k, -1) ? 'Hier' : fmtDate(parseDay(d), { weekday: 'long', day: 'numeric', month: 'long' });
+  const el = h(`<div>
+    <a class="btn small ghost" href="#repas">‹ Repas</a>
+    <h1 style="margin-top:12px">Historique des repas</h1>
+    <div class="chips" id="per" style="margin-bottom:12px">${PERIODS.map(([n, l]) => `<button data-n="${n}" aria-pressed="${n === period}">${l}</button>`).join('')}</div>
+    ${rows.length ? `
+    <div class="card">
+      <small>Moyenne par jour noté (${avg.days} jour${avg.days > 1 ? 's' : ''})</small>
+      <div class="grid2" style="margin-top:6px">
+        <div><div class="big num" style="font-size:26px">${fmt(avg.kcal)}</div><small>kcal${avgT ? ` / ${fmt(avgT.kcal)}` : ''}</small><div class="bar" style="margin-top:6px"><i style="width:${pct(avg.kcal, avgT?.kcal)}%"></i></div></div>
+        <div><div class="big num" style="font-size:26px">${fmt(avg.protein)}</div><small>g protéines${avgT ? ` / ${fmt(avgT.protein)}` : ''}</small><div class="bar${avgT && avg.protein >= avgT.protein * 0.95 ? ' ok' : ''}" style="margin-top:6px"><i style="width:${pct(avg.protein, avgT?.protein)}%"></i></div></div>
+      </div>
+    </div>
+    <div class="card"><small>Calories par jour</small><div id="ch" class="chart"></div></div>
+    <div id="days">${rows.map((r, i) => {
+      const t = tgs[i];
+      return `<a class="card day" href="#repas-${r.day}" style="display:block;color:inherit;text-decoration:none">
+        <div class="row"><h3 class="grow" style="text-transform:capitalize">${esc(label(r.day))}</h3><small>Voir ›</small></div>
+        <div class="row" style="margin:4px 0 6px"><b class="num grow">${fmt(r.kcal)} kcal</b><small class="num">${t ? `/ ${fmt(t.kcal)}` : ''}</small></div>
+        <div class="bar"><i style="width:${pct(r.kcal, t?.kcal)}%"></i></div>
+        <small class="num" style="display:block;margin-top:6px">Protéines ${fmt(r.protein)}${t ? ` / ${fmt(t.protein)}` : ''} g · Glucides ${fmt(r.carbs)} g · Lipides ${fmt(r.fat)} g</small>
+        <small class="mute" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.count} aliment${r.count > 1 ? 's' : ''} : ${esc(r.noms.join(', '))}</small>
+      </a>`;
+    }).join('')}</div>`
+    : '<p class="empty">Aucun repas noté sur cette période.</p>'}
+  </div>`);
+  root.append(el);
+  el.querySelectorAll('#per button').forEach(b => b.onclick = () => { period = +b.dataset.n; root.replaceChildren(); historyView(root); });
+  const ch = el.querySelector('#ch');
+  if (ch) lineChart(ch, rows.slice().reverse().map(r => ({ label: fmtDate(parseDay(r.day), { day: 'numeric', month: 'short' }), y: r.kcal })), 'kcal');
+}

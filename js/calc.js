@@ -190,3 +190,19 @@ export function playlistLink(text) {
   }
   return null;
 }
+
+// ---------- Historique des repas ----------
+/** Jours avec repas sur les n derniers jours (jusqu'à `k` inclus), du plus récent au plus ancien. */
+export function mealHistory(meals, k, n = 30) {
+  const from = Number.isFinite(n) ? addDays(k, -(n - 1)) : '';
+  const byDay = new Map();
+  for (const x of meals) if (x.day <= k && x.day >= from) (byDay.get(x.day) || byDay.set(x.day, []).get(x.day)).push(x);
+  return [...byDay.entries()].sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([day, items]) => ({ day, ...sumNutrients(items), count: items.length, noms: items.map(i => i.nom) }));
+}
+/** Moyennes kcal / protéines par jour noté. */
+export function historyAverages(rows) {
+  if (!rows.length) return { kcal: 0, protein: 0, days: 0 };
+  const s = rows.reduce((a, r) => ({ kcal: a.kcal + r.kcal, protein: a.protein + r.protein }), { kcal: 0, protein: 0 });
+  return { kcal: Math.round(s.kcal / rows.length), protein: Math.round(s.protein / rows.length), days: rows.length };
+}
