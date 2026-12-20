@@ -55,3 +55,7 @@ test('healthPayload : envoie seulement ce qui n\'a pas encore été envoyé', ()
   // nouvelle pesée
   assert.equal(healthPayload({ ...day, poids: 79.1 }, { ...day }).poids, 79.1);
 });
+
+test('parseHealth : « BT=… » sans le mot pas (raccourci mal tapé) -> 1re valeur = pas', () => {
+  assert.deepEqual(parseHealth('BT=9301;actif=412'), { pas: 9301, actif: 412, envoi: false });
+});

@@ -150,9 +150,11 @@ const num = v => { const n = parseFloat(String(v ?? '').replace(/[\s\u00a0\u202f
 /** Texte renvoyé par le raccourci, « BT;pas=8 123;actif=345,6 » -> { pas, actif } (null si ce n'en est pas un). */
 export function parseHealth(text) {
   const t = String(text || '').trim();
-  if (!t.startsWith('BT;')) return null;
+  if (!/^BT[;=]/.test(t)) return null;
   const o = {};
-  for (const part of t.slice(3).split(';')) { const [k, v] = part.split('='); if (k) o[k.trim()] = v; }
+  const parts = t.slice(2).split(';');
+  if (parts[0].startsWith('=')) o.pas = parts[0].slice(1); // « BT=9301;… » : le mot « pas » a été oublié
+  for (const part of parts) { const [k, v] = part.split('='); if (k?.trim()) o[k.trim()] = v; }
   const total = v => String(v ?? '').split(/[\r\n]+/).reduce((n, line) => n + num(line), 0); // une valeur par ligne -> somme
   return { pas: Math.round(total(o.pas)), actif: Math.round(total(o.actif)), envoi: String(o.envoi ?? '').trim() === '1' };
 }

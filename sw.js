@@ -1,7 +1,7 @@
 // Service worker : l'appli fonctionne hors ligne.
 // Coquille et données : servies depuis le cache, mises à jour en arrière-plan.
 // Images d'exercices : cache d'abord.
-const VERSION = 'v9';
+const VERSION = 'v10';
 const SHELL = `shell-${VERSION}`;
 const IMG = 'img-v1';
 const FILES = [

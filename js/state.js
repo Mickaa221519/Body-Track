@@ -34,7 +34,7 @@ export async function totalsOf(k) {
 
 export async function targetsFor(k) {
   const [p, o, min, d] = await Promise.all([getProfile(), getOverrides(), trainingMinutes(k), getDay(k)]);
-  return targets(p, o, min, Number.isFinite(d.sante?.actif) && (d.sante.pas > 0 || d.sante.actif > 0) ? d.sante.actif : null);
+  return targets(p, o, min, d.sante?.actif > 0 ? d.sante.actif : null);
 }
 
 // kcal des jours précédents (ignore les jours sans aucun repas noté)

@@ -11,7 +11,7 @@ export async function santeCard(d, t, onChange) {
     <div class="row"><h3 class="grow">Santé</h3><button class="ghost small" id="sg">Comment ça marche ?</button></div>
     ${s ? `<div class="grid2" style="margin:6px 0 4px">
         <div><div class="big num" style="font-size:26px">${fmt(s.pas)}</div><small>pas aujourd'hui</small></div>
-        <div><div class="big num" style="font-size:26px">${fmt(s.actif)}</div><small>kcal brûlées (actives)</small></div></div>
+        <div><div class="big num" style="font-size:26px">${s.actif > 0 ? fmt(s.actif) : "–"}</div><small>kcal brûlées (actives)</small></div></div>
         <small class="mute">Mis à jour à ${new Date(s.t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}${t?.kcalSource === 'sante' ? ' · ton objectif calories en tient compte' : ''}</small>`
       : '<p class="mute" style="margin:4px 0 0">Relie BODY TRACK à Santé : tes pas et les calories brûlées ajustent ton objectif, et tes repas, ton eau et ton poids partent dans Santé.</p>'}
     <div class="grid2" style="margin-top:12px">
