@@ -14,8 +14,16 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/app.css">
+<script>try{if(sessionStorage.getItem('introVue')==='1'&&!/[?&]intro\b/.test(location.search))document.documentElement.classList.add('sans-intro')}catch(e){}</script>
 </head>
 <body>
+<div id="intro" role="presentation">
+  <div class="in-wrap"><div class="in-ring"></div><div class="in-logo"><img src="icons/icon-512.png" alt="BODY TRACK" width="168" height="168"><i class="in-shine"></i></div></div>
+  <p class="in-hello">&nbsp;</p>
+  <p class="in-line">&nbsp;</p>
+  <div class="in-bar"><i></i></div>
+  <small class="in-skip">Touche pour passer</small>
+</div>
 <main id="app"><div class="empty">Chargement…</div></main>
 <nav class="tabs" aria-label="Navigation"></nav>
 <script type="module" src="js/app.js"></script>

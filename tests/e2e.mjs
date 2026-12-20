@@ -481,6 +481,37 @@ await step('chrono : ajouter un exercice en cours de séance ; eau : quantité l
   await c.close();
 });
 
+await step('intro : logo + salutation + séance du jour, touche pour passer, une fois par ouverture', async () => {
+  const c = await browser.newContext({ ...devices['iPhone 13'] });
+  const p = await c.newPage();
+  p.on('pageerror', e => errors.push(e.message));
+  // sans ?intro (navigateur de test) : pas d'intro
+  await p.goto(BASE + '#accueil');
+  await p.waitForFunction(() => !document.getElementById('intro'));
+  // un programme prévu aujourd'hui apparaît dans l'intro
+  await p.evaluate(async () => {
+    const wd = (new Date().getDay() + 6) % 7;
+    await (await import('./js/store.js')).kvSet('programs', [{ id: 'p1', nom: 'Push', jours: [wd], items: [] }]);
+  });
+  await p.evaluate(() => sessionStorage.clear());
+  await p.goto(BASE + '?intro#accueil');
+  await p.waitForSelector('#intro.go');
+  await p.waitForFunction(() => /Au programme : Push/.test(document.querySelector('#intro .in-line').textContent));
+  assert.match(await p.textContent('#intro .in-hello'), /Bonjour|Bon après-midi|Bonsoir|Encore debout/);
+  await p.click('#intro');
+  await p.waitForFunction(() => !document.getElementById('intro'));
+  await p.click('nav a[data-tab="repas"]'); // l'appli reste utilisable
+  // disparaît seule après ~2,6 s
+  await p.evaluate(() => sessionStorage.clear());
+  await p.reload();
+  await p.waitForSelector('#intro.go');
+  await p.waitForFunction(() => !document.getElementById('intro'), null, { timeout: 5000 });
+  // même ouverture (rechargement sans ?intro) : pas d'intro
+  await p.goto(BASE + '#accueil'); await p.reload();
+  assert.equal(await p.evaluate(() => getComputedStyle(document.getElementById('intro') || document.body).display === 'none' || !document.getElementById('intro')), true);
+  await c.close();
+});
+
 assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));
 console.log('tous les parcours passent');
 await browser.close();

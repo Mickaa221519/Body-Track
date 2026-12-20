@@ -1,12 +1,12 @@
 // Service worker : l'appli fonctionne hors ligne.
 // Coquille et données : servies depuis le cache, mises à jour en arrière-plan.
 // Images d'exercices : cache d'abord.
-const VERSION = 'v15';
+const VERSION = 'v16';
 const SHELL = `shell-${VERSION}`;
 const IMG = 'img-v1';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/app.js', 'js/ui.js', 'js/timer.js', 'js/sante.js', 'js/calc.js', 'js/store.js', 'js/data.js', 'js/state.js',
+  'js/app.js', 'js/intro.js', 'js/ui.js', 'js/timer.js', 'js/sante.js', 'js/calc.js', 'js/store.js', 'js/data.js', 'js/state.js',
   'js/views/accueil.js', 'js/views/seance.js', 'js/views/exercices.js', 'js/views/repas.js',
   'js/views/corps.js', 'js/views/profil.js', 'js/views/chrono.js', 'js/views/sante.js',
   'data/exercises.json', 'data/exercises-extra.json', 'data/foods.json',

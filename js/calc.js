@@ -230,3 +230,20 @@ export function waterMl(text, unit = 'cl') {
   const ml = Math.round(v * ({ ml: 1, cl: 10, L: 1000 }[unit] || 10));
   return Number.isFinite(ml) && ml > 0 && ml <= 5000 ? ml : 0;
 }
+
+// Intro au lancement : salutation selon l'heure + séance du jour ou phrase de motivation.
+export const INTRO_QUOTES = [
+  'Chaque rep compte.',
+  'Un jour de plus vers ton objectif.',
+  'La régularité bat le talent.',
+  'Récupère bien, reviens plus fort.',
+  'Pense à boire et à manger tes protéines.',
+  'Petit pas aujourd\'hui, grand changement demain.',
+];
+export function introMessage(hour, programsToday = [], seed = Math.random()) {
+  const hello = hour >= 5 && hour < 12 ? 'Bonjour' : hour >= 12 && hour < 18 ? 'Bon après-midi' : hour >= 18 && hour < 24 ? 'Bonsoir' : 'Encore debout ?';
+  const line = programsToday.length
+    ? `Au programme : ${programsToday.join(' + ')} 💪`
+    : INTRO_QUOTES[Math.min(INTRO_QUOTES.length - 1, Math.floor(seed * INTRO_QUOTES.length))];
+  return { hello, line };
+}

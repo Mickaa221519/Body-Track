@@ -2,6 +2,9 @@
 import { persist, kvGet, kvSet } from './store.js';
 import { ICON } from './ui.js';
 import './timer.js';
+import { intro } from './intro.js';
+
+intro();
 
 const TABS = [
   ['accueil', 'Accueil', ICON.home],
