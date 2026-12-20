@@ -71,8 +71,8 @@ function guide() {
     <h3>Version simple : tes pas et tes calories brûlées (4 étapes)</h3>
     <ol>
       ${li('Ouvre Raccourcis, touche « + » en haut à droite.', 'Touche le titre en haut → <b>Renommer</b> → écris <b>BODY TRACK</b>.')}
-      ${li('Cherche « échantillons » en bas et touche « Rechercher des échantillons de santé ».', 'Règle : type <b>Pas</b> · date de début <b>aujourd\'hui</b> · « Grouper par » <b>Jour</b> (sous « Afficher plus » si besoin).')}
-      ${li('Ajoute la même action une 2ᵉ fois.', 'Cette fois type <b>Énergie active</b> · aujourd\'hui · groupé par jour.')}
+      ${li('Cherche « rechercher » en bas et touche « <u>Rechercher</u> des échantillons de santé ».', '⚠️ Pas « Enregistrer un échantillon » (celle-là écrit dans Santé au lieu de lire). Règle : type <b>Nombre de pas</b> · date de début <b>aujourd\'hui</b> · « Grouper par » <b>Jour</b> si proposé.')}
+      ${li('Ajoute la même action une 2ᵉ fois.', 'Cette fois type <b>Énergie en activité</b> (ou « Énergie active ») · aujourd\'hui.')}
       ${li('Cherche « texte » et touche « Texte ». Écris :', '<code>BT;pas=</code> puis touche <b>Échantillons de santé</b> (le 1ᵉʳ) au-dessus du clavier, puis <code>;actif=</code> puis <b>Échantillons de santé</b> (le 2ᵉ).')}
       ${li('Cherche « presse » et touche « Copier dans le presse-papiers ». Touche OK.', 'Au premier essai, autorise Raccourcis à lire tes <b>pas</b> et ton <b>énergie active</b>.')}
     </ol>
