@@ -187,3 +187,4 @@ button[data-j][aria-pressed="true"] { background: var(--acc); color: var(--acc-i
 .guide ol { padding-left: 22px; margin: 0 0 12px; }
 .guide li { margin-bottom: 10px; }
 .guide code { background: var(--card2); padding: 1px 6px; border-radius: 6px; }
+.thumb.none { background: var(--card2); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; opacity: .8; }

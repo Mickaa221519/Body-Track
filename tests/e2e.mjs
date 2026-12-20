@@ -372,6 +372,62 @@ await step('historique des repas : jours passés, moyennes, ouvrir un jour', asy
   await c8.close();
 });
 
+await step('exercices : machines ajoutées + créer / utiliser / modifier / supprimer mon exercice', async () => {
+  const c9 = await browser.newContext({ ...devices['iPhone 13'] });
+  const p9 = await c9.newPage();
+  await p9.goto(BASE + '#exercices');
+  await p9.waitForSelector('#xl li');
+  assert.match(await p9.textContent('#xc'), /^943 exercices/);
+  await p9.fill('#xq', 'pendulum');
+  await p9.waitForFunction(() => /Pendulum squat/.test(document.querySelector('#xl').textContent));
+  // recherche sans résultat -> créer avec ce nom
+  await p9.fill('#xq', 'Presse Technogym');
+  await p9.waitForSelector('#xnew2');
+  await p9.click('#xnew2');
+  await p9.waitForSelector('#cn');
+  assert.equal(await p9.inputValue('#cn'), 'Presse Technogym');
+  await p9.selectOption('#cm', 'quadriceps');
+  await p9.fill('#ct', 'Siège cran 4\nPieds hauts');
+  const png = await p9.evaluate(async () => { const c = new OffscreenCanvas(1600, 1200); c.getContext('2d').fillRect(0, 0, 10, 10); const b = await c.convertToBlob({ type: 'image/jpeg' }); return Array.from(new Uint8Array(await b.arrayBuffer())); });
+  await p9.setInputFiles('#cf', { name: 'm.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(png) });
+  await p9.waitForSelector('#cp:not(.hidden)');
+  await p9.click('#cs');
+  // la fiche de l'exercice créé s'ouvre
+  await p9.waitForFunction(() => /Siège cran 4/.test(document.querySelector('.sheet')?.textContent || ''));
+  assert.match(await p9.textContent('.sheet'), /mon exercice[\s\S]*quadriceps/);
+  const saved = await p9.evaluate(async () => (await import('./js/store.js')).kvGet('customEx'));
+  assert.equal(saved.length, 1);
+  assert.match(saved[0].photo, /^data:image\//);
+  await p9.keyboard.press('Escape');
+  await p9.goto(BASE + '#exercices'); await p9.waitForSelector('#xl li');
+  await p9.click('#xe button[data-v="__perso"]');
+  await p9.waitForFunction(() => document.querySelector('#xc').textContent.startsWith('1 exercice'));
+  assert.match(await p9.textContent('#xl'), /Presse Technogym.*★ perso/);
+  // modifier
+  await p9.click('#xl [data-id]');
+  await p9.click('.sheet button:has-text("Modifier")');
+  await p9.waitForSelector('#cn');
+  await p9.fill('#cn', 'Presse Technogym 45°');
+  await p9.click('#cs');
+  await p9.waitForFunction(() => /Presse Technogym 45°/.test(document.querySelector('#xl').textContent));
+  // utilisable dans un programme
+  await p9.goto(BASE + '#seance'); await p9.click('#newp'); await p9.click('#addx');
+  await p9.waitForSelector('.sheet #xq');
+  await p9.fill('.sheet #xq', 'technogym');
+  await p9.waitForFunction(() => /Technogym/.test(document.querySelector('.sheet #xl')?.textContent || ''));
+  await p9.click('.sheet #xl [data-id]');
+  await p9.locator('.sheet').last().locator('#acts button', { hasText: 'Ajouter' }).click();
+  await p9.waitForFunction(() => /Presse Technogym 45°/.test(document.querySelector('.sheet')?.textContent || ''));
+  // supprimer
+  await p9.goto(BASE + '#exercices'); await p9.reload(); await p9.waitForSelector('#xl li');
+  await p9.click('#xe button[data-v="__perso"]');
+  await p9.click('#xl [data-id]');
+  await p9.click('.sheet button:has-text("Supprimer")');
+  await p9.click('.sheet button.danger:has-text("Supprimer"), dialog button:has-text("Supprimer")');
+  await p9.waitForFunction(() => document.querySelector('#xc').textContent.startsWith('0 exercice'));
+  await c9.close();
+});
+
 assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));
 console.log('tous les parcours passent');
 await browser.close();

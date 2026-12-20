@@ -26,4 +26,4 @@ L'icône « BODY TRACK » apparaît sur l'écran d'accueil. Au premier lancement
 
 - Site statique, sans serveur : HTML, CSS, JavaScript (modules), stockage IndexedDB, service worker.
 - Tests : `npm test` (calculs, sauvegarde, recherche) ; `node tests/e2e.mjs` (parcours complets dans un navigateur, serveur local sur le port 8765).
-- Données : `tools/build_exercises.py` (exercices, d'après free-exercise-db, domaine public) et `tools/build_foods.py` (table Ciqual de l'Anses).
+- Données : `tools/build_exercises.py` (exercices, d'après free-exercise-db, domaine public) et `tools/build_foods.py` (table Ciqual de l'Anses). `tools/build_extra.py` ajoute les machines et variantes manquantes (`data/exercises-extra.json`).

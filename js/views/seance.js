@@ -4,7 +4,7 @@ import { estimate1RM, parseDay, dayKey } from '../calc.js';
 import { all, put, del, kvGet, kvSet, uid } from '../store.js';
 import { loadExercises } from '../data.js';
 import { today, getPrograms, setPrograms } from '../state.js';
-import { pickExercise, openExercise, imgSrc } from './exercices.js';
+import { pickExercise, openExercise, imgSrc, hasImg } from './exercices.js';
 import { startRest, stopRest } from '../timer.js';
 
 export const JOURS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
@@ -174,7 +174,7 @@ async function sessionView(root, cur) {
     el.innerHTML = `<div class="row"><div class="grow"><h1 style="margin-bottom:4px">${esc(cur.nom)}</h1><small>Commencée il y a ${mins} min</small></div></div>
       ${cur.items.map((it, i) => `<div class="card">
         <div class="row" style="margin-bottom:8px"><button class="item ghost" data-info="${i}" style="justify-content:flex-start;padding:0;flex:1;text-align:left">
-          ${exList.find(e => e.id === it.exId)?.img ? `<img class="thumb" alt="" src="${imgSrc({ id: it.exId })}">` : ''}<b>${esc(it.nom)}</b></button>
+          ${hasImg(exList.find(e => e.id === it.exId)) ? `<img class="thumb" alt="" src="${esc(imgSrc(exList.find(e => e.id === it.exId)))}">` : ''}<b>${esc(it.nom)}</b></button>
           <button class="ghost small" data-rmx="${i}" aria-label="Retirer l'exercice">✕</button></div>
         <div class="set mute" style="font-size:13px"><span>#</span><span style="text-align:center">${it.cardio ? 'Minutes' : 'Répétitions'}</span><span style="text-align:center">${it.cardio ? 'km' : 'kg'}</span><span></span></div>
         ${it.sets.map((s, k) => `<div class="set"><span class="mute">${k + 1}</span>

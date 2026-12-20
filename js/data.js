@@ -23,5 +23,13 @@ export function filterExercises(list, { q = '', equip = '', muscle = '' } = {}) 
 }
 
 let ex = null, fo = null;
-export const loadExercises = () => (ex ??= fetch('data/exercises.json').then(r => r.json()));
+/** Bibliothèque complète : exercices de base + ajouts (machines…) + exercices perso de l'utilisateur. */
+export async function loadExercises() {
+  ex ??= Promise.all([
+    fetch('data/exercises.json').then(r => r.json()),
+    fetch('data/exercises-extra.json').then(r => (r.ok ? r.json() : [])).catch(() => []),
+  ]).then(([a, b]) => [...a, ...b]);
+  const { kvGet } = await import('./store.js');
+  return [...await ex, ...await kvGet('customEx', [])];
+}
 export const loadFoods = () => (fo ??= fetch('data/foods.json').then(r => r.json()));

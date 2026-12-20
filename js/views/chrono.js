@@ -6,7 +6,7 @@ import { kvGet, kvSet } from '../store.js';
 import { loadExercises } from '../data.js';
 import { getPrograms, getProfile } from '../state.js';
 import { startSession, weekday } from './seance.js';
-import { imgSrc, openExercise } from './exercices.js';
+import { imgSrc, hasImg, openExercise } from './exercices.js';
 import { onRest, startRest, adjustRest, stopRest, info } from '../timer.js';
 
 const PRESETS = [60, 90, 120, 180];
@@ -82,7 +82,7 @@ export async function render(root) {
         <div class="row" style="margin-bottom:10px">
           <button class="ghost small" id="prev" aria-label="Exercice précédent" ${focus === 0 ? 'disabled' : ''}>‹</button>
           <button class="ghost grow" id="info" style="justify-content:flex-start;gap:10px;text-align:left;padding:0">
-            ${e?.img ? `<img class="thumb" alt="" src="${imgSrc(e)}">` : ''}<span><b>${esc(it.nom)}</b><br><small>Exercice ${focus + 1} / ${cur.items.length}</small></span></button>
+            ${hasImg(e) ? `<img class="thumb" alt="" src="${esc(imgSrc(e))}">` : ''}<span><b>${esc(it.nom)}</b><br><small>Exercice ${focus + 1} / ${cur.items.length}</small></span></button>
           <button class="ghost small" id="next" aria-label="Exercice suivant" ${focus >= cur.items.length - 1 ? 'disabled' : ''}>›</button>
         </div>
         <div class="row" style="gap:6px;margin-bottom:12px;flex-wrap:wrap">${it.sets.map((x, j) => `<span class="chip${x.done ? ' on' : ''}${j === k ? ' cur' : ''}">${j + 1}${x.done ? ' ✓' : ''}</span>`).join('')}</div>

@@ -206,3 +206,20 @@ export function historyAverages(rows) {
   const s = rows.reduce((a, r) => ({ kcal: a.kcal + r.kcal, protein: a.protein + r.protein }), { kcal: 0, protein: 0 });
   return { kcal: Math.round(s.kcal / rows.length), protein: Math.round(s.protein / rows.length), days: rows.length };
 }
+
+// ---------- Exercices perso ----------
+export const EQUIPS = ['barre', 'haltères', 'poulie', 'machine', 'poids du corps', 'kettlebell', 'barre EZ', 'élastiques', 'médecine-ball', 'swiss-ball', 'rouleau', 'autre'];
+export const MUSCLE_LIST = ['pectoraux', 'dorsaux', 'milieu du dos', 'bas du dos', 'épaules', 'trapèzes', 'biceps', 'triceps', 'avant-bras', 'abdominaux', 'quadriceps', 'ischio-jambiers', 'fessiers', 'mollets', 'adducteurs', 'abducteurs', 'cou'];
+/** Formulaire « Créer mon exercice » -> exercice au même format que la bibliothèque (null si pas de nom). */
+export function makeCustomExercise({ nom, equip, muscle, cardio = false, notes = '', photo = null }, id) {
+  const n = String(nom || '').trim().replace(/\s+/g, ' ');
+  if (!n) return null;
+  return {
+    id, nom: n,
+    equip: EQUIPS.includes(equip) ? equip : 'autre',
+    muscles: MUSCLE_LIST.includes(muscle) ? [muscle] : [], muscles2: [],
+    niveau: 'perso', cat: cardio ? 'cardio' : 'musculation',
+    etapes: String(notes || '').split('\n').map(s => s.trim()).filter(Boolean),
+    img: 0, photo: photo || null, perso: true,
+  };
+}
