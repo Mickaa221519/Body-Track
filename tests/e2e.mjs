@@ -121,12 +121,10 @@ await step('programme -> accueil -> séance -> 2 séries -> historique ; eau aug
   await page.click('#sk');
   await page.click('[data-done="0:1"]');
   await page.click('#sk');
-  // simuler 61 min de séance
-  await page.evaluate(() => new Promise(r => { const q = indexedDB.open('appli-sport'); q.onsuccess = () => { const s = q.result.transaction('kv', 'readwrite').objectStore('kv'); const g = s.get('current'); g.onsuccess = () => { g.result.value.start -= 61 * 60000; s.put(g.result).onsuccess = r; }; }; }));
-  await page.reload();
-  await page.waitForSelector('#finish');
   await page.click('#finish');
   await page.waitForSelector('#hist .card');
+  // simuler 61 min de séance (sans changer de jour, même juste après minuit)
+  await page.evaluate(async () => { const { all, put } = await import('./js/store.js'); const [s] = await all('sessions'); s.minutes = 61; await put('sessions', s); });
   assert.match(await page.textContent('#hist'), /Haut du corps/);
   await page.waitForSelector('#prog svg, #prog p');
   await page.goto(BASE + '#accueil');
@@ -291,6 +289,16 @@ await step('santé : synchroniser -> raccourci, récupérer pas + kcal actives -
   await p5.fill('#pt', 'BT;pas=9000;actif=950');
   await p5.click('#ok');
   await p5.waitForFunction(() => /9\s?000/.test(document.querySelector('#sante')?.textContent || ''));
+  // raccourci mal réglé : aucun chiffre -> rien n'est écrasé, le texte reçu est affiché
+  const avant = await p5.textContent('main');
+  await p5.evaluate(() => navigator.clipboard.writeText('BT;pas=Pas;actif=Énergie active'));
+  await p5.click('#paste');
+  await p5.waitForSelector('#brut');
+  assert.equal(await p5.textContent('#brut'), 'BT;pas=Pas;actif=Énergie active');
+  await p5.click('#x');
+  await p5.reload(); await p5.waitForSelector('#sante');
+  assert.match(await p5.textContent('#sante'), /9\s?000/);
+  assert.match(await p5.textContent('main'), /3\s?208 kcal/); // 1958 + 950 + 300, inchangé
   await c5.close();
 });
 

@@ -26,6 +26,8 @@ export async function syncUrl() {
 export async function importHealth(text) {
   const r = parseHealth(text);
   if (!r) return null;
+  // Aucun chiffre trouvé : le raccourci est mal réglé. On n'écrase rien (l'objectif calories ne doit pas baisser).
+  if (!r.pas && !r.actif) return { ...r, vide: true, brut: String(text).trim() };
   const k = today();
   const d = await getDay(k);
   d.sante = { pas: r.pas, actif: r.actif, t: Date.now() };

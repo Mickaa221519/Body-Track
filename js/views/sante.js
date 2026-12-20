@@ -6,7 +6,7 @@ import { isIOS, syncUrl, importHealth, SHORTCUT } from '../sante.js';
 export async function santeCard(d, t, onChange) {
   const pending = await kvGet('santePending');
   if (!isIOS() && !d.sante) return null;
-  const s = d.sante;
+  const s = d.sante && (d.sante.pas > 0 || d.sante.actif > 0) ? d.sante : null;
   const el = h(`<div class="card" id="sante">
     <div class="row"><h3 class="grow">Santé</h3><button class="ghost small" id="sg">Comment ça marche ?</button></div>
     ${s ? `<div class="grid2" style="margin:6px 0 4px">
@@ -30,11 +30,24 @@ export async function santeCard(d, t, onChange) {
   async function done(text) {
     const r = await importHealth(text);
     if (!r) return false;
+    if (r.vide) { emptySheet(r.brut); return true; }
     toast(`Santé : ${fmt(r.pas)} pas, ${fmt(r.actif)} kcal actives`);
     onChange();
     return true;
   }
   return el;
+}
+
+function emptySheet(brut) {
+  const el = h(`<div><h2 style="margin-top:0">Le raccourci n'a trouvé aucun chiffre</h2>
+    <p>BODY TRACK a bien reçu ceci :</p>
+    <pre id="brut" style="white-space:pre-wrap;word-break:break-word;background:var(--card2);padding:12px;border-radius:12px;font-size:15px">${esc(brut)}</pre>
+    <p class="mute">Il devrait y avoir des chiffres après <b>pas=</b> et <b>actif=</b>. Ton objectif calories n'a pas été modifié.</p>
+    <p class="mute">À vérifier dans le raccourci : type <b>Pas</b> / <b>Énergie active</b>, date de début <b>aujourd'hui</b>, et l'accès à Santé autorisé (Réglages → Santé → Accès aux données → Raccourcis).</p>
+    <p class="mute">Fais une capture de cet écran et du raccourci pour obtenir de l'aide.</p>
+    <button class="block" id="x">Fermer</button></div>`);
+  const close = sheet(el);
+  el.querySelector('#x').onclick = close;
 }
 
 function pasteSheet(done) {
