@@ -5,7 +5,7 @@ import { all, kvGet } from '../store.js';
 import { today, getDay, mealsOf, targetsFor, recentDays, getPrograms, getProfile, sessionsOf } from '../state.js';
 import { creatineWidget, waterWidget } from './repas.js';
 import { startSession, weekday } from './seance.js';
-import { santeCard } from './sante.js';
+import { santeCard, syncReminder } from './sante.js';
 
 export async function render(root) {
   const k = today();
@@ -31,6 +31,7 @@ export async function render(root) {
     <h1>${wk ? `${wk} semaine${wk > 1 ? 's' : ''} d'affilée` : 'Prêt ?'}</h1>
     ${profile.weightKg ? '' : '<div class="remark">Commence par remplir ton <a href="#profil">profil</a> (taille, poids, âge, objectif) pour calculer tes objectifs.</div>'}
     <div class="card hero">${hero}</div>
+    <div id="rap"></div>
     ${rem.slice(0, 2).map(r => `<div class="remark">${esc(r)}</div>`).join('')}
     <a href="#repas" class="card" style="display:block;color:inherit;text-decoration:none">
       <div class="row"><h3 class="grow">Repas du jour</h3><small>Voir ›</small></div>
@@ -45,6 +46,8 @@ export async function render(root) {
   root.append(el);
   const redraw = () => { root.replaceChildren(); render(root); };
   el.querySelector('#w').append(creatineWidget(d, t, redraw), waterWidget(d, t, redraw));
+  const rp = await syncReminder(d, redraw);
+  if (rp) el.querySelector('#rap').append(rp);
   const sc = await santeCard(d, t, redraw);
   if (sc) el.querySelector('#sa').append(sc);
   el.querySelector('#go')?.addEventListener('click', () => startSession(todays[0]));

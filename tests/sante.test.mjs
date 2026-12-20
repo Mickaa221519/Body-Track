@@ -59,3 +59,17 @@ test('healthPayload : envoie seulement ce qui n\'a pas encore été envoyé', ()
 test('parseHealth : « BT=… » sans le mot pas (raccourci mal tapé) -> 1re valeur = pas', () => {
   assert.deepEqual(parseHealth('BT=9301;actif=412'), { pas: 9301, actif: 412, envoi: false });
 });
+
+import { needsSyncReminder } from '../js/calc.js';
+test('rappel du soir : à partir de 18 h, si pas de synchro depuis 3 h, seulement si le raccourci est utilisé', () => {
+  const now = new Date(2026, 11, 20, 20, 0).getTime();
+  const h = n => n * 3600_000;
+  assert.equal(needsSyncReminder({ now, lastSync: null, used: true }), true);
+  assert.equal(needsSyncReminder({ now, lastSync: now - h(4), used: true }), true);
+  assert.equal(needsSyncReminder({ now, lastSync: now - h(1), used: true }), false);
+  assert.equal(needsSyncReminder({ now, lastSync: null, used: false }), false, 'raccourci jamais utilisé');
+  const midi = new Date(2026, 11, 20, 12, 0).getTime();
+  assert.equal(needsSyncReminder({ now: midi, lastSync: null, used: true }), false, 'avant 18 h');
+  const veille = new Date(2026, 11, 19, 23, 0).getTime();
+  assert.equal(needsSyncReminder({ now: new Date(2026, 11, 20, 18, 30).getTime(), lastSync: veille, used: true }), true);
+});

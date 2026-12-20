@@ -302,6 +302,26 @@ await step('santé : synchroniser -> raccourci, récupérer pas + kcal actives -
   await c5.close();
 });
 
+await step('rappel du soir : synchro Santé proposée après 18 h, disparaît une fois faite', async () => {
+  const c6 = await browser.newContext({ ...devices['iPhone 13'], permissions: ['clipboard-read', 'clipboard-write'] });
+  const p6 = await c6.newPage();
+  const soir = new Date(); soir.setHours(20, 0, 0, 0);
+  await p6.clock.install({ time: soir });
+  await p6.goto(BASE);
+  await p6.waitForSelector('#sante');
+  assert.equal(await p6.locator('#rappel').count(), 0, 'pas de rappel tant que le raccourci n\'a jamais servi');
+  await p6.evaluate(async () => { const { kvSet } = await import('./js/store.js'); await kvSet('santeUsed', true); });
+  await p6.reload(); await p6.waitForSelector('#rappel');
+  await p6.click('#rsync');
+  await p6.waitForFunction(() => !!window.__raccourci);
+  await p6.evaluate(() => navigator.clipboard.writeText('BT;pas=7000;actif=300'));
+  await p6.waitForFunction(() => /Récupérer/.test(document.querySelector('#paste')?.textContent || ''));
+  await p6.click('#paste');
+  await p6.waitForFunction(() => /7\s?000/.test(document.querySelector('#sante')?.textContent || ''));
+  assert.equal(await p6.locator('#rappel').count(), 0, 'rappel disparu après la synchro');
+  await c6.close();
+});
+
 assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));
 console.log('tous les parcours passent');
 await browser.close();

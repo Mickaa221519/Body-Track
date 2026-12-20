@@ -36,5 +36,6 @@ export async function importHealth(text) {
   if (pending?.day === k && r.envoi) d.santeSent = { ...pending.data, day: k };
   await kvSet('santePending', null);
   await saveDay(d);
+  await kvSet('santeUsed', true); // le raccourci marche : on pourra rappeler de synchroniser
   return r;
 }

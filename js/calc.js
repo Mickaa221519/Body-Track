@@ -163,3 +163,8 @@ export function healthPayload(day, sent = {}) {
   const d = k => Math.max(0, Math.round((day[k] || 0) - (sent[k] || 0)));
   return { eau: d('eau'), kcal: d('kcal'), prot: d('prot'), poids: day.poids > 0 && day.poids !== sent.poids ? day.poids : 0 };
 }
+/** Rappel du soir : à partir de 18 h, si aucune synchro Santé depuis 3 h (lastSync = ms de la dernière synchro du jour, ou null). */
+export function needsSyncReminder({ now = Date.now(), lastSync = null, used = false }) {
+  if (!used || new Date(now).getHours() < 18) return false;
+  return !lastSync || now - lastSync > 3 * 3600_000;
+}

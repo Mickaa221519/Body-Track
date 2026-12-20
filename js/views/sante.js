@@ -1,7 +1,25 @@
 // Carte « Santé » de l'accueil + guide pour créer le raccourci Apple.
 import { h, esc, fmt, toast, sheet } from '../ui.js';
+import { needsSyncReminder } from '../calc.js';
 import { kvGet } from '../store.js';
 import { isIOS, syncUrl, importHealth, SHORTCUT } from '../sante.js';
+
+async function syncNow(onChange) {
+  const u = await syncUrl();
+  window.__raccourci = u;
+  location.href = u;
+  setTimeout(onChange, 800);
+}
+
+/** Rappel du soir en haut de l'accueil (null s'il n'y a pas lieu). */
+export async function syncReminder(d, onChange) {
+  if (!needsSyncReminder({ lastSync: d.sante?.t ?? null, used: await kvGet('santeUsed') })) return null;
+  const el = h(`<div class="remark" id="rappel"><div class="row" style="gap:10px">
+    <span class="grow">C'est le soir : synchronise Santé pour mettre à jour tes pas et ton objectif calories.</span>
+    <button class="primary small" id="rsync">Synchroniser</button></div></div>`);
+  el.querySelector('#rsync').onclick = () => syncNow(onChange);
+  return el;
+}
 
 export async function santeCard(d, t, onChange) {
   const pending = await kvGet('santePending');
@@ -20,7 +38,7 @@ export async function santeCard(d, t, onChange) {
     </div>
   </div>`);
   el.querySelector('#sg').onclick = guide;
-  el.querySelector('#sync').onclick = async () => { const u = await syncUrl(); window.__raccourci = u; location.href = u; setTimeout(onChange, 800); };
+  el.querySelector('#sync').onclick = () => syncNow(onChange);
   el.querySelector('#paste').onclick = async () => {
     let text = null;
     try { text = await navigator.clipboard.readText(); } catch { /* refusé ou indisponible */ }
