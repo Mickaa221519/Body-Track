@@ -223,3 +223,10 @@ export function makeCustomExercise({ nom, equip, muscle, cardio = false, notes =
     img: 0, photo: photo || null, perso: true,
   };
 }
+
+// Eau saisie à la main : texte + unité (ml, cl, L) -> ml ; 0 si invalide ou > 5 L d'un coup.
+export function waterMl(text, unit = 'cl') {
+  const v = parseFloat(String(text ?? '').trim().replace(',', '.'));
+  const ml = Math.round(v * ({ ml: 1, cl: 10, L: 1000 }[unit] || 10));
+  return Number.isFinite(ml) && ml > 0 && ml <= 5000 ? ml : 0;
+}

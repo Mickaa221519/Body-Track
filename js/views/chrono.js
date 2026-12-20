@@ -5,8 +5,8 @@ import { fmtClock, playlistLink } from '../calc.js';
 import { kvGet, kvSet } from '../store.js';
 import { loadExercises } from '../data.js';
 import { getPrograms, getProfile } from '../state.js';
-import { startSession, weekday } from './seance.js';
-import { imgSrc, hasImg, openExercise } from './exercices.js';
+import { startSession, weekday, makeItem, isCardio } from './seance.js';
+import { imgSrc, hasImg, openExercise, pickExercise } from './exercices.js';
 import { onRest, startRest, adjustRest, stopRest, info } from '../timer.js';
 
 const PRESETS = [60, 90, 120, 180];
@@ -55,7 +55,8 @@ export async function render(root) {
       <a class="btn small ghost" href="#seance">Voir tout</a></div>
     <div style="margin-top:10px">${music}</div>
     <div id="rest" style="margin-top:12px"></div>
-    <div id="ex"></div>`;
+    <div id="ex"></div>
+    <button class="block" id="addx" style="margin-top:12px">+ Ajouter un exercice</button>`;
 
   const sw = el.querySelector('#sw');
   const tickSw = () => { sw.textContent = fmtClock((Date.now() - cur.start) / 1000); };
@@ -68,7 +69,7 @@ export async function render(root) {
   const exBox = el.querySelector('#ex');
   const drawEx = () => {
     if (!cur.items.length) {
-      exBox.innerHTML = `<div class="card"><p>Aucun exercice dans cette séance.</p><a class="btn block" href="#seance">Ajouter des exercices</a></div>`;
+      exBox.innerHTML = `<div class="card"><p style="margin:0">Aucun exercice pour l'instant : ajoute-les au fur et à mesure.</p></div>`;
       return;
     }
     const it = cur.items[focus];
@@ -120,6 +121,16 @@ export async function render(root) {
     };
   };
   drawEx();
+
+  // Ajout d'un exercice en cours de route : il devient l'exercice affiché.
+  el.querySelector('#addx').onclick = async () => {
+    const e = await pickExercise();
+    if (!e) return;
+    cur.items.push(await makeItem({ exId: e.id, nom: e.nom, cardio: isCardio(e), sets: 3, reps: 10, rest: 90 }));
+    if (!exList.some(x => x.id === e.id)) exList.push(e);
+    focus = cur.items.length - 1; cur.focus = focus;
+    await save(); drawEx();
+  };
 }
 
 // Bouton « Ma playlist » : ouvre la playlist dans Deezer / Apple Music / Spotify.

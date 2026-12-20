@@ -428,6 +428,59 @@ await step('exercices : machines ajoutées + créer / utiliser / modifier / supp
   await c9.close();
 });
 
+await step('chrono : ajouter un exercice en cours de séance ; eau : quantité libre', async () => {
+  const c = await browser.newContext({ ...devices['iPhone 13'] });
+  const p = await c.newPage();
+  p.on('pageerror', e => errors.push(e.message));
+  await p.goto(BASE + '#chrono');
+  await p.click('#free');
+  await p.waitForSelector('#addx');
+  assert.match(await p.textContent('#ex'), /Aucun exercice/);
+  await p.click('#addx');
+  await p.waitForSelector('.sheet #xq');
+  await p.fill('.sheet #xq', 'pendulum');
+  await p.waitForFunction(() => /Pendulum/.test(document.querySelector('.sheet #xl')?.textContent || ''));
+  await p.click('.sheet #xl [data-id]');
+  await p.locator('.sheet').last().locator('#acts button', { hasText: 'Ajouter' }).click();
+  await p.waitForFunction(() => /Pendulum squat[\s\S]*Exercice 1 \/ 1/.test(document.querySelector('#ex')?.textContent || ''));
+  await p.waitForFunction(() => !document.querySelector('.sheet'));
+  // un 2e exercice devient l'exercice affiché
+  await p.click('#addx');
+  await p.fill('.sheet #xq', 'nordic');
+  await p.waitForFunction(() => /Nordic/.test(document.querySelector('.sheet #xl')?.textContent || ''));
+  await p.click('.sheet #xl [data-id]');
+  await p.locator('.sheet').last().locator('#acts button', { hasText: 'Ajouter' }).click();
+  await p.waitForFunction(() => /Nordic curl[\s\S]*Exercice 2 \/ 2/.test(document.querySelector('#ex')?.textContent || ''));
+  const cur = await p.evaluate(async () => (await import('./js/store.js')).kvGet('current'));
+  assert.equal(cur.items.length, 2);
+  assert.equal(cur.items[1].sets.length, 3);
+  // eau : quantité libre
+  await p.goto(BASE + '#repas');
+  await p.click('#wother');
+  await p.waitForSelector('.sheet #wv');
+  await p.fill('#wv', '60');
+  await p.waitForFunction(() => /600 ml/.test(document.querySelector('#wm').textContent));
+  await p.click('#wadd');
+  await p.waitForFunction(() => !document.querySelector('.sheet'));
+  await p.click('#wother');
+  await p.click('.sheet [data-u="L"]');
+  await p.fill('#wv', '1,5');
+  await p.click('#wadd');
+  await p.click('#wother');
+  await p.click('.sheet [data-q="330"]');
+  await p.click('#wother');
+  await p.fill('#wv', '20');
+  await p.click('#wrm'); // corriger : retirer 20 cl
+  await p.waitForFunction(() => !document.querySelector('.sheet'));
+  const day = await p.evaluate(async () => (await import('./js/state.js')).getDay((await import('./js/state.js')).today()));
+  assert.equal(day.water, 600 + 1500 + 330 - 200);
+  await p.click('#wother');
+  await p.fill('#wv', '9');
+  await p.click('.sheet [data-u="L"]');
+  assert.match(await p.textContent('#wm'), /non valide/);
+  await c.close();
+});
+
 assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));
 console.log('tous les parcours passent');
 await browser.close();

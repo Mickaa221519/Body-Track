@@ -1,6 +1,6 @@
 // Repas du jour (table Ciqual), repas habituels, totaux, remarques ; widgets créatine et eau.
 import { h, esc, toast, sheet, fmt, pct, fmtDate, confirmBox, lineChart } from '../ui.js';
-import { addDays, parseDay, remarks, sumNutrients, mealHistory, historyAverages } from '../calc.js';
+import { addDays, waterMl, parseDay, remarks, sumNutrients, mealHistory, historyAverages } from '../calc.js';
 import { put, del, all, uid } from '../store.js';
 import { loadFoods, searchFoods, norm } from '../data.js';
 import { today, getDay, saveDay, mealsOf, targetsFor, recentDays, sessionsOf } from '../state.js';
@@ -81,11 +81,44 @@ export function waterWidget(d, t, onChange) {
   const tg = t?.water || 0;
   const el = h(`<div class="card" style="margin:0"><div class="row"><h3 class="grow">Eau</h3><small class="num">${fmt(d.water / 1000, 2)} / ${tg ? fmt(tg / 1000, 1) : '–'} L</small></div>
     <div class="bar${tg && d.water >= tg ? ' ok' : ''}" style="margin:6px 0 10px"><i style="width:${pct(d.water, tg)}%"></i></div>
-    <div class="row"><button class="small grow" style="padding:6px 4px" data-ml="250">+25cl</button><button class="small grow" style="padding:6px 4px" data-ml="500">+50cl</button><button class="small ghost" data-ml="-250" aria-label="Retirer 25 cl">−</button></div></div>`);
-  el.querySelectorAll('[data-ml]').forEach(b => b.onclick = async () => {
-    d.water = Math.max(0, (d.water || 0) + +b.dataset.ml); await saveDay(d); onChange?.();
-  });
+    <div class="row"><button class="small grow" style="padding:6px 4px" data-ml="250">+25cl</button><button class="small grow" style="padding:6px 4px" data-ml="500">+50cl</button><button class="small grow" style="padding:6px 4px" id="wother">Autre…</button><button class="small ghost" data-ml="-250" aria-label="Retirer 25 cl">−</button></div></div>`);
+  const add = async ml => { d.water = Math.max(0, (d.water || 0) + ml); await saveDay(d); onChange?.(); };
+  el.querySelectorAll('[data-ml]').forEach(b => b.onclick = () => add(+b.dataset.ml));
+  el.querySelector('#wother').onclick = () => waterSheet(add);
   return el;
+}
+
+// Quantité d'eau libre : une gourde, une bouteille, un verre…
+function waterSheet(add) {
+  const UNITS = ['ml', 'cl', 'L'];
+  let unit = 'cl';
+  const el = h(`<div><h2 style="margin-top:0">Ajouter de l'eau</h2>
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:12px" id="wq">
+      ${[[330, '33 cl'], [750, '75 cl'], [1000, '1 L'], [1500, '1,5 L']].map(([ml, l]) => `<button class="small" data-q="${ml}">${l}</button>`).join('')}</div>
+    <label><small>Ou ta quantité</small>
+      <div class="row" style="gap:8px"><input id="wv" class="grow" type="text" inputmode="decimal" placeholder="ex. 60" autocomplete="off">
+      <span class="row" style="gap:4px" id="wu">${UNITS.map(u => `<button class="small chip${u === unit ? ' on' : ''}" data-u="${u}" aria-pressed="${u === unit}">${u}</button>`).join('')}</span></div></label>
+    <p class="mute" id="wm" style="min-height:1.3em;margin:8px 0"></p>
+    <div class="grid2"><button id="wrm">Retirer</button><button class="primary" id="wadd">Ajouter</button></div></div>`);
+  const close = sheet(el);
+  const inp = el.querySelector('#wv'), msg = el.querySelector('#wm');
+  const preview = () => { const ml = waterMl(inp.value, unit); msg.textContent = inp.value.trim() ? (ml ? `= ${fmt(ml)} ml` : 'Quantité non valide (5 L maximum)') : ''; };
+  el.querySelectorAll('[data-u]').forEach(b => b.onclick = () => {
+    unit = b.dataset.u;
+    el.querySelectorAll('[data-u]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    preview();
+  });
+  inp.oninput = preview;
+  const go = async sign => {
+    const ml = waterMl(inp.value, unit);
+    if (!ml) { msg.textContent = 'Indique une quantité (5 L maximum).'; inp.focus(); return; }
+    close(); await add(sign * ml); toast(`${sign > 0 ? '+' : '−'}${fmt(ml)} ml d'eau`);
+  };
+  el.querySelectorAll('[data-q]').forEach(b => b.onclick = async () => { close(); await add(+b.dataset.q); toast(`+${b.textContent} d'eau`); });
+  el.querySelector('#wadd').onclick = () => go(1);
+  el.querySelector('#wrm').onclick = () => go(-1);
+  inp.onkeydown = e => { if (e.key === 'Enter') go(1); };
+  setTimeout(() => inp.focus({ preventScroll: true }), 50);
 }
 
 // ---------- Ajout d'aliments ----------

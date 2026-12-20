@@ -9,7 +9,7 @@ import { startRest, stopRest } from '../timer.js';
 
 export const JOURS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 export const weekday = (d = new Date()) => (d.getDay() + 6) % 7; // 0 = lundi
-const isCardio = e => e?.cat === 'cardio';
+export const isCardio = e => e?.cat === 'cardio';
 
 export async function render(root) {
   const cur = await kvGet('current');
