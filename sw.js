@@ -1,7 +1,7 @@
 // Service worker : l'appli fonctionne hors ligne.
 // Coquille et données : servies depuis le cache, mises à jour en arrière-plan.
 // Images d'exercices : cache d'abord.
-const VERSION = 'v16';
+const VERSION = 'v17';
 const SHELL = `shell-${VERSION}`;
 const IMG = 'img-v1';
 const FILES = [
@@ -24,7 +24,8 @@ self.addEventListener('message', e => { if (e.data === 'SKIP') self.skipWaiting(
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== SHELL && k !== IMG).map(k => caches.delete(k))))
+      // Domaine github.io partagé avec d'autres applis (mah-jong…) : n'effacer que nos anciens caches.
+      .then(keys => Promise.all(keys.filter(k => /^(shell|img)-v\d+$/.test(k) && k !== SHELL && k !== IMG).map(k => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
