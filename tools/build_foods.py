@@ -539,7 +539,39 @@ WORLD = [(re.compile(p), a) for p, a in [
 ]]
 
 
+BRUNCH = re.compile(r'(^oeuf (dur|au plat|brouille|poche|a la coque)|^omelette (nature|au fromage|aux|a la)|^filet de bacon|^lardon|^pain perdu|^pancake|^crepe, nature|^gaufre|'
+                    r'^croissant(?! au jambon)|^pain au chocolat|^pain aux raisins|^brioche|^chausson|^biscotte|^pain de mie|^baguette|^pain complet|^pain de campagne|^tartine|'
+                    r'^muesli|^granola|^porridge|^overnight|^flocons d.avoine|^cereales pour petit|^petales de|^bagel|^pain bagel|^rostis|^haricots blancs a la sauce|'
+                    r'^jus d.orange|^jus de pamplemousse|^jus multifruits|^smoothie|^cafe|^the |^the,|^chocolat chaud|^cappuccino|^confiture|^miel|^beurre a 80|^pate a tartiner|'
+                    r'^yaourt nature|^fromage blanc nature|^skyr|^acai|^chia|^saumon fume)')
+BRUNCH_CANON = {'Oeuf dur': 'oeuf|oeufs|egg|eggs', 'Omelette nature, faite maison': 'omelette', 'Pancake nature (fait maison)': 'pancake|pancakes',
+                'Crêpe, nature, préemballée, rayon frais': 'crepe|crepes', 'Oeuf brouillé, avec matière grasse': 'oeufs brouilles|oeuf brouille|oeufs brouille'}
+EGG_PORTIONS = [
+    (r"^oeuf, blanc .*(cru|cuit)", [[30, "1 blanc d'œuf"], [120, '4 blancs']]), (r"^oeuf, jaune .*(cru|cuit)", [[18, "1 jaune d'œuf"]]),
+    (r'^oeuf, .*en poudre', [[10, '1 c. à soupe']]), (r'^oeuf de caille', [[10, '1 œuf de caille']]), (r'^oeuf (cru|de cane|de dinde|d.oie)', [[50, '1 œuf'], [100, '2 œufs']]),
+    (r'^oeufs de (cabillaud|lompe|lump|saumon|truite)', [[15, '1 c. à soupe']]), (r'^pain perdu', [[80, '1 tranche'], [160, '2 tranches']]),
+]
+EGG_PORTIONS = [(re.compile(p), po) for p, po in EGG_PORTIONS]
+
+
 def enrich(row, group=None):
+    n = norm(row['nom'])
+    if group == '_brunch' or BRUNCH.search(n):
+        row['a'] = ' '.join(filter(None, [row.get('a', ''), 'petit dejeuner petit dej petit-dejeuner brunch'] + (['eggs'] if n.startswith(('oeuf ', 'oeufs ')) else []) + (['french toast'] if n.startswith('pain perdu') else [])))
+        if row['nom'] in BRUNCH_CANON:
+            row['c'], row['ck'] = 1, BRUNCH_CANON[row['nom']]
+            row['a'] += ' ' + BRUNCH_CANON[row['nom']].replace('|', ' ')
+        if group == '_brunch':
+            return row
+    pre = next((po for rx, po in EGG_PORTIONS if rx.search(n)), None)
+    if pre:
+        row = _enrich_rest(row, group)
+        row['po'] = pre
+        return row
+    return _enrich_rest(row, group)
+
+
+def _enrich_rest(row, group=None):
     n = norm(row['nom'])
     w = [a for rx, a in WORLD if rx.search(n)]
     if w:

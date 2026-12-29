@@ -86,7 +86,7 @@ await step('corps : photo 4000x3000 réduite à 1200 px, pesée', async () => {
   const w = await page.evaluate(() => new Promise(r => { const q = indexedDB.open('appli-sport'); q.onsuccess = () => { const t = q.result.transaction('photos').objectStore('photos').getAll(); t.onsuccess = () => r(t.result[0].w); }; }));
   assert.equal(w, 1200);
   await page.click('#addw'); await page.fill('#kg', '79.4'); await page.click('#ok');
-  await page.waitForFunction(() => document.querySelector('.big').textContent.includes('79,4'));
+  await page.waitForFunction(() => document.querySelector('.big')?.textContent.includes('79,4'));
   await shot('corps');
 });
 
@@ -625,6 +625,14 @@ await step('repas : boissons en ml (canette de soda), pains du boulanger (1/2 ba
   assert.equal(await p.inputValue('#gr'), '350');
   await p.click('#ok');
   await p.waitForFunction(() => /Butter chicken \(poulet au beurre, sauce tomate-crème\)\s*350 g/.test(document.querySelector('main').textContent));
+  // brunch : raccourci puis avocado toast, 1 tartine = 150 g
+  await p.click('[data-add="petitdej"]');
+  await p.click('#qk [data-q="brunch"]');
+  await p.fill('#q', 'avocado toast');
+  await p.click('#res [data-id]:has-text("Avocado toast (pain grillé, avocat)")');
+  assert.equal(await p.inputValue('#gr'), '150');
+  await p.click('#ok');
+  await p.waitForFunction(() => /Avocado toast \(pain grillé, avocat\)\s*150 g/.test(document.querySelector('main').textContent));
   // cocktail par mot-clé
   await p.click('[data-add="diner"]');
   await p.fill('#q', 'mojito');
