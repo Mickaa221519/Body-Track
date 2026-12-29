@@ -223,4 +223,15 @@ E = [
     ('Fruits secs enrobés de chocolat (raisins, amandes)', 480, 7.0, 60.0, 22.0, 'raisins enrobes chocolat amandes', None, [[30, '1 poignée']], 'chocolats et produits à base de chocolat'),
     ('Beurre de cacahuète sur galette de riz', 330, 11.0, 38.0, 15.0, 'galette riz beurre cacahuete snack', None, [[30, '1 galette tartinée']], 'biscuits sucrés'),
     ('Gaufre au sucre (fête foraine)', 380, 6.0, 48.0, 18.0, 'gaufre sucre chantilly nutella', None, [[100, '1 gaufre']], 'gâteaux et pâtisseries'),
+    # ---------- Sauces et condiments absents de Ciqual ----------
+    ('Sauce tomate nature (cuisinée)', 50, 1.5, 7.0, 1.8, 'sauce tomate nature passata pates', None, None, 'sauces chaudes'),
+    ('Sauce piquante (type Tabasco, Sriracha)', 90, 1.5, 17.0, 1.0, 'tabasco sriracha piment piquant hot sauce', None, [[5, '1 c. à café'], [1, '1 goutte / trait']], 'sauces froides'),
+    ('Sauce sweet chili (piment doux)', 200, 0.5, 48.0, 0.5, 'sweet chili piment doux thai', None, None, 'sauces froides'),
+    ('Wasabi (pâte)', 290, 2.5, 46.0, 10.0, 'wasabi sushi raifort', None, [[3, '1 noisette']], 'condiments'),
+    ('Gingembre mariné (sushi)', 50, 0.3, 11.0, 0.2, 'gingembre marine gari sushi', None, [[10, '1 portion']], 'condiments'),
+    ('Sauce César maison / sauce blanche au fromage blanc', 100, 6.0, 5.0, 6.5, 'sauce blanche fromage blanc legere', None, None, 'sauces froides'),
+    ('Sauce au poivre (restaurant)', 170, 2.0, 6.0, 15.0, 'sauce poivre steak restaurant', None, [[50, '1 ramequin']], 'sauces chaudes'),
+    ('Sauce cheddar (nachos, burger)', 180, 5.0, 8.0, 14.0, 'sauce cheddar fromage nachos', None, [[30, '2 c. à soupe']], 'sauces chaudes'),
+    ('Sauce teriyaki maison', 120, 3.0, 25.0, 0.2, 'teriyaki japonaise', None, None, 'sauces froides'),
+    ('Jus de citron (assaisonnement)', 25, 0.4, 6.0, 0.2, 'citron assaisonnement filet', None, [[5, '1 filet'], [15, '1 c. à soupe']], 'condiments'),
 ]

@@ -413,6 +413,58 @@ SNACK_PORTIONS = [
 SNACK_PORTIONS = [(re.compile(p), po) for p, po in SNACK_PORTIONS]
 
 
+# Sauces, condiments, épices, matières grasses, sucres : familles -> mots-clés, version simple, portions en cuillères.
+SAUCE_GROUPS = {
+    'sauces': 'sauce', 'sauces chaudes': 'sauce chaude', 'sauces froides': 'sauce froide condiment',
+    'sauces sucrées': 'sauce sucree nappage', 'condiments': 'condiment', 'épices': 'epice epices', 'herbes séchées': 'herbe aromate epice',
+    'sels': 'sel condiment', 'aides culinaires': 'aide culinaire cuisine', 'sucres, miels et assimilés': 'sucre sucrant',
+    'confitures et assimilés': 'confiture tartinable', 'huiles et graisses végétales': 'huile matiere grasse',
+    'beurres': 'beurre matiere grasse', 'autres matières grasses': 'matiere grasse graisse',
+    'crèmes et spécialités à base de crème': 'creme fraiche creme', 'tartinables végétariens': 'tartinable apero dip sauce',
+}
+SAUCE_ALIAS = [
+    (r'^mayonnaise', 'mayo'), (r'^sauce tomate a la viande', 'bolognaise'), (r'^sauce kebab', 'sauce blanche'),
+    (r'^sauce barbecue', 'bbq barbecue'), (r'^sauce samourai', 'samourai'), (r'^sauce burger', 'big mac'),
+    (r'^harissa', 'piment piquant'), (r'^sauce soja', 'soja shoyu'), (r'^ketchup', 'heinz'), (r'^sauce pommes frites', 'sauce frites'),
+    (r'^creme (12|30)', 'creme fraiche creme cuisine'), (r'^creme chantilly', 'chantilly'), (r'^tomate, coulis', 'sauce tomate passata coulis'),
+    (r'^tomate, concentre', 'concentre de tomate'), (r'^sel ', 'sel de table'), (r'^poivre', 'poivre'), (r'^sucre', 'sucre en poudre morceau'),
+    (r'^edulcorant', 'canderel stevia sucrette'), (r'^miel', 'miel'), (r'^pate a tartiner', 'nutella'), (r'^bouillon', 'cube maggi kub'),
+    (r'^huile d.olive', 'huile olive'), (r'^vinaigre balsamique', 'balsamique'),
+]
+SAUCE_ALIAS = [(re.compile(p), a) for p, a in SAUCE_ALIAS]
+SAUCE_CANON = {
+    'Mayonnaise (70% MG min.), préemballée': 'mayonnaise|mayo', 'Ketchup, préemballé': 'ketchup', 'Moutarde': 'moutarde',
+    "Sauce vinaigrette (50 à 75% d'huile), préemballée": 'vinaigrette|sauce vinaigrette', 'Sauce tomate nature (cuisinée)': 'sauce tomate',
+    'Huile végétale (aliment moyen)': 'huile', "Huile d'olive vierge extra": "huile d'olive|huile d olive|huile olive",
+    'Beurre à 80% MG, demi-sel': 'beurre', 'Sauce soja, préemballée': 'sauce soja|soja', 'Sucre blanc': 'sucre', 'Miel': 'miel',
+    'Poivre noir, poudre': 'poivre', 'Crème 30% MG, épaisse, rayon frais': 'creme fraiche|creme',
+}
+SAUCE_PORTIONS = [
+    (r'^(sel|fleur de sel)', [[1, '1 pincée'], [5, '1 c. à café']]),
+    (r'^(poivre|cannelle|curry|cumin|curcuma|paprika|gingembre, poudre|quatre epices|cardamome|coriandre|fenouil|fenugrec|carvi|pavot|clou|noix de muscade|safran|epice|ail seche)|seche', [[2, '1 pincée / c. à café rase']]),
+    (r'^(bouillon|court-bouillon|fond de)', [[10, '1 cube'], [250, '1 bol reconstitué']]),
+    (r'^(levure|bicarbonate|gelatine|lecithine|gelifiant)', [[5, '1 c. à café'], [11, '1 sachet']]),
+    (r'^(moutarde|wasabi|harissa)', [[5, '1 c. à café'], [15, '1 c. à soupe']]),
+    (r'^(sauce soja|sauce nuoc|sauce d.huitre|vinaigre|sauce piquante)', [[15, '1 c. à soupe'], [5, '1 c. à café']]),
+    (r'^sauce tomate nature|^sauce tomate cuisinee|^tomate, coulis|^sauce tomate (au|aux|a la)', [[100, '1 portion pour pâtes'], [15, '1 c. à soupe']]),
+    (r'^tomate, concentre', [[15, '1 c. à soupe']]),
+    (r'^(cornichon|oignon au vinaigre)', [[10, '1 cornichon'], [40, '4 cornichons']]), (r'^olive', [[4, '1 olive'], [40, '10 olives']]),
+    (r'^capres', [[5, '1 c. à café']]),
+    (r'^(guacamole|houmous|tzatziki|tapenade|caviar)|tartinable', [[30, '2 c. à soupe'], [60, '1 petite barquette']]),
+    (r'^creme chantilly', [[15, '1 c. à soupe'], [30, '1 portion']]),
+    (r'^creme ', [[15, '1 c. à soupe'], [30, '2 c. à soupe']]),
+    (r'^(sucre|cassonade|vergeoise|fructose)', [[5, '1 morceau / 1 c. à café'], [15, '1 c. à soupe']]),
+    (r'^edulcorant', [[1, '1 sucrette / pastille']]),
+    (r'^(miel|sirop d|melasse|caramel|confiture|gelee|marmelade|creme de marron|pate a tartiner)', [[20, '1 c. à soupe'], [7, '1 c. à café']]),
+    (r'^(huile|matiere grasse)', [[10, '1 c. à soupe'], [5, '1 c. à café']]),
+    (r'^(beurre|saindoux|graisse|lard)', [[10, '1 noisette'], [20, '1 grosse noix']]),
+    (r'^(sauce bearnaise|sauce hollandaise|sauce au |sauce a la|sauce aux|sauce armoricaine|sauce chasseur|sauce madere|sauce grand|sauce indienne|sauce carbonara|sauce basquaise|sauce chaude|meloukhia|sauce au beurre)', [[30, '1 portion (2 c. à soupe)'], [60, '1 grosse portion']]),
+    (r'^sauce pesto', [[30, '1 portion (2 c. à soupe)']]),
+    (r'', [[15, '1 c. à soupe'], [30, '2 c. à soupe']]),
+]
+SAUCE_PORTIONS = [(re.compile(p), po) for p, po in SAUCE_PORTIONS]
+
+
 def fv_key(nom):
     k = norm(nom).split(',')[0]
     return re.sub(r'\s*\(.*?\)|\s+sans precision', '', k).strip()
@@ -437,6 +489,17 @@ def enrich(row, group=None):
     n = norm(row['nom'])
     if 'u' not in row and DRINK.search(n) and not NOT_DRINK.search(n):
         row['u'] = 'ml'
+    if group in SAUCE_GROUPS and not re.match(r'(alcool fort|vin cuisine|base de pizza|son d|son de|germe|pollen|sirop leger|sirop pour|lait de coco|levure de biere|extrait de levure|beurre de cacahuete|tahin|gelee royale)', n):
+        extra = [SAUCE_GROUPS[group]] + [a for rx, a in SAUCE_ALIAS if rx.search(n)]
+        row['a'] = ' '.join(filter(None, [row.get('a', '')] + extra))
+        if row['nom'] in SAUCE_CANON:
+            row['c'], row['ck'] = 1, SAUCE_CANON[row['nom']]
+        if n.startswith('vinaigre'):
+            row['u'] = 'ml'
+            row.pop('po', None)
+        if not row.get('po') or (row['id'] < 900000 and not re.match(r'(sel|sucre|huile|beurre|confiture|miel)', n)):
+            row['po'] = next(po for rx, po in SAUCE_PORTIONS if rx.search(n))
+        return row
     if n.startswith('chips de pommes de terre'):
         group = '_chips'
     if group in SNACK_GROUPS:

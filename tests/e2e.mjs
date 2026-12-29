@@ -591,6 +591,14 @@ await step('repas : boissons en ml (canette de soda), pains du boulanger (1/2 ba
   assert.equal(await p.inputValue('#gr'), '10');
   await p.click('#ok');
   await p.waitForFunction(() => /Chocolat, tablette \(aliment moyen\)\s*10 g/.test(document.querySelector('main').textContent));
+  // sauce : mayo, 1 c. à soupe = 15 g
+  await p.click('[data-add="dejeuner"]');
+  await p.fill('#q', 'mayo');
+  await p.waitForFunction(() => /^Mayonnaise \(70% MG min\.\)/.test(document.querySelector('#res [data-id]')?.textContent.trim()));
+  await p.click('#res [data-id]');
+  assert.equal(await p.inputValue('#gr'), '15');
+  await p.click('#ok');
+  await p.waitForFunction(() => /Mayonnaise \(70% MG min\.\), préemballée\s*15 g/.test(document.querySelector('main').textContent));
   // cocktail par mot-clé
   await p.click('[data-add="diner"]');
   await p.fill('#q', 'mojito');
