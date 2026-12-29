@@ -511,8 +511,20 @@ PLAT_PORTIONS = [
 PLAT_PORTIONS = [(re.compile(p), po) for p, po in PLAT_PORTIONS]
 
 
+SPORT_CANON = {'Protéine en poudre (whey)': 'whey|proteine|proteines|protein', 'Shaker whey avec eau': 'shaker',
+               'Créatine monohydrate (poudre)': 'creatine', 'Gainer (poudre prise de masse)': 'gainer'}
+SPORT_NAMES = re.compile(r'^(proteine en poudre|gainer|boisson proteinee|barre proteinee|boisson isotonique|chips proteinees|cereales proteinees|'
+                         r'creme dessert riche en proteines|fromage blanc proteine|barre proteinee chocolat)')
+
+
 def enrich(row, group=None):
     n = norm(row['nom'])
+    if group == '_sport' or SPORT_NAMES.search(n):
+        row['a'] = ' '.join(filter(None, [row.get('a', ''), 'complement sportif sport nutrition sportive musculation']))
+        if row['nom'] in SPORT_CANON:
+            row['c'], row['ck'] = 1, SPORT_CANON[row['nom']]
+        if group == '_sport':
+            return row
     if group in PLAT_GROUPS or FASTFOOD.search(n):
         tags = ([PLAT_GROUPS[group]] if group in PLAT_GROUPS else []) + (['fast food'] if FASTFOOD.search(n) else [])
         tags += [a for rx, a in PLAT_ALIAS if rx.search(n)]

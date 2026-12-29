@@ -607,6 +607,15 @@ await step('repas : boissons en ml (canette de soda), pains du boulanger (1/2 ba
   assert.equal(await p.inputValue('#gr'), '110');
   await p.click('#ok');
   await p.waitForFunction(() => /Hamburger, de restauration rapide\s*110 g/.test(document.querySelector('main').textContent));
+  // sport : shaker whey en ml
+  await p.click('[data-add="collation"]');
+  await p.click('#qk [data-q="complement sportif"]');
+  await p.fill('#q', 'shaker');
+  await p.waitForFunction(() => /^Shaker whey avec eau/.test(document.querySelector('#res [data-id]')?.textContent.trim()));
+  await p.click('#res [data-id]');
+  assert.equal(await p.inputValue('#gr'), '280');
+  await p.click('#ok');
+  await p.waitForFunction(() => /Shaker whey avec eau\s*280 ml/.test(document.querySelector('main').textContent));
   // cocktail par mot-clé
   await p.click('[data-add="diner"]');
   await p.fill('#q', 'mojito');
