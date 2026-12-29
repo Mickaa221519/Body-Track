@@ -176,4 +176,18 @@ E = [
     ('Lassi (yaourt à boire indien), sucré', 75, 3.0, 11.0, 2.0, 'lassi mangue yaourt a boire', 'ml', [[250, '1 verre 25 cl']], 'yaourts et spécialités laitières type yaourt'),
     ('Fromage blanc protéiné aux fruits', 75, 9.0, 8.5, 0.3, 'fromage blanc proteine fruits', None, [[150, '1 pot']], 'fromages blancs'),
     ('Frozen yogurt (yaourt glacé)', 150, 3.5, 25.0, 3.5, 'frozen yogurt yaourt glace', None, [[100, '1 pot'], [60, '1 boule']], 'glaces'),
+    # ---------- Viandes et poissons absents de Ciqual ----------
+    ('Côte de bœuf grillée', 250, 26.0, 0, 16.0, 'cote de boeuf viande rouge grill barbecue', None, [[200, '1 portion'], [300, '1/2 côte (pour 2)']], 'boeuf et veau'),
+    ('Tartare de bœuf préparé', 180, 19.0, 2.0, 11.0, 'tartare boeuf cru americain', None, [[180, '1 tartare']], 'plats de viande sans garniture'),
+    ('Viande de kebab (broche)', 230, 17.0, 3.0, 17.0, 'kebab doner viande grec broche', None, [[120, '1 portion']], 'plats de viande sans garniture'),
+    ('Poulet tandoori ou tikka (grillé)', 150, 25.0, 3.0, 4.0, 'tandoori tikka poulet indien', None, [[150, '1 portion']], 'plats de viande sans garniture'),
+    ('Tenders de poulet panés', 260, 17.0, 15.0, 15.0, 'tenders strips poulet pane', None, [[30, '1 tender'], [150, '5 tenders']], 'plats de viande sans garniture'),
+    ('Ailes de poulet marinées ou frites (wings)', 250, 22.0, 5.0, 16.0, 'wings ailes poulet buffalo', None, [[35, '1 aile (sans os)'], [210, '6 ailes']], 'plats de viande sans garniture'),
+    ('Porc effiloché (pulled pork)', 200, 22.0, 4.0, 10.5, 'pulled pork porc effiloche', None, [[150, '1 portion']], 'plats de viande sans garniture'),
+    ('Bœuf effiloché', 190, 24.0, 2.0, 9.5, 'effiloche boeuf pulled beef', None, [[150, '1 portion']], 'plats de viande sans garniture'),
+    ('Tartare de saumon', 185, 17.0, 2.0, 12.0, 'tartare saumon cru', None, [[150, '1 tartare']], 'plats de poisson sans garniture'),
+    ('Steak de thon grillé (mi-cuit)', 145, 29.0, 0, 3.0, 'steak thon mi cuit pave', None, [[125, '1 pavé / steak']], 'poissons cuits'),
+    ('Fish and chips', 215, 10.0, 18.0, 11.5, 'fish and chips poisson frit frites', None, [[350, '1 portion']], 'plats de poisson sans garniture'),
+    ('Saumon gravlax', 170, 20.0, 3.0, 8.5, 'gravlax saumon marine', None, [[50, '2 tranches']], 'produits à base de poissons et produits de la mer'),
+    ('Gambas grillées', 105, 21.0, 0.5, 2.0, 'gambas crevettes grillees plancha', None, [[150, '1 portion (6 gambas)']], 'mollusques et crustacés cuits'),
 ]

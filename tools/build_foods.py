@@ -215,8 +215,83 @@ DESSERT_PORTIONS = [
 DESSERT_PORTIONS = [(re.compile(p), po) for p, po in DESSERT_PORTIONS]
 
 
+# Viandes, poissons, fruits de mer, charcuteries : familles Ciqual -> mots-clés.
+MEAT_GROUPS = {
+    'boeuf et veau': 'viande', 'porc': 'viande blanche porc', 'poulet': 'viande blanche volaille', 'dinde': 'viande blanche volaille',
+    'agneau et mouton': 'viande rouge', 'autres viandes': 'viande', 'gibier': 'viande gibier', 'viandes cuites': 'viande',
+    'plats de viande sans garniture': 'viande plat', 'abats': 'viande abats',
+    'poissons crus': 'poisson', 'poissons cuits': 'poisson', 'plats de poisson sans garniture': 'poisson',
+    'produits à base de poissons et produits de la mer': 'poisson', 'mollusques et crustacés crus': 'fruits de mer',
+    'mollusques et crustacés cuits': 'fruits de mer',
+    'jambons cuits': 'charcuterie', 'jambons secs et crus': 'charcuterie', 'saucisses et assimilés': 'charcuterie',
+    'saucisson secs': 'charcuterie', 'pâtés et terrines': 'charcuterie', 'rillettes': 'charcuterie', 'autres spécialités charcutières': 'charcuterie',
+}
+SEAFOOD = re.compile(r'(crevette|crabe|moule|langoustine|langouste|homard|calmar|escargot|fruits de mer|saint-jacques|ecrevisse|huitre|poulpe|seiche|bulot|bigorneau|coque|palourde|clam|oursin)')
+MEAT_ALIAS = [
+    (r'^boeuf(,| )', 'viande rouge'), (r'^veau', 'viande blanche'), (r'^(cheval|cerf|chevreuil|sanglier|lievre)', 'viande rouge'),
+    (r'^(canard|oie|caille|pigeon|pintade|chapon|autruche|faisan)', 'volaille'), (r'^(lapin|chevreau)', 'viande blanche'),
+    (r'^saumon, (?!.*(fume|appertise))', 'pave'), (r'^(poulet|dinde), (filet|escalope|poitrine)', 'blanc aiguillettes'),
+    (r'crevette tropicale', 'gambas'), (r'^cabillaud', 'dos filet morue fraiche'),
+    (r'^boeuf, (steak|rumsteck|faux-filet|entrecote|bavette|onglet|hampe|tende|filet)', 'steak'), (r'steak hache', 'burger'),
+    (r'^thon.*appertise', 'thon en boite conserve'), (r'^sardine.*appertisee', 'sardines en boite conserve'), (r'^surimi', 'baton de crabe'),
+    (r'^lieu', 'colin'), (r'^(lieu|cabillaud|merlu|colin|eglefin|merlan|sole|limande|plie|carrelet|julienne|lotte|raie|pangas)', 'poisson blanc'),
+]
+MEAT_ALIAS = [(re.compile(p), a) for p, a in MEAT_ALIAS]
+MEAT_PORTIONS = [
+    (r'^(blanquette|boeuf bourguignon|coq au vin|tripes|poulet au curry|porc au caramel|lapin a la|langue|canard en sauce|viande en sauce|sauté|moules marinieres|moules a la|gratin ou cassolette|poisson blanc (en|a la|sauce)|saumon (farci|sauce))', [[250, '1 portion'], [350, '1 grosse portion']]),
+    (r'steak hache', [[100, '1 steak'], [125, '1 gros steak']]),
+    (r'^(boeuf|cheval), (steak|rumsteck|faux-filet|entrecote|bavette|onglet|hampe|tende|filet)', [[150, '1 steak'], [200, '1 gros steak']]),
+    (r'^(poulet|pintade|poule)(,| blanc).*(filet|poitrine|blanc)', [[120, '1 filet'], [150, '1 gros filet']]),
+    (r'escalope panee|cordon bleu', [[130, '1 escalope']]),
+    (r'escalope', [[120, '1 escalope'], [150, '1 grosse escalope']]),
+    (r'pilon', [[90, '1 pilon']]), (r'(aile|manchon)', [[60, '1 aile'], [180, '3 ailes']]), (r'cuisse', [[150, '1 cuisse']]),
+    (r'^agneau, (cotelette|cote)', [[80, '1 côtelette'], [160, '2 côtelettes']]),
+    (r'^(porc|veau), (cote|carre)', [[150, '1 côte']]),
+    (r'magret', [[150, '1/2 magret'], [300, '1 magret']]),
+    (r'yakitori', [[40, '1 brochette'], [160, '4 brochettes']]), (r'brochette', [[100, '1 brochette']]),
+    (r'paupiette', [[130, '1 paupiette']]), (r'boulettes', [[100, '4 boulettes']]), (r'nuggets', [[100, '5 nuggets'], [20, '1 nugget']]),
+    (r'(saumon fume|saumon, sauvage, fume|saumon, elevage, fume|truite.*fumee|haddock|lieu.*fume)', [[25, '1 tranche'], [50, '2 tranches']]),
+    (r'^thon.*(appertise|miettes)', [[112, '1 boîte (égoutté)'], [56, '1/2 boîte']]),
+    (r'^(sardine|pilchard).*appertise', [[90, '1 boîte (égouttée)'], [25, '1 sardine']]),
+    (r'^maquereau, filet', [[120, '1 boîte (2 filets)']]),
+    (r'^(saumon|thon|espadon)', [[125, '1 pavé'], [150, '1 gros pavé']]),
+    (r'^sardine', [[25, '1 sardine'], [100, '4 sardines']]),
+    (r'^huitre', [[15, '1 huître'], [90, '6 huîtres']]),
+    (r'saint-jacques', [[30, '1 noix'], [120, '4 noix']]),
+    (r'^moule', [[250, '1 assiette (chair)'], [100, '100 g']]),
+    (r'^surimi', [[17, '1 bâtonnet'], [85, '5 bâtonnets']]),
+    (r'^(tarama|rillettes|terrine|pate|foie gras)', [[30, '1 tartine'], [50, '1 belle tranche']]),
+    (r'pane', [[100, '1 portion']]),
+    (r'(crevette|gambas|ecrevisse|langoustine|crabe|homard|langouste|bulot|bigorneau|coque|palourde|clam|calmar|poulpe|fruits de mer|escargot|grenouille)', [[100, '1 portion']]),
+    (r'^(jambon cuit|jambon de (dinde|poulet|volaille)|jambon persille|epaule de porc|rond de jambon|jambon a l.os)', [[45, '1 tranche'], [90, '2 tranches']]),
+    (r'^des, allumettes', [[50, '1/2 barquette']]),
+    (r'^(jambon (sec|cru)|coppa|bresaola|viande des grisons|pancetta)', [[15, '1 tranche fine'], [60, '4 tranches']]),
+    (r'^(saucisson|chorizo|salami|rosette)', [[30, '5 rondelles'], [10, '2 rondelles']]),
+    (r'^merguez', [[50, '1 merguez'], [100, '2 merguez']]), (r'^chipolata', [[50, '1 chipolata'], [100, '2 chipolatas']]),
+    (r'saucisse cocktail', [[10, '1 mini saucisse']]),
+    (r'(knack|strasbourg|francfort|viennoise|saucisse de volaille type knack)', [[35, '1 saucisse'], [70, '2 saucisses']]),
+    (r'^(saucisse|diot)', [[100, '1 saucisse']]),
+    (r'^lardon', [[50, '1/4 barquette'], [100, '1/2 barquette']]),
+    (r'bacon', [[15, '1 tranche'], [45, '3 tranches']]),
+    (r'^boudin', [[100, '1 boudin']]), (r'^andouillette', [[150, '1 andouillette']]),
+    (r'(charcuterie)', [[30, '1 portion']]),
+    (r'^(lieu|cabillaud|merlu|colin|eglefin|merlan|sole|limande|plie|carrelet|julienne|lotte|raie|pangas|bar |dorade|truite|maquereau|hareng|poisson|bar commun|turbot|perche|brochet|mulet|vivaneau|mahi|rascasse|roussette|anguille|carpe|fletan|morue)', [[120, '1 filet'], [180, '1 grand filet']]),
+    (r'', [[150, '1 portion'], [100, '100 g']]),
+]
+MEAT_PORTIONS = [(re.compile(p), po) for p, po in MEAT_PORTIONS]
+
+
 def enrich(row, group=None):
     n = norm(row['nom'])
+    if group in MEAT_GROUPS:
+        tag = MEAT_GROUPS[group]
+        if tag == 'poisson' and SEAFOOD.search(n):
+            tag = 'fruits de mer'
+        extra = [tag] + [a for rx, a in MEAT_ALIAS if rx.search(n)]
+        row['a'] = ' '.join(filter(None, [row.get('a', '')] + extra))
+        key = n + (' charcuterie' if tag == 'charcuterie' else '')
+        row.setdefault('po', next(po for rx, po in MEAT_PORTIONS if rx.search(key)))
+        return row
     if group in DESSERT_GROUPS and not row['nom'].startswith('Milkshake'):
         extra = [DESSERT_GROUPS[group]] + [a for rx, a in DESSERT_ALIAS if rx.search(n)]
         row['a'] = ' '.join(filter(None, [row.get('a', '')] + extra))

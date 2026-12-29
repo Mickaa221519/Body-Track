@@ -558,6 +558,15 @@ await step('repas : boissons en ml (canette de soda), pains du boulanger (1/2 ba
   assert.equal(await p.inputValue('#gr'), '150');
   await p.click('#ok');
   await p.waitForFunction(() => /Skyr nature \(yaourt islandais\)\s*150 g · 95 kcal/.test(document.querySelector('main').textContent));
+  // poisson : raccourci, pavé de saumon 125 g
+  await p.click('[data-add="dejeuner"]');
+  await p.click('#qk [data-q="poisson"]');
+  await p.waitForFunction(() => /Cabillaud/.test(document.querySelector('#res').textContent));
+  await p.fill('#q', 'pave saumon grille');
+  await p.click('#res [data-id]:has-text("Saumon, grillé/poêlé")');
+  assert.equal(await p.inputValue('#gr'), '125');
+  await p.click('#ok');
+  await p.waitForFunction(() => /Saumon, grillé\/poêlé\s*125 g/.test(document.querySelector('main').textContent));
   // cocktail par mot-clé
   await p.click('[data-add="diner"]');
   await p.fill('#q', 'mojito');
