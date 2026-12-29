@@ -281,8 +281,80 @@ MEAT_PORTIONS = [
 MEAT_PORTIONS = [(re.compile(p), po) for p, po in MEAT_PORTIONS]
 
 
+# Fruits et légumes : familles -> mots-clés, portions.
+FV_GROUPS = {
+    'fruits crus': 'fruit fruits frais', 'fruits appertisés': 'fruit fruits conserve', 'fruits séchés': 'fruit fruits secs seches',
+    'fruits et leurs produits de la Martinique': 'fruit fruits', 'fruits et leurs produits de la Réunion': 'fruit fruits',
+    'légumes crus': 'legume legumes crudite', 'légumes cuits': 'legume legumes', 'légumes séchés ou déshydratés': 'legume legumes',
+    'légumes et leurs produits de la Martinique': 'legume legumes', 'légumes et leurs produits de la Réunion': 'legume legumes',
+    'légumineuses cuites': 'legumineuse legumes secs feculent', 'légumineuses fraîches': 'legumineuse legume',
+    'légumineuses sèches': 'legumineuse legumes secs feculent', 'pommes de terre et autres tubercules': 'feculent legume patate',
+    'herbes fraîches': 'herbe aromate', 'fruits à coque et graines oléagineuses': 'oleagineux fruits secs fruits a coque',
+}
+CANON_GROUPS = {'fruits crus', 'légumes crus', 'légumes cuits', 'pommes de terre et autres tubercules', 'légumineuses cuites',
+                'légumineuses sèches', 'fruits séchés'}
+FV_PORTIONS = [
+    (r'^tomate cerise', [[10, '1 tomate cerise'], [100, '10 tomates cerises']]),
+    (r'^tomate', [[120, '1 tomate'], [250, '2 tomates']]),
+    (r'^(poire|peche|nectarine|kaki|grenade|pomme(?! de terre))', [[150, '1 fruit'], [300, '2 fruits']]),
+    (r'^abricot', [[40, '1 abricot'], [120, '3 abricots']]), (r'^prune', [[35, '1 prune'], [140, '4 prunes']]),
+    (r'^cerise', [[100, '1 bol'], [8, '1 cerise']]), (r'^fraise', [[125, '1 barquette'], [12, '1 fraise']]),
+    (r'^(framboise|myrtille|mure|fruits rouges|groseille|cassis)', [[125, '1 barquette'], [60, '1 poignée']]),
+    (r'^raisin sec', [[30, '1 poignée']]), (r'^raisin', [[125, '1 grappe']]),
+    (r'^melon', [[200, '1/2 melon']]), (r'^pasteque', [[300, '1 tranche']]), (r'^ananas', [[150, '2 tranches']]),
+    (r'^mangue', [[150, '1/2 mangue'], [300, '1 mangue']]), (r'^figue, crue', [[50, '1 figue']]), (r'^litchi', [[10, '1 litchi'], [100, '10 litchis']]),
+    (r'^datte', [[8, '1 datte'], [40, '5 dattes']]), (r'^pruneau', [[10, '1 pruneau'], [50, '5 pruneaux']]),
+    (r'^(pamplemousse|pomelo)', [[200, '1/2 pamplemousse']]), (r'^citron', [[60, '1 citron']]), (r'^fruit de la passion', [[20, '1 fruit']]),
+    (r'^concombre', [[150, '1/2 concombre']]), (r'^carotte', [[80, '1 carotte'], [160, '2 carottes']]),
+    (r'^courgette', [[200, '1 courgette']]), (r'^aubergine', [[250, '1 aubergine']]), (r'^poivron', [[150, '1 poivron']]),
+    (r'^oignon', [[100, '1 oignon']]), (r'^(ail|echalote)', [[5, '1 gousse']]), (r'^radis', [[50, '5 radis']]),
+    (r'^asperge', [[20, '1 asperge'], [120, '6 asperges']]), (r'^artichaut', [[120, '1 artichaut']]), (r'^endive', [[100, '1 endive']]),
+    (r'^poireau', [[150, '1 poireau']]), (r'^(laitue|salade|mache|roquette|cresson|epinard, cru|mesclun|chicoree|scarole|frisee)', [[50, '1 assiette de salade']]),
+    (r'^pomme de terre', [[150, '1 pomme de terre moyenne'], [250, '1 portion']]), (r'^patate douce', [[200, '1 patate douce']]),
+    (r'^mais', [[100, '1/2 boîte'], [140, '1 boîte égouttée']]),
+    (r'(^lentille|^pois chiche|^haricot (rouge|blanc|noir)|^flageolet|^pois casse|^feve).*(sec|seche)', [[60, '1 portion (sec)']]),
+    (r'(fruits a coque|oleagineux)', [[30, '1 poignée']]),
+    (r'(fruits secs seches)', [[30, '1 poignée']]),
+    (r'(herbe aromate)', [[5, '1 c. à soupe']]),
+    (r'(fruit fruits)', [[150, '1 fruit / portion']]),
+    (r'(legume|feculent)', [[150, '1 portion'], [250, '1 grosse portion']]),
+]
+FV_PORTIONS = [(re.compile(p), po) for p, po in FV_PORTIONS]
+
+
+def fv_key(nom):
+    k = norm(nom).split(',')[0]
+    return re.sub(r'\s*\(.*?\)|\s+sans precision', '', k).strip()
+
+
+def mark_canon(rows):
+    """La version simple de chaque fruit/légume (par famille) passe en tête de la recherche (« c »)."""
+    best = {}
+    for r in rows:
+        g = r.pop('_g', None)
+        if g in CANON_GROUPS:
+            n = norm(r['nom'])
+            score = (0 if 'aliment moyen' in n else 1, 0 if re.search(r'\b(cru|crue|cuit|cuite|sec|seche)\b', n) else 1, len(n))
+            k = (g, fv_key(r['nom']))
+            if k not in best or score < best[k][0]:
+                best[k] = (score, r)
+    for _, r in best.values():
+        r['c'] = 1
+
+
 def enrich(row, group=None):
     n = norm(row['nom'])
+    if 'u' not in row and DRINK.search(n) and not NOT_DRINK.search(n):
+        row['u'] = 'ml'
+    if group in FV_GROUPS:
+        row['_g'] = group
+        tag = FV_GROUPS[group]
+        row['a'] = ' '.join(filter(None, [row.get('a', ''), tag] + (['patate'] if n.startswith('pomme de terre') else [])))
+        if 'u' not in row:  # les jus restent des boissons (portions en verres, plus bas)
+            if 'po' not in row:
+                pre = next((po for rx, a, po in RULES if rx.search(n)), None)
+                row['po'] = pre or next(po for rx, po in FV_PORTIONS if rx.search(n) or rx.search(tag))
+            return row
     if group in MEAT_GROUPS:
         tag = MEAT_GROUPS[group]
         if tag == 'poisson' and SEAFOOD.search(n):
@@ -304,8 +376,6 @@ def enrich(row, group=None):
         row['a'] = ' '.join(filter(None, [row.get('a', '')] + extra))
         row.setdefault('po', next(po for rx, po in CHEESE_PORTIONS if rx.search(n)))
         return row
-    if 'u' not in row and DRINK.search(n) and not NOT_DRINK.search(n):
-        row['u'] = 'ml'
     for rx, a, po in RULES:
         if rx.search(n):
             if a:
@@ -358,6 +428,7 @@ def main():
             row[k] = round(row[k]) if k == 'kcal' else round(row[k], 1)
         out.append(enrich(row, s['groupeAfficheFr']))
     out += extras(out)
+    mark_canon(out)
     out.sort(key=lambda r: r['nom'].lower())
     with open(os.path.join(ROOT, 'data/foods.json'), 'w', encoding='utf-8') as f:
         f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in out) + '\n]\n')

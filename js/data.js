@@ -12,8 +12,17 @@ export function searchFoods(foods, q, n = 30) {
   if (!words.length) return [];
   const hits = foods.filter(f => { const k = key(f); return words.every(w => k.includes(w)); });
   const first = words[0];
-  // Le nom commence par le 1er mot, puis le nom contient tous les mots, puis trouvé par mots-clés seulement.
-  const rank = f => { const n = norm(f.nom); return n.startsWith(first) ? 0 : words.every(w => n.includes(w)) ? 1 : 2; };
+  // D'abord la version simple d'un fruit/légume (« c ») qui porte exactement ce nom, puis les noms qui commencent
+  // par le 1er mot, puis ceux qui contiennent tous les mots, enfin ceux trouvés par mots-clés seulement.
+  const whole = words.join(' ');
+  const base = n => n.split(',')[0].replace(/\s*\(.*?\)|\s+sans precision/g, '').trim();
+  const rank = f => {
+    const n = norm(f.nom);
+    if (f.c && base(n) === whole) return /\bcrue?\b/.test(n) ? 0 : 0.5; // le cru d'abord (pomme fraîche avant pomme sèche)
+    if (n.startsWith(first)) return f.c ? 1 : 2;
+    if (f.c) return 2.5; // « fruit », « légume » : les fruits et légumes simples avant les jus, nectars…
+    return words.every(w => n.includes(w)) ? 3 : 4;
+  };
   return hits.map((f, i) => [rank(f), f.nom.length, i, f]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).slice(0, n).map(x => x[3]);
 }
 

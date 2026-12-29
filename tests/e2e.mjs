@@ -567,6 +567,16 @@ await step('repas : boissons en ml (canette de soda), pains du boulanger (1/2 ba
   assert.equal(await p.inputValue('#gr'), '125');
   await p.click('#ok');
   await p.waitForFunction(() => /Saumon, grillé\/poêlé\s*125 g/.test(document.querySelector('main').textContent));
+  // fruit : raccourci, banane en tête, 1 banane = 120 g
+  await p.click('[data-add="collation"]');
+  await p.click('#qk [data-q="fruit"]');
+  await p.waitForFunction(() => /Fraise, crue/.test(document.querySelector('#res').textContent));
+  await p.fill('#q', 'banane');
+  await p.waitForFunction(() => /^Banane, chair sans peau, crue/.test(document.querySelector('#res [data-id]').textContent.trim()));
+  await p.click('#res [data-id]');
+  assert.equal(await p.inputValue('#gr'), '120');
+  await p.click('#ok');
+  await p.waitForFunction(() => /Banane, chair sans peau, crue\s*120 g/.test(document.querySelector('main').textContent));
   // cocktail par mot-clé
   await p.click('[data-add="diner"]');
   await p.fill('#q', 'mojito');

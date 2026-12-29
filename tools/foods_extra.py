@@ -190,4 +190,15 @@ E = [
     ('Fish and chips', 215, 10.0, 18.0, 11.5, 'fish and chips poisson frit frites', None, [[350, '1 portion']], 'plats de poisson sans garniture'),
     ('Saumon gravlax', 170, 20.0, 3.0, 8.5, 'gravlax saumon marine', None, [[50, '2 tranches']], 'produits à base de poissons et produits de la mer'),
     ('Gambas grillées', 105, 21.0, 0.5, 2.0, 'gambas crevettes grillees plancha', None, [[150, '1 portion (6 gambas)']], 'mollusques et crustacés cuits'),
+    # ---------- Fruits et légumes absents de Ciqual ----------
+    ('Edamame (fèves de soja), cuits', 122, 11.0, 9.0, 5.0, 'edamame soja feves', None, [[100, '1 bol'], [50, '1 poignée']], 'légumineuses cuites'),
+    ('Potatoes (quartiers de pommes de terre épicés au four)', 160, 2.5, 22.0, 7.0, 'potatoes pommes de terre four quartiers', None, [[150, '1 portion'], [250, '1 grande portion']], 'pommes de terre et autres tubercules'),
+    ('Frites de patate douce', 200, 2.0, 26.0, 10.0, 'frites patate douce', None, [[150, '1 portion']], 'pommes de terre et autres tubercules'),
+    ("Légumes rôtis au four (à l'huile d'olive)", 70, 1.5, 7.0, 4.0, 'legumes rotis four plaque', None, [[200, '1 portion']], 'légumes cuits'),
+    ('Légumes sautés au wok (sans sauce)', 60, 2.0, 6.0, 3.0, 'legumes wok sautes', None, [[200, '1 portion']], 'légumes cuits'),
+    ('Salade verte assaisonnée (vinaigrette)', 75, 1.0, 2.0, 7.0, 'salade verte vinaigrette laitue', None, [[80, '1 assiette'], [40, '1 petite portion']], 'légumes crus'),
+    ('Crudités variées (carotte, tomate, concombre), sans sauce', 25, 1.0, 4.0, 0.2, 'crudites assiette carotte tomate concombre', None, [[150, '1 assiette']], 'légumes crus'),
+    ('Açaí bowl', 120, 2.0, 20.0, 4.0, 'acai bowl smoothie bowl', None, [[350, '1 bowl']], 'fruits crus'),
+    ('Mélange de fruits secs et oléagineux (trail mix)', 470, 13.0, 45.0, 28.0, 'trail mix fruits secs melange noix raisins', None, [[30, '1 poignée']], 'fruits à coque et graines oléagineuses'),
+    ('Banane écrasée sur tartine (pain complet)', 180, 5.0, 33.0, 2.0, 'tartine banane', None, [[120, '1 tartine']], 'fruits crus'),
 ]
