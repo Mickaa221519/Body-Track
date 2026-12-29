@@ -6,7 +6,7 @@ import { loadFoods, searchFoods } from '../data.js';
 import { today, getDay, saveDay, mealsOf, targetsFor, recentDays, sessionsOf } from '../state.js';
 
 // Raccourcis de recherche : boissons et boulangerie.
-const QUICK = [['cafe', '☕ Café'], ['soda', '🥤 Soda'], ['biere', '🍺 Bière'], ['vin', '🍷 Vin'], ['cocktail', '🍹 Cocktail'], ['fromage', '🧀 Fromage'], ['pain', '🥖 Pain'], ['viennoiserie', '🥐 Viennoiserie']];
+const QUICK = [['cafe', '☕ Café'], ['soda', '🥤 Soda'], ['biere', '🍺 Bière'], ['vin', '🍷 Vin'], ['cocktail', '🍹 Cocktail'], ['fromage', '🧀 Fromage'], ['yaourt', '🥛 Yaourt'], ['dessert lacte', '🍮 Dessert'], ['pain', '🥖 Pain'], ['viennoiserie', '🥐 Viennoiserie']];
 const SLOTS = [['petitdej', 'Petit-déjeuner'], ['dejeuner', 'Déjeuner'], ['collation', 'Collation'], ['diner', 'Dîner']];
 
 let day = null;
@@ -144,7 +144,7 @@ async function addSheet(slot, done) {
   });
   el.querySelectorAll('#qk [data-q]').forEach(b => b.onclick = () => { q.value = b.dataset.q; q.oninput(); });
   q.oninput = () => {
-    const hits = searchFoods(foods, q.value, 40);
+    const hits = searchFoods(foods, q.value, 100);
     fv.classList.toggle('hidden', !!q.value.trim());
     el.querySelector('#qk').classList.toggle('hidden', !!q.value.trim());
     res.innerHTML = hits.map(f => `<li><button class="item" data-id="${f.id}"><div><div>${esc(f.nom)}</div><small class="num">${f.kcal} kcal · ${fmt(f.p, 1)} g prot. / 100 ${foodUnit(f)}</small></div></button></li>`).join('')

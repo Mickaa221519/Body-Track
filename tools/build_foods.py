@@ -173,8 +173,57 @@ CHEESE_PORTIONS = [
 CHEESE_PORTIONS = [(re.compile(p), po) for p, po in CHEESE_PORTIONS]
 
 
+# Yaourts, desserts lactés, glaces, compotes : même principe que les fromages.
+DESSERT_GROUPS = {
+    'yaourts et spécialités laitières type yaourt': 'yaourt yogourt laitage dessert lacte',
+    'desserts lactés': 'dessert lacte laitage',
+    'desserts végétaux': 'dessert vegetal yaourt vegetal laitage vegan',
+    'autres desserts': 'dessert',
+    'glaces': 'glace dessert glace creme glacee', 'desserts glacés': 'glace dessert glace', 'sorbets': 'glace sorbet dessert glace',
+    'compotes et assimilés': 'compote dessert fruits',
+}
+DESSERT_ALIAS = [
+    (r'^creme dessert', 'danette mont blanc'), (r'^creme aux oeufs', 'pot de creme la laitiere'), (r'bifidus', 'activia'),
+    (r'l casei', 'actimel yakult'), (r'^lait fermente ou yaourt a boire', 'yop yaourt a boire'), (r'riche en proteines', 'hipro yopro proteine'),
+    (r'a la creme', 'gervita'), (r'sur lit de fruits', 'panier fruits'), (r'^yaourt ou lait fermente, aux fruits', 'panier fruits'),
+    (r'^liegeois', 'liegeois'), (r'^dessert au soja', 'alpro sojasun yaourt soja'), (r'^dessert vegetal sans soja', 'yaourt coco amande avoine'),
+    (r'batonnet enrobage chocolat', 'magnum'), (r'cone', 'cornetto extreme'), (r'gourmande', 'haagen dazs ben jerry'), (r'en bac', 'carte d or'),
+    (r'^glace a l.eau', 'mister freeze'), (r'^compote de pomme', 'pom potes'), (r'^puree de (fruits|pommes)', 'compote sans sucres'),
+]
+DESSERT_ALIAS = [(re.compile(p), a) for p, a in DESSERT_ALIAS]
+DESSERT_PORTIONS = [
+    (r'l casei', [[100, '1 petite bouteille 10 cl']]),
+    (r'(a boire|ribot)', [[250, '1 bouteille 25 cl'], [180, '1 petite bouteille 18 cl']]),
+    (r'^kefir', [[200, '1 verre 20 cl']]),
+    (r'grecque', [[150, '1 pot'], [100, '100 g']]),
+    (r'riche en proteines', [[160, '1 pot'], [200, '1 grand pot']]),
+    (r'^mousse au chocolat', [[60, '1 pot'], [120, '2 pots']]),
+    (r'^(liegeois|mousse liegeoise|creme caramel|creme brulee|creme aux oeufs|oeufs au lait)', [[100, '1 pot']]),
+    (r'^(panna cotta|flan|clafoutis|fondant|profiteroles|tiramisu)', [[120, '1 part / 1 pot']]),
+    (r'^(ile flottante|creme dessert|riz au lait|semoule au lait|gateau de (riz|semoule)|lait (gelifie|empresure))', [[125, '1 pot'], [100, '100 g']]),
+    (r'^(glace ou creme glacee, (en bac|bac|gourmande, en bac)|sorbet, en bac)', [[60, '1 boule'], [120, '2 boules']]),
+    (r'gourmande, en pot', [[100, '1/4 de pot'], [400, '1 pot entier']]),
+    (r'batonnet', [[70, '1 bâtonnet']]),
+    (r'mini cone', [[35, '1 mini cône']]),
+    (r'cone', [[75, '1 cône']]),
+    (r'(pot individuel)', [[100, '1 pot']]),
+    (r'petit pot enfant', [[50, '1 petit pot']]),
+    (r'^glace a l.eau', [[50, '1 glace']]),
+    (r'^(compote|puree de|dessert de fruits|specialite de fruits)', [[100, '1 pot'], [90, '1 gourde']]),
+    (r'', [[125, '1 pot'], [100, '100 g']]),
+]
+DESSERT_PORTIONS = [(re.compile(p), po) for p, po in DESSERT_PORTIONS]
+
+
 def enrich(row, group=None):
     n = norm(row['nom'])
+    if group in DESSERT_GROUPS and not row['nom'].startswith('Milkshake'):
+        extra = [DESSERT_GROUPS[group]] + [a for rx, a in DESSERT_ALIAS if rx.search(n)]
+        row['a'] = ' '.join(filter(None, [row.get('a', '')] + extra))
+        if 'u' not in row and re.search(r'(a boire|ribot|^kefir)', n):
+            row['u'] = 'ml'
+        row.setdefault('po', next(po for rx, po in DESSERT_PORTIONS if rx.search(n)))
+        return row
     if group in CHEESE_GROUPS and not NOT_CHEESE.search(n):
         extra = ['fromage', CHEESE_GROUPS[group]] + [a for rx, a in CHEESE_ALIAS if rx.search(n)]
         row['a'] = ' '.join(filter(None, [row.get('a', '')] + extra))

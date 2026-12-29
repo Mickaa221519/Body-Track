@@ -165,4 +165,15 @@ E = [
     ('Fromage de chèvre frais roulé (cendré ou aux herbes)', 260, 15.0, 2.0, 21.0, 'chevre frais roule', None, None, 'fromages à pâte molle'),
     ('Bleu de Bresse ou bleu double crème', 380, 17.0, 0.5, 34.0, 'bleu bresse double creme', None, None, 'fromages à pâte persillée'),
     ('Fromage râpé allégé', 270, 30.0, 0, 16.5, 'rape allege', None, None, 'fromages à pâte pressée ou dure'),
+    # ---------- Yaourts et desserts lactés absents de Ciqual ----------
+    ('Skyr nature (yaourt islandais)', 63, 11.0, 4.0, 0.2, 'skyr islandais yaourt proteine', None, [[150, '1 pot'], [450, '1 grand pot']], 'yaourts et spécialités laitières type yaourt'),
+    ('Skyr aux fruits ou à la vanille (yaourt islandais)', 80, 8.5, 10.5, 0.2, 'skyr fruits vanille yaourt', None, [[150, '1 pot']], 'yaourts et spécialités laitières type yaourt'),
+    ('Yaourt à la grecque nature 0% MG', 57, 10.0, 4.0, 0.2, 'grec fage 0 yaourt proteine', None, [[150, '1 pot'], [170, '1 grand pot']], 'yaourts et spécialités laitières type yaourt'),
+    ('Yaourt brassé nature (type velouté)', 70, 4.0, 5.0, 3.5, 'velouté brasse yaourt nature', None, None, 'yaourts et spécialités laitières type yaourt'),
+    ('Yaourt végétal au lait de coco, nature', 95, 1.0, 5.0, 8.0, 'yaourt coco vegetal', None, None, 'desserts végétaux'),
+    ('Crème dessert riche en protéines (chocolat, vanille)', 75, 10.0, 6.0, 1.3, 'hipro creme dessert proteine', None, [[160, '1 pot']], 'desserts lactés'),
+    ('Pudding protéiné', 80, 10.0, 7.0, 1.5, 'pudding proteine ehrmann', None, [[200, '1 pot']], 'desserts lactés'),
+    ('Lassi (yaourt à boire indien), sucré', 75, 3.0, 11.0, 2.0, 'lassi mangue yaourt a boire', 'ml', [[250, '1 verre 25 cl']], 'yaourts et spécialités laitières type yaourt'),
+    ('Fromage blanc protéiné aux fruits', 75, 9.0, 8.5, 0.3, 'fromage blanc proteine fruits', None, [[150, '1 pot']], 'fromages blancs'),
+    ('Frozen yogurt (yaourt glacé)', 150, 3.5, 25.0, 3.5, 'frozen yogurt yaourt glace', None, [[100, '1 pot'], [60, '1 boule']], 'glaces'),
 ]
