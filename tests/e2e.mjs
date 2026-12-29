@@ -512,6 +512,43 @@ await step('intro : logo + salutation + séance du jour, touche pour passer, une
   await c.close();
 });
 
+await step('repas : boissons en ml (canette de soda), pains du boulanger (1/2 baguette), raccourcis', async () => {
+  const c = await browser.newContext({ ...devices['iPhone 13'] });
+  const p = await c.newPage();
+  p.on('pageerror', e => errors.push(e.message));
+  await p.goto(BASE + '#repas');
+  await p.click('[data-add="collation"]');
+  await p.click('#qk [data-q="soda"]');
+  await p.waitForFunction(() => /Soda cola, sucré/.test(document.querySelector('#res').textContent));
+  assert.match(await p.textContent('#res'), /\/ 100 ml/);
+  await p.click('#res [data-id]:has-text("Soda cola, sucré")');
+  await p.waitForSelector('#gr');
+  assert.match(await p.textContent('label[for="gr"]'), /Quantité \(ml\)/);
+  assert.equal(await p.inputValue('#gr'), '330');
+  assert.match(await p.locator('.sheet').last().locator('.chips').textContent(), /1 canette 33 cl[\s\S]*1 bouteille 50 cl[\s\S]*100 ml/);
+  await p.click('#ok');
+  await p.waitForFunction(() => /330 ml · 139 kcal/.test(document.querySelector('main').textContent));
+  // pain du boulanger
+  await p.click('[data-add="dejeuner"]');
+  await p.fill('#q', 'baguette tradition');
+  await p.click('#res [data-id]:has-text("Baguette tradition")');
+  await p.locator('.sheet').last().locator('[data-g="125"]').click();
+  await p.click('#ok');
+  await p.waitForFunction(() => /125 g · 349 kcal/.test(document.querySelector('main').textContent));
+  // modifier la boisson : toujours en ml, avec ses portions
+  await p.locator('main li', { hasText: 'Soda cola' }).locator('[data-edit]').click();
+  await p.waitForSelector('#gr');
+  assert.match(await p.textContent('label[for="gr"]'), /Quantité \(ml\)/);
+  await p.locator('.sheet').last().locator('[data-g="500"]').click();
+  await p.click('#ok');
+  await p.waitForFunction(() => /500 ml · 210 kcal/.test(document.querySelector('main').textContent));
+  // cocktail par mot-clé
+  await p.click('[data-add="diner"]');
+  await p.fill('#q', 'mojito');
+  await p.waitForFunction(() => /Mojito/.test(document.querySelector('#res').textContent));
+  await c.close();
+});
+
 assert.deepEqual(errors, [], 'erreurs console : ' + errors.join(' | '));
 console.log('tous les parcours passent');
 await browser.close();

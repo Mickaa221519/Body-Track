@@ -247,3 +247,9 @@ export function introMessage(hour, programsToday = [], seed = Math.random()) {
     : INTRO_QUOTES[Math.min(INTRO_QUOTES.length - 1, Math.floor(seed * INTRO_QUOTES.length))];
   return { hello, line };
 }
+
+// Aliments : unité de saisie (ml pour les boissons, 1 ml ≈ 1 g) et portions usuelles.
+export const foodUnit = f => (f?.u === 'ml' ? 'ml' : 'g');
+export function foodPortions(f) {
+  return [...(Array.isArray(f?.po) ? f.po : []), [100, `100 ${foodUnit(f)}`]];
+}

@@ -1,14 +1,13 @@
 // Repas du jour (table Ciqual), repas habituels, totaux, remarques ; widgets créatine et eau.
 import { h, esc, toast, sheet, fmt, pct, fmtDate, confirmBox, lineChart } from '../ui.js';
-import { addDays, waterMl, parseDay, remarks, sumNutrients, mealHistory, historyAverages } from '../calc.js';
+import { addDays, waterMl, foodUnit, foodPortions, parseDay, remarks, sumNutrients, mealHistory, historyAverages } from '../calc.js';
 import { put, del, all, uid } from '../store.js';
-import { loadFoods, searchFoods, norm } from '../data.js';
+import { loadFoods, searchFoods } from '../data.js';
 import { today, getDay, saveDay, mealsOf, targetsFor, recentDays, sessionsOf } from '../state.js';
 
+// Raccourcis de recherche : boissons et boulangerie.
+const QUICK = [['cafe', '☕ Café'], ['soda', '🥤 Soda'], ['biere', '🍺 Bière'], ['vin', '🍷 Vin'], ['cocktail', '🍹 Cocktail'], ['pain', '🥖 Pain'], ['viennoiserie', '🥐 Viennoiserie']];
 const SLOTS = [['petitdej', 'Petit-déjeuner'], ['dejeuner', 'Déjeuner'], ['collation', 'Collation'], ['diner', 'Dîner']];
-// Portions usuelles (mot-clé dans le nom normalisé → grammes)
-const PORTIONS = [['oeuf', 50, '1 œuf'], ['banane', 120, '1 banane'], ['pomme', 150, '1 pomme'], ['pain', 35, '1 tranche'],
-  ['yaourt', 125, '1 pot'], ['skyr', 150, '1 pot'], ['fromage blanc', 100, '1 portion'], ['lait', 250, '1 verre'], ['thon', 112, '1 boîte']];
 
 let day = null;
 
@@ -53,7 +52,7 @@ async function draw(el) {
       const items = meals.filter(m => m.slot === k);
       const s = sumNutrients(items);
       return `<div class="card"><div class="row"><h3 class="grow">${name}</h3><small class="num">${items.length ? `${fmt(s.kcal)} kcal · ${fmt(s.protein)} g prot.` : ''}</small></div>
-        <ul class="list">${items.map(m => `<li><div class="grow"><div>${esc(m.nom)}</div><small class="num">${fmt(m.grams)} g · ${fmt(m.grams * m.kcal100 / 100)} kcal · ${fmt(m.grams * m.prot100 / 100, 1)} g prot.</small></div><button class="ghost small" data-edit="${m.id}" aria-label="Modifier">✎</button></li>`).join('')}</ul>
+        <ul class="list">${items.map(m => `<li><div class="grow"><div>${esc(m.nom)}</div><small class="num">${fmt(m.grams)} ${m.unit === 'ml' ? 'ml' : 'g'} · ${fmt(m.grams * m.kcal100 / 100)} kcal · ${fmt(m.grams * m.prot100 / 100, 1)} g prot.</small></div><button class="ghost small" data-edit="${m.id}" aria-label="Modifier">✎</button></li>`).join('')}</ul>
         <div class="row" style="margin-top:6px"><button class="small grow" data-add="${k}">+ Ajouter</button>${items.length ? `<button class="small ghost" data-fav="${k}">★ Enregistrer</button>` : ''}</div></div>`;
     }).join('')}`;
   el.querySelector('#prev').onclick = () => { day = addDays(day, -1); draw(el); };
@@ -81,7 +80,8 @@ export function waterWidget(d, t, onChange) {
   const tg = t?.water || 0;
   const el = h(`<div class="card" style="margin:0"><div class="row"><h3 class="grow">Eau</h3><small class="num">${fmt(d.water / 1000, 2)} / ${tg ? fmt(tg / 1000, 1) : '–'} L</small></div>
     <div class="bar${tg && d.water >= tg ? ' ok' : ''}" style="margin:6px 0 10px"><i style="width:${pct(d.water, tg)}%"></i></div>
-    <div class="row"><button class="small grow" style="padding:6px 4px" data-ml="250">+25cl</button><button class="small grow" style="padding:6px 4px" data-ml="500">+50cl</button><button class="small grow" style="padding:6px 4px" id="wother">Autre…</button><button class="small ghost" data-ml="-250" aria-label="Retirer 25 cl">−</button></div></div>`);
+    <div class="row" style="gap:6px"><button class="small grow" style="padding:6px 4px" data-ml="250">+25cl</button><button class="small grow" style="padding:6px 4px" data-ml="500">+50cl</button></div>
+    <div class="row" style="gap:6px;margin-top:6px"><button class="small grow" style="padding:6px 4px" id="wother">Autre…</button><button class="small ghost" data-ml="-250" aria-label="Retirer 25 cl">−</button></div></div>`);
   const add = async ml => { d.water = Math.max(0, (d.water || 0) + ml); await saveDay(d); onChange?.(); };
   el.querySelectorAll('[data-ml]').forEach(b => b.onclick = () => add(+b.dataset.ml));
   el.querySelector('#wother').onclick = () => waterSheet(add);
@@ -122,18 +122,13 @@ function waterSheet(add) {
 }
 
 // ---------- Ajout d'aliments ----------
-function portionsFor(food) {
-  const n = norm(food.nom);
-  const out = [[100, '100 g']];
-  for (const [kw, g, lbl] of PORTIONS) if (n.startsWith(kw) || n.includes(' ' + kw)) { out.unshift([g, lbl]); break; }
-  return out;
-}
 
 async function addSheet(slot, done) {
   const foods = await loadFoods();
   const favs = await all('favMeals');
   const el = h(`<div><h2 style="margin-top:0">Ajouter — ${esc(SLOTS.find(s => s[0] === slot)[1])}</h2>
-    <input id="q" type="search" placeholder="Rechercher un aliment (riz, œuf, poulet…)" autocomplete="off">
+    <input id="q" type="search" placeholder="Rechercher (riz, baguette, coca, café…)" autocomplete="off">
+    <div class="chips" id="qk" style="margin-top:10px">${QUICK.map(([q, l]) => `<button type="button" data-q="${esc(q)}">${l}</button>`).join('')}</div>
     <div id="favs"></div><ul class="list" id="res"></ul></div>`);
   const close = sheet(el);
   const q = el.querySelector('#q'), res = el.querySelector('#res'), fv = el.querySelector('#favs');
@@ -147,20 +142,23 @@ async function addSheet(slot, done) {
   fv.querySelectorAll('[data-delfav]').forEach(b => b.onclick = async () => {
     if (await confirmBox('Supprimer ce repas habituel ?', 'Supprimer', true)) { await del('favMeals', b.dataset.delfav); close(); addSheet(slot, done); }
   });
+  el.querySelectorAll('#qk [data-q]').forEach(b => b.onclick = () => { q.value = b.dataset.q; q.oninput(); });
   q.oninput = () => {
     const hits = searchFoods(foods, q.value, 40);
     fv.classList.toggle('hidden', !!q.value.trim());
-    res.innerHTML = hits.map(f => `<li><button class="item" data-id="${f.id}"><div><div>${esc(f.nom)}</div><small class="num">${f.kcal} kcal · ${fmt(f.p, 1)} g prot. / 100 g</small></div></button></li>`).join('')
+    el.querySelector('#qk').classList.toggle('hidden', !!q.value.trim());
+    res.innerHTML = hits.map(f => `<li><button class="item" data-id="${f.id}"><div><div>${esc(f.nom)}</div><small class="num">${f.kcal} kcal · ${fmt(f.p, 1)} g prot. / 100 ${foodUnit(f)}</small></div></button></li>`).join('')
       || (q.value.trim() ? '<li class="empty">Aucun aliment trouvé. Essaie un autre mot.</li>' : '');
     res.querySelectorAll('[data-id]').forEach(b => b.onclick = () => qtySheet(foods.find(f => f.id === +b.dataset.id), slot, () => { close(); done(); }));
   };
 }
 
 function qtySheet(food, slot, done, existing) {
-  const ports = portionsFor(food);
+  const ports = foodPortions(food);
+  const u = foodUnit(food);
   const el = h(`<div><h2 style="margin-top:0">${esc(food.nom)}</h2>
-    <p class="mute num">Pour 100 g : ${fmt(food.kcal100 ?? food.kcal)} kcal · ${fmt(food.prot100 ?? food.p, 1)} g prot. · ${fmt(food.carb100 ?? food.g, 1)} g gluc. · ${fmt(food.fat100 ?? food.l, 1)} g lip.</p>
-    <div class="field"><label for="gr">Quantité (g)</label><input id="gr" type="number" inputmode="decimal" min="1" value="${existing?.grams ?? ports[0][0]}"></div>
+    <p class="mute num">Pour 100 ${u} : ${fmt(food.kcal100 ?? food.kcal)} kcal · ${fmt(food.prot100 ?? food.p, 1)} g prot. · ${fmt(food.carb100 ?? food.g, 1)} g gluc. · ${fmt(food.fat100 ?? food.l, 1)} g lip.</p>
+    <div class="field"><label for="gr">Quantité (${u})</label><input id="gr" type="number" inputmode="decimal" min="1" value="${existing?.grams ?? ports[0][0]}"></div>
     <div class="chips" style="margin-bottom:12px">${ports.map(([g, l]) => `<button type="button" data-g="${g}">${esc(l)}</button>`).join('')}</div>
     <p id="pv" class="num"></p>
     <div class="grid2">${existing ? '<button class="danger" id="rm">Supprimer</button>' : '<span></span>'}<button class="primary" id="ok">${existing ? 'Enregistrer' : 'Ajouter'}</button></div></div>`);
@@ -175,24 +173,28 @@ function qtySheet(food, slot, done, existing) {
     if (!(g > 0)) { toast('Indique une quantité'); return; }
     const row = existing ? { ...existing, grams: g } : {
       id: uid(), day, slot, t: Date.now(), foodId: food.id, nom: food.nom, grams: g,
-      kcal100: food.kcal, prot100: food.p, carb100: food.g, fat100: food.l,
+      kcal100: food.kcal, prot100: food.p, carb100: food.g, fat100: food.l, ...(u === 'ml' ? { unit: 'ml' } : {}),
     };
     await put('meals', row); close(); done();
   };
   el.querySelector('#rm')?.addEventListener('click', async () => { await del('meals', existing.id); close(); done(); });
 }
 
-function editSheet(meal, done) { qtySheet(meal, meal.slot, done, meal); }
+// Modifier : on retrouve l'aliment pour proposer ses portions et son unité.
+async function editSheet(meal, done) {
+  const f = (await loadFoods()).find(x => x.id === meal.foodId);
+  qtySheet({ ...meal, u: meal.unit === 'ml' ? 'ml' : f?.u, po: f?.po }, meal.slot, done, meal);
+}
 
 async function saveFav(items, slotName) {
   const el = h(`<div><h2 style="margin-top:0">Enregistrer comme repas habituel</h2>
     <div class="field"><label for="fn">Nom</label><input id="fn" value="${esc(slotName)} habituel"></div>
-    <p class="mute">${items.map(i => esc(i.nom) + ' (' + fmt(i.grams) + ' g)').join(', ')}</p>
+    <p class="mute">${items.map(i => esc(i.nom) + ' (' + fmt(i.grams) + (i.unit === 'ml' ? ' ml' : ' g') + ')').join(', ')}</p>
     <button class="primary block" id="ok">Enregistrer</button></div>`);
   const close = sheet(el);
   el.querySelector('#ok').onclick = async () => {
     const nom = el.querySelector('#fn').value.trim() || slotName;
-    await put('favMeals', { id: uid(), nom, items: items.map(({ foodId, nom, grams, kcal100, prot100, carb100, fat100 }) => ({ foodId, nom, grams, kcal100, prot100, carb100, fat100 })) });
+    await put('favMeals', { id: uid(), nom, items: items.map(({ foodId, nom, grams, kcal100, prot100, carb100, fat100, unit }) => ({ foodId, nom, grams, kcal100, prot100, carb100, fat100, ...(unit ? { unit } : {}) })) });
     toast('Repas habituel enregistré'); close();
   };
 }
