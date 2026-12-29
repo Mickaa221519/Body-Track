@@ -322,6 +322,51 @@ FV_PORTIONS = [
 FV_PORTIONS = [(re.compile(p), po) for p, po in FV_PORTIONS]
 
 
+# Céréales, pâtes, riz : familles -> mots-clés, version simple, portions sec / cuit.
+GRAIN_GROUPS = {
+    'pâtes, riz et céréales crus': 'feculent cereales', 'pâtes, riz et céréales cuits': 'feculent cereales',
+    'céréales de petit-déjeuner': 'cereales petit dejeuner petit-dej', 'plats de céréales/pâtes': 'feculent plat',
+    'barres céréalières': 'cereales barre', 'farines': 'farine',
+}
+GRAIN_ALIAS = [
+    (r'^pates', 'pate spaghetti penne tagliatelles macaroni coquillettes fusilli farfalle torsades nouilles'),
+    (r'^pates seches, au ble complet', 'pates completes'), (r'^riz thai ou basmati|^riz basmati|^riz thai', 'basmati thai'),
+    (r'^semoule ou graine de couscous|^graine de couscous|^semoule de ble', 'couscous semoule taboule'),
+    (r'^vermicelle', 'nouilles asiatiques'), (r'^pates ou nouilles asiatiques', 'nouilles ramen udon soba'),
+    (r'^petales de mais nature', 'corn flakes cornflakes'), (r'^petales de mais glaces', 'frosties'),
+    (r'^petales de cereales au chocolat', 'chocapic'), (r'^petales de cereales, nature', 'special k fitness'),
+    (r'^riz souffle nature', 'rice krispies'), (r'^riz souffle chocolate', 'coco pops'),
+    (r'^boules de mais soufflees au miel', 'miel pops'), (r'fourrees au chocolat', 'tresor'),
+    (r'^grains de ble souffles', 'smacks'), (r'riches en fibres', 'all bran'), (r'^muesli croustillant', 'granola crunchy'),
+    (r'^flocons d.avoine', 'porridge avoine'), (r'^polenta', 'polenta semoule de mais'), (r'^boulgour', 'boulgour bulgur'),
+]
+GRAIN_ALIAS = [(re.compile(p), a) for p, a in GRAIN_ALIAS]
+# Version « par défaut » quand on tape juste « riz », « pâtes », « semoule »… (clé de recherche exacte).
+GRAIN_CANON = {
+    'Riz blanc, cru': 'riz', 'Riz blanc, cuit, sans sel ajouté': 'riz',
+    'Pâtes sèches, standard, crues': 'pates', 'Pâtes sèches, standard, cuites, sans sel ajouté': 'pates',
+    'Semoule de blé dur, crue': 'semoule', 'Semoule ou graine de couscous, cuite, sans sel ajouté': 'semoule|couscous',
+    'Graine de couscous (semoule de blé dur précuite), à cuire': 'couscous',
+}
+GRAIN_PORTIONS = [
+    (r'^barre', [[25, '1 barre']]),
+    (r'^(muesli|granola)', [[50, '1 bol'], [30, '1 petit bol']]),
+    (r'^flocons d.avoine bouillis', [[250, '1 bol']]), (r'^flocons d.avoine|^melange de flocons', [[40, '1 portion'], [80, '1 grande portion']]),
+    (r'petit dejeuner', [[40, '1 bol'], [30, '1 petit bol']]),
+    (r'^gnocchi', [[200, '1 assiette']]),
+    (r'(lasagnes|cannellonis|gratin|risotto|couscous de legumes|riz cantonais|pates (en sauce|a la)|nouilles)', [[300, '1 assiette']]),
+    (r'^(ravioli|pates fraiches farcies)', [[250, '1 assiette']]),
+    (r'^pates.*(cuite|cuites)', [[200, '1 assiette'], [300, '1 grosse assiette']]),
+    (r'^pates', [[80, '1 portion (sec)'], [120, '1 grosse portion (sec)']]),
+    (r'^riz.*(cuit|cuite)', [[180, '1 portion'], [250, '1 grosse portion']]),
+    (r'^riz', [[70, '1 portion (sec)'], [100, '1 grosse portion (sec)']]),
+    (r'(cuit|cuite|cuits|bouilli)', [[180, '1 portion'], [250, '1 grosse portion']]),
+    (r'farine', [[30, '2 c. à soupe'], [100, '100 g']]),
+    (r'', [[60, '1 portion (sec)'], [100, '1 grosse portion (sec)']]),
+]
+GRAIN_PORTIONS = [(re.compile(p), po) for p, po in GRAIN_PORTIONS]
+
+
 def fv_key(nom):
     k = norm(nom).split(',')[0]
     return re.sub(r'\s*\(.*?\)|\s+sans precision', '', k).strip()
@@ -346,6 +391,13 @@ def enrich(row, group=None):
     n = norm(row['nom'])
     if 'u' not in row and DRINK.search(n) and not NOT_DRINK.search(n):
         row['u'] = 'ml'
+    if group in GRAIN_GROUPS:
+        extra = [GRAIN_GROUPS[group]] + [a for rx, a in GRAIN_ALIAS if rx.search(n)]
+        row['a'] = ' '.join(filter(None, [row.get('a', '')] + extra))
+        if row['nom'] in GRAIN_CANON:
+            row['c'], row['ck'] = 1, GRAIN_CANON[row['nom']]
+        row.setdefault('po', next(po for rx, po in GRAIN_PORTIONS if rx.search(n + ' ' + GRAIN_GROUPS[group])))
+        return row
     if group in FV_GROUPS:
         row['_g'] = group
         tag = FV_GROUPS[group]

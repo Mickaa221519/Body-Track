@@ -201,4 +201,15 @@ E = [
     ('Açaí bowl', 120, 2.0, 20.0, 4.0, 'acai bowl smoothie bowl', None, [[350, '1 bowl']], 'fruits crus'),
     ('Mélange de fruits secs et oléagineux (trail mix)', 470, 13.0, 45.0, 28.0, 'trail mix fruits secs melange noix raisins', None, [[30, '1 poignée']], 'fruits à coque et graines oléagineuses'),
     ('Banane écrasée sur tartine (pain complet)', 180, 5.0, 33.0, 2.0, 'tartine banane', None, [[120, '1 tartine']], 'fruits crus'),
+    # ---------- Céréales, pâtes et riz absents de Ciqual ----------
+    ('Riz sauté aux œufs (riz frit)', 170, 4.5, 25.0, 5.5, 'riz frit saute oeufs cantonais', None, [[250, '1 assiette']], 'plats de céréales/pâtes'),
+    ('Risotto aux champignons (fait maison)', 140, 3.5, 20.0, 5.0, 'risotto champignons', None, [[300, '1 assiette']], 'plats de céréales/pâtes'),
+    ('Pâtes au beurre et parmesan', 190, 6.0, 27.0, 6.5, 'pates beurre parmesan', None, [[250, '1 assiette']], 'plats de céréales/pâtes'),
+    ('Nouilles udon, cuites', 105, 2.6, 21.0, 0.5, 'udon nouilles japonaises', None, [[200, '1 portion']], 'pâtes, riz et céréales cuits'),
+    ('Nouilles soba (sarrasin), cuites', 99, 5.0, 21.0, 0.1, 'soba nouilles sarrasin', None, [[200, '1 portion']], 'pâtes, riz et céréales cuits'),
+    ('Ramen (bol : bouillon, nouilles, garniture)', 90, 4.5, 11.0, 3.0, 'ramen nouilles bouillon japonais', None, [[500, '1 bol']], 'plats de céréales/pâtes'),
+    ('Riz à sushi ou riz gluant, cuit', 130, 2.4, 29.0, 0.2, 'riz sushi gluant vinaigre', None, [[150, '1 portion']], 'pâtes, riz et céréales cuits'),
+    ('Pâtes protéinées (lentilles, pois chiches), crues', 340, 22.0, 52.0, 2.5, 'pates proteinees lentilles pois chiches legumineuses', None, [[80, '1 portion (sec)']], 'pâtes, riz et céréales crus'),
+    ('Crème de riz (poudre)', 360, 7.0, 80.0, 0.5, 'creme de riz cream of rice sport', None, [[50, '1 portion'], [100, '2 portions']], 'pâtes, riz et céréales crus'),
+    ('Céréales protéinées pour petit-déjeuner', 370, 30.0, 45.0, 6.0, 'cereales proteinees protein', None, None, 'céréales de petit-déjeuner'),
 ]

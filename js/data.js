@@ -18,7 +18,7 @@ export function searchFoods(foods, q, n = 30) {
   const base = n => n.split(',')[0].replace(/\s*\(.*?\)|\s+sans precision/g, '').trim();
   const rank = f => {
     const n = norm(f.nom);
-    if (f.c && base(n) === whole) return /\bcrue?\b/.test(n) ? 0 : 0.5; // le cru d'abord (pomme fraîche avant pomme sèche)
+    if (f.c && (f.ck ? f.ck.split('|').includes(whole) : base(n) === whole)) return /\bcrue?\b/.test(n) ? 0 : 0.5; // le cru d'abord (pomme fraîche avant pomme sèche)
     if (n.startsWith(first)) return f.c ? 1 : 2;
     if (f.c) return 2.5; // « fruit », « légume » : les fruits et légumes simples avant les jus, nectars…
     return words.every(w => n.includes(w)) ? 3 : 4;
