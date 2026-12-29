@@ -136,8 +136,50 @@ RULES = [
 RULES = [(re.compile(p), a, po) for p, a, po in RULES]
 
 
-def enrich(row):
+# Fromages : Ciqual les range par famille ; leur nom ne contient souvent pas « fromage » (Comté, Emmental…).
+CHEESE_GROUPS = {
+    'fromages à pâte molle': 'pate molle', 'fromages à pâte persillée': 'bleu persille', 'fromages à pâte pressée ou dure': 'pate dure pressee',
+    'fromage fondus': 'fondu', 'fromages blancs': 'frais', 'autres fromages et spécialités': '', 'fromages et alternatives végétales': '',
+    'alternatives végétales aux fromages': 'vegetal vegan',
+}
+NOT_CHEESE = re.compile(r'(souffle|gougere|snack|pane|aligot|tartiflette|fondue savoyarde)')
+# Noms courants (marques comprises, pour la recherche seulement).
+CHEESE_ALIAS = [
+    (r'triangle', 'vache qui rit'), (r'fromage blanc fondu en portion', 'kiri carre'), (r'enrobe de cire', 'babybel mini'),
+    (r'ail et fines herbes', 'boursin'), (r'fromage frais ou specialite fromagere non affinee, nature', 'saint moret carre frais'),
+    (r'double creme', 'caprice des dieux'), (r'triple creme', 'brillat savarin'), (r'croute lavee, non allege', 'chaumes'),
+    (r'maasdam', 'leerdammer'), (r'brebis a pate pressee non cuite des pyrenees', 'etorki'), (r'bleu au lait de vache, non allege', 'saint agur'),
+    (r'chevre buche', 'soignon'), (r'chevre frais', 'chavroux petit billy'), (r'melange de fromages rapes', 'rape gruyere rape emmental rape'),
+    (r'^mozzarella', 'mozza'), (r'petit suisse', 'petit-suisse'), (r'fondu en tranchettes', 'cheddar burger tranche'),
+]
+CHEESE_ALIAS = [(re.compile(p), a) for p, a in CHEESE_ALIAS]
+CHEESE_PORTIONS = [
+    (r'triangle', [[17, '1 portion (triangle)'], [34, '2 portions']]),
+    (r'fromage blanc fondu en portion', [[20, '1 carré'], [40, '2 carrés']]),
+    (r'enrobe de cire', [[22, '1 mini'], [30, '1 portion']]),
+    (r'^(mozzarella|burrata)', [[125, '1 boule'], [60, '1/2 boule']]),
+    (r'petit suisse', [[60, '1 petit-suisse'], [120, '2 petits-suisses']]),
+    (r'^(fromage blanc|faisselle|mousse de fromage blanc)', [[100, '1 portion'], [200, '1 bol']]),
+    (r'(a tartiner|^mascarpone|^ricotta|cream cheese)', [[20, '1 tartine (c. à soupe)'], [100, '100 g']]),
+    (r'rape', [[20, '1 poignée'], [10, '1 c. à soupe']]),
+    (r'^(camembert|coulommiers|brie|carre de l.est|pont l.eveque|maroilles|livarot|munster|neufchatel|chaource|langres|epoisses|reblochon)', [[30, '1 part (1/8)'], [60, '2 parts']]),
+    (r'^raclette', [[30, '1 tranche'], [200, '1 repas raclette']]),
+    (r'^(parmesan|grana|pecorino)', [[10, '1 c. à soupe râpé'], [30, '1 portion']]),
+    (r'feta', [[50, '1/4 de paquet'], [30, '1 portion']]),
+    (r'(crottin|chabichou|picodon|pelardon|rocamadour|cabecou|selles|valencay|pouligny|saint-marcellin|saint-felicien)', [[30, '1 portion'], [60, '1 petit fromage entier']]),
+    (r'^cancoillotte', [[30, '1 c. à soupe']]),
+    (r'', [[30, '1 portion'], [20, '1 tranche fine']]),
+]
+CHEESE_PORTIONS = [(re.compile(p), po) for p, po in CHEESE_PORTIONS]
+
+
+def enrich(row, group=None):
     n = norm(row['nom'])
+    if group in CHEESE_GROUPS and not NOT_CHEESE.search(n):
+        extra = ['fromage', CHEESE_GROUPS[group]] + [a for rx, a in CHEESE_ALIAS if rx.search(n)]
+        row['a'] = ' '.join(filter(None, [row.get('a', '')] + extra))
+        row.setdefault('po', next(po for rx, po in CHEESE_PORTIONS if rx.search(n)))
+        return row
     if 'u' not in row and DRINK.search(n) and not NOT_DRINK.search(n):
         row['u'] = 'ml'
     for rx, a, po in RULES:
@@ -157,12 +199,12 @@ def extras(base):
             ref = by_name[e['ref']]
             row = {'id': 900001 + i, 'nom': e['nom'], **{k: ref[k] for k in ('kcal', 'p', 'g', 'l')}, 'a': e['a'], 'po': e['po']}
         else:
-            nom, kcal, p, g, l, a, u, po = e
-            row = {'id': 900001 + i, 'nom': nom, 'kcal': round(kcal), 'p': p, 'g': g, 'l': l, 'a': a, 'po': po}
+            nom, kcal, p, g, l, a, u, po, *grp = e
+            row = {'id': 900001 + i, 'nom': nom, 'kcal': round(kcal), 'p': p, 'g': g, 'l': l, 'a': a, **({'po': po} if po else {})}
             if u:
                 row['u'] = u
         assert row['nom'] not in by_name, f"déjà dans Ciqual : {row['nom']}"
-        out.append(enrich(row))
+        out.append(enrich(row, grp[0] if not isinstance(e, dict) and grp else None))
     names = [r['nom'] for r in out]
     assert len(names) == len(set(names)), 'doublon dans foods_extra'
     return out
@@ -177,13 +219,20 @@ def main():
         row = {'id': int(s['code']), 'nom': s['nomFr'].strip()}
         for k, names in KEYS.items():
             row[k] = next((num(comp.get(n)) for n in names if num(comp.get(n)) is not None), None)
+        # Calories absentes mais macros connues (Ricotta, Feta de brebis…) : on les recalcule
+        # (règlement UE : protéines et glucides 4, lipides 9, alcool 7, fibres 2 kcal par g).
+        if row['kcal'] is None and None not in (row['p'], row['g'], row['l']):
+            alc = num(comp.get('Alcool (éthanol) (g/100 g)'))
+            fib = num(comp.get('Fibres alimentaires (g/100 g)')) or 0
+            if alc is not None or not re.search(r'(eau de vie|pastis|alcool|liqueur|rhum|vin)', norm(row['nom'])):
+                row['kcal'] = 4 * row['p'] + 4 * row['g'] + 9 * row['l'] + 7 * (alc or 0) + 2 * fib
         if row['kcal'] is None or row['p'] is None:
             continue
         row['g'] = row['g'] or 0.0
         row['l'] = row['l'] or 0.0
         for k in ('kcal', 'p', 'g', 'l'):
             row[k] = round(row[k]) if k == 'kcal' else round(row[k], 1)
-        out.append(enrich(row))
+        out.append(enrich(row, s['groupeAfficheFr']))
     out += extras(out)
     out.sort(key=lambda r: r['nom'].lower())
     with open(os.path.join(ROOT, 'data/foods.json'), 'w', encoding='utf-8') as f:

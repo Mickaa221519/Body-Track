@@ -2,7 +2,7 @@
 
 Valeurs pour 100 g (ou 100 ml pour les boissons, u='ml'), d'après des valeurs moyennes
 d'étiquettes et de recettes types : ce sont des estimations, comme toute recette maison.
-Chaque entrée : (nom, kcal, protéines, glucides, lipides, mots-clés de recherche, unité, portions).
+Chaque entrée : (nom, kcal, protéines, glucides, lipides, mots-clés de recherche, unité, portions[, famille Ciqual]).
 `ref` : reprendre les valeurs d'un aliment Ciqual (même pain, autre nom chez le boulanger).
 Les marques ne servent qu'à la recherche (« coca » trouve le soda cola), jamais au nom.
 """
@@ -152,4 +152,17 @@ E = [
     ('Quiche lorraine (boulangerie)', 280, 9.0, 18.0, 19.0, 'quiche lorraine part', None, [[150, '1 part']]),
     ('Pizza de boulangerie (part)', 255, 10.0, 30.0, 10.0, 'pizza part boulangerie', None, [[150, '1 part']]),
     ('Friand à la viande', 330, 9.0, 25.0, 22.0, 'friand viande feuillete', None, [[120, '1 friand']]),
+    # ---------- Fromages absents de Ciqual ----------
+    ('Cottage cheese', 98, 11.0, 3.4, 4.3, 'cottage fromage frais grains', None, [[100, '1/2 pot'], [200, '1 pot']], 'fromages blancs'),
+    ('Fromage à tartiner type cream cheese, nature', 250, 5.5, 4.0, 24.0, 'philadelphia cream cheese', None, [[20, '1 tartine (c. à soupe)'], [100, '100 g']], 'autres fromages et spécialités'),
+    ('Halloumi', 320, 22.0, 2.0, 25.0, 'halloumi fromage griller chypre', None, [[30, '1 tranche'], [60, '2 tranches']], 'fromages à pâte pressée ou dure'),
+    ('Manchego', 390, 26.0, 0.5, 32.0, 'manchego espagnol brebis', None, None, 'fromages à pâte pressée ou dure'),
+    ('Paneer', 265, 18.0, 3.0, 21.0, 'paneer indien', None, None, 'fromages blancs'),
+    ('Mozzarella râpée (spécial pizza)', 290, 24.0, 2.0, 21.0, 'mozza rapee pizza', None, None, 'fromages à pâte pressée ou dure'),
+    ('Scamorza fumée', 330, 25.0, 1.0, 25.0, 'scamorza italien fume', None, None, 'fromages à pâte pressée ou dure'),
+    ('Gruyère suisse (AOP)', 410, 29.0, 0, 33.0, 'gruyere suisse', None, None, 'fromages à pâte pressée ou dure'),
+    ('Vieux gouda (affiné)', 400, 28.0, 0, 32.0, 'gouda vieux mimolette', None, None, 'fromages à pâte pressée ou dure'),
+    ('Fromage de chèvre frais roulé (cendré ou aux herbes)', 260, 15.0, 2.0, 21.0, 'chevre frais roule', None, None, 'fromages à pâte molle'),
+    ('Bleu de Bresse ou bleu double crème', 380, 17.0, 0.5, 34.0, 'bleu bresse double creme', None, None, 'fromages à pâte persillée'),
+    ('Fromage râpé allégé', 270, 30.0, 0, 16.5, 'rape allege', None, None, 'fromages à pâte pressée ou dure'),
 ]

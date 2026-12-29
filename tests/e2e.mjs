@@ -542,6 +542,14 @@ await step('repas : boissons en ml (canette de soda), pains du boulanger (1/2 ba
   await p.locator('.sheet').last().locator('[data-g="500"]').click();
   await p.click('#ok');
   await p.waitForFunction(() => /500 ml · 210 kcal/.test(document.querySelector('main').textContent));
+  // fromage : raccourci, Comté trouvé, portion 30 g
+  await p.click('[data-add="diner"]');
+  await p.click('#qk [data-q="fromage"]');
+  await p.fill('#q', 'fromage comte');
+  await p.click('#res [data-id]:has-text("Comté")');
+  assert.equal(await p.inputValue('#gr'), '30');
+  await p.click('#ok');
+  await p.waitForFunction(() => /Comté\s*30 g/.test(document.querySelector('main').textContent));
   // cocktail par mot-clé
   await p.click('[data-add="diner"]');
   await p.fill('#q', 'mojito');
