@@ -584,6 +584,13 @@ await step('repas : boissons en ml (canette de soda), pains du boulanger (1/2 ba
   assert.equal(await p.inputValue('#gr'), '180');
   await p.click('#ok');
   await p.waitForFunction(() => /Riz blanc, cuit, sans sel ajouté\s*180 g/.test(document.querySelector('main').textContent));
+  // chocolat : raccourci, 1 carré = 10 g
+  await p.click('[data-add="collation"]');
+  await p.click('#qk [data-q="chocolat"]');
+  await p.click('#res [data-id]:has-text("Chocolat, tablette (aliment moyen)")');
+  assert.equal(await p.inputValue('#gr'), '10');
+  await p.click('#ok');
+  await p.waitForFunction(() => /Chocolat, tablette \(aliment moyen\)\s*10 g/.test(document.querySelector('main').textContent));
   // cocktail par mot-clé
   await p.click('[data-add="diner"]');
   await p.fill('#q', 'mojito');

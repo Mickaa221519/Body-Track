@@ -6,7 +6,7 @@ import { loadFoods, searchFoods } from '../data.js';
 import { today, getDay, saveDay, mealsOf, targetsFor, recentDays, sessionsOf } from '../state.js';
 
 // Raccourcis de recherche : boissons et boulangerie.
-const QUICK = [['cafe', '☕ Café'], ['soda', '🥤 Soda'], ['biere', '🍺 Bière'], ['vin', '🍷 Vin'], ['cocktail', '🍹 Cocktail'], ['pates', '🍝 Pâtes'], ['riz', '🍚 Riz'], ['cereales', '🥣 Céréales'], ['fruit', '🍎 Fruit'], ['legume', '🥦 Légume'], ['viande', '🥩 Viande'], ['poisson', '🐟 Poisson'], ['fromage', '🧀 Fromage'], ['yaourt', '🥛 Yaourt'], ['dessert lacte', '🍮 Dessert'], ['pain', '🥖 Pain'], ['viennoiserie', '🥐 Viennoiserie']];
+const QUICK = [['cafe', '☕ Café'], ['soda', '🥤 Soda'], ['biere', '🍺 Bière'], ['vin', '🍷 Vin'], ['cocktail', '🍹 Cocktail'], ['pates', '🍝 Pâtes'], ['riz', '🍚 Riz'], ['cereales', '🥣 Céréales'], ['fruit', '🍎 Fruit'], ['legume', '🥦 Légume'], ['viande', '🥩 Viande'], ['poisson', '🐟 Poisson'], ['fromage', '🧀 Fromage'], ['yaourt', '🥛 Yaourt'], ['dessert lacte', '🍮 Dessert'], ['biscuit', '🍪 Biscuits'], ['chocolat', '🍫 Chocolat'], ['snack', '🍿 Snack'], ['pain', '🥖 Pain'], ['viennoiserie', '🥐 Viennoiserie']];
 const SLOTS = [['petitdej', 'Petit-déjeuner'], ['dejeuner', 'Déjeuner'], ['collation', 'Collation'], ['diner', 'Dîner']];
 
 let day = null;

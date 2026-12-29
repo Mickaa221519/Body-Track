@@ -212,4 +212,15 @@ E = [
     ('Pâtes protéinées (lentilles, pois chiches), crues', 340, 22.0, 52.0, 2.5, 'pates proteinees lentilles pois chiches legumineuses', None, [[80, '1 portion (sec)']], 'pâtes, riz et céréales crus'),
     ('Crème de riz (poudre)', 360, 7.0, 80.0, 0.5, 'creme de riz cream of rice sport', None, [[50, '1 portion'], [100, '2 portions']], 'pâtes, riz et céréales crus'),
     ('Céréales protéinées pour petit-déjeuner', 370, 30.0, 45.0, 6.0, 'cereales proteinees protein', None, None, 'céréales de petit-déjeuner'),
+    # ---------- Biscuits, chocolats et snacks absents de Ciqual ----------
+    ('Cookie (boulangerie, gros cookie)', 450, 5.5, 60.0, 21.0, 'cookie boulangerie gros', None, [[80, '1 cookie']], 'gâteaux et pâtisseries'),
+    ('Pancake nature (fait maison)', 230, 6.5, 30.0, 9.0, 'pancake crepe americaine', None, [[40, '1 pancake'], [120, '3 pancakes']], 'gâteaux et pâtisseries'),
+    ('Brownie (boulangerie)', 430, 5.5, 52.0, 23.0, 'brownie boulangerie', None, [[70, '1 part']], 'gâteaux et pâtisseries'),
+    ('Barre protéinée chocolat-cacahuète (type sport)', 380, 30.0, 33.0, 14.0, 'barre proteinee protein bar snack sport', None, [[60, '1 barre']], 'chocolats et produits à base de chocolat'),
+    ('Chips de légumes', 500, 5.0, 50.0, 30.0, 'chips legumes betterave patate douce', None, [[30, '1 petit sachet']], 'biscuits apéritifs'),
+    ('Chips protéinées', 420, 40.0, 35.0, 13.0, 'chips proteinees protein', None, [[30, '1 sachet']], 'biscuits apéritifs'),
+    ('Tablette de chocolat noir 85 % de cacao', 600, 11.0, 19.0, 50.0, 'chocolat noir 85 lindt excellence', None, None, 'chocolats et produits à base de chocolat'),
+    ('Fruits secs enrobés de chocolat (raisins, amandes)', 480, 7.0, 60.0, 22.0, 'raisins enrobes chocolat amandes', None, [[30, '1 poignée']], 'chocolats et produits à base de chocolat'),
+    ('Beurre de cacahuète sur galette de riz', 330, 11.0, 38.0, 15.0, 'galette riz beurre cacahuete snack', None, [[30, '1 galette tartinée']], 'biscuits sucrés'),
+    ('Gaufre au sucre (fête foraine)', 380, 6.0, 48.0, 18.0, 'gaufre sucre chantilly nutella', None, [[100, '1 gaufre']], 'gâteaux et pâtisseries'),
 ]

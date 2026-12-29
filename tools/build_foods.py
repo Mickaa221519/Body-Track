@@ -367,6 +367,52 @@ GRAIN_PORTIONS = [
 GRAIN_PORTIONS = [(re.compile(p), po) for p, po in GRAIN_PORTIONS]
 
 
+# Biscuits, chocolats, confiseries, apéritif : familles -> mots-clés (marques), version simple, portions.
+SNACK_GROUPS = {
+    'biscuits sucrés': 'biscuit gateau sec snack gouter', 'biscuits apéritifs': 'snack apero aperitif biscuit sale',
+    'chocolats et produits à base de chocolat': 'chocolat snack confiserie', 'confiseries non chocolatées': 'bonbon confiserie snack sucrerie',
+    'gâteaux et pâtisseries': 'gateau patisserie dessert', '_chips': 'snack apero chips',
+}
+SNACK_ALIAS = [
+    (r'^biscuit sec petit beurre$', 'petit lu petit beurre lu'), (r'petit beurre au chocolat', 'petit ecolier'),
+    (r'^gouter sec fourre.*chocolat', 'prince bn'), (r'^gouter sec fourre', 'bn'), (r'^biscuit au chocolat fourre', 'oreo'),
+    (r'avec tablette de chocolat', 'petit ecolier'), (r'^speculoos', 'speculoos lotus'), (r'^biscuit sec pour petit dejeuner', 'belvita'),
+    (r'^biscuit sec, sable', 'sable palet'), (r'fourre aux fruits type lunet', 'bonne maman lunettes'), (r'^biscuit \(genoise\), fourre', 'pim s pims'),
+    (r'^gaufrette fourree et/ou enrobee', 'kit kat kitkat'), (r'^galette de riz souffle, nappee', 'galette riz chocolat'),
+    (r'^biscuit ou cracker aperitif, a base de ble', 'tuc crackers'), (r'^biscuit ou cracker aperitif, souffle', 'curly monster munch'),
+    (r'^biscuit ou cracker aperitif, mini bretzel', 'bretzel'), (r'^biscuit ou cracker aperitif, feuillete', 'apericube feuillete'),
+    (r'^chips de mais', 'doritos tortilla nachos'), (r'^chips de pommes de terre', 'pringles lays'), (r'^pop-corn', 'popcorn'),
+    (r'^pate a tartiner chocolat', 'nutella'), (r'^barre ou confiserie chocolatee au lait', 'kinder'), (r'^barre chocolatee non biscuitee', 'snickers mars'),
+    (r'^barre chocolatee biscuitee', 'twix lion'), (r'^barre chocolat au lait avec nougat', 'toblerone'), (r'^barre a la noix de coco', 'bounty'),
+    (r'^cacahuete enrobee de chocolat', 'm&m m&ms mms'), (r'^confiserie au chocolat dragee', 'smarties'), (r'^rocher chocolat', 'ferrero rocher'),
+    (r'^bouchee/bonbon au chocolat fourrage gaufrettes', 'kinder bueno'), (r'^chocolat noir', 'chocolat noir'),
+    (r'^bonbon gelifie', 'haribo fraise tagada dragibus crocodile'), (r'^bonbon gelifie a la reglisse', 'reglisse'),
+    (r'^guimauve', 'chamallow marshmallow'), (r'^chewing-gum', 'chewing gum hollywood'), (r'^bonbon tendre', 'carambar'),
+]
+SNACK_ALIAS = [(re.compile(p), a) for p, a in SNACK_ALIAS]
+SNACK_CANON = {
+    'Chocolat, tablette (aliment moyen)': 'chocolat', 'Biscuit sec, sans précision': 'biscuit|biscuits',
+    'Bonbon gélifié': 'bonbon|bonbons', 'Pop-corn ou maïs éclaté, sans huile, non salé': 'pop-corn|popcorn',
+}
+SNACK_PORTIONS = [
+    (r'^pate a tartiner', [[15, '1 c. à soupe'], [30, '1 tartine généreuse']]),
+    (r'^(barre|bouchee|rocher)', [[50, '1 barre'], [25, '1 petite barre']]),
+    (r'^(cacahuete enrobee|confiserie au chocolat)', [[45, '1 sachet']]),
+    (r'^chocolat', [[10, '1 carré'], [25, '1 rangée'], [100, '1 tablette']]),
+    (r'^(chips|biscuit ou cracker|pop-corn|cacahuete)', [[30, '1 petit sachet'], [100, '1 bol']]),
+    (r'^(bonbon|pastille|dragee|praline|calisson)', [[5, '1 bonbon'], [30, '1 poignée']]),
+    (r'^chewing', [[2, '1 chewing-gum']]), (r'^guimauve', [[7, '1 guimauve']]),
+    (r'^(nougat|pate de fruits|pate d.amande|marron glace)', [[20, '1 pièce']]),
+    (r'^biscuit sec petit beurre', [[8, '1 biscuit'], [32, '4 biscuits']]),
+    (r'^gouter sec fourre', [[19, '1 biscuit'], [38, '2 biscuits']]), (r'^biscuit au chocolat fourre', [[11, '1 biscuit'], [44, '4 biscuits']]),
+    (r'^biscuit sec pour petit dejeuner', [[50, '1 sachet (4 biscuits)']]), (r'^speculoos', [[8, '1 biscuit']]),
+    (r'^gaufrette', [[20, '1 barre / gaufrette']]), (r'^galette de (riz|mais)', [[15, '1 galette']]),
+    (r'^(meringue|macaron sec)', [[10, '1 pièce']]),
+    (r'^(biscuit|crepe dentelle|tartine craquante|cone|florentin)', [[10, '1 biscuit'], [40, '4 biscuits']]),
+]
+SNACK_PORTIONS = [(re.compile(p), po) for p, po in SNACK_PORTIONS]
+
+
 def fv_key(nom):
     k = norm(nom).split(',')[0]
     return re.sub(r'\s*\(.*?\)|\s+sans precision', '', k).strip()
@@ -391,6 +437,20 @@ def enrich(row, group=None):
     n = norm(row['nom'])
     if 'u' not in row and DRINK.search(n) and not NOT_DRINK.search(n):
         row['u'] = 'ml'
+    if n.startswith('chips de pommes de terre'):
+        group = '_chips'
+    if group in SNACK_GROUPS:
+        extra = [SNACK_GROUPS[group]] + [a for rx, a in SNACK_ALIAS if rx.search(n)]
+        row['a'] = ' '.join(filter(None, [row.get('a', '')] + extra))
+        if row['nom'] in SNACK_CANON or n == 'chips de pommes de terre nature ou aromatisees':
+            row['c'], row['ck'] = 1, SNACK_CANON.get(row['nom'], 'chips')
+        if n.startswith('chocolat noir 70'):
+            row['c'], row['ck'] = 1, 'chocolat noir'
+        if 'po' not in row:
+            po = next((po for rx, po in SNACK_PORTIONS if rx.search(n)), None) or next((po for rx, a, po in RULES if rx.search(n)), None)
+            if po:
+                row['po'] = po
+        return row
     if group in GRAIN_GROUPS:
         extra = [GRAIN_GROUPS[group]] + [a for rx, a in GRAIN_ALIAS if rx.search(n)]
         row['a'] = ' '.join(filter(None, [row.get('a', '')] + extra))
