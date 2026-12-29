@@ -465,6 +465,67 @@ SAUCE_PORTIONS = [
 SAUCE_PORTIONS = [(re.compile(p), po) for p, po in SAUCE_PORTIONS]
 
 
+# Plats préparés et fast-food : mots-clés, version simple, portions (appliqués en plus des règles de chaque famille).
+PLAT_GROUPS = {
+    'plats de viande sans garniture': 'plat prepare plat cuisine', 'plats de poisson sans garniture': 'plat prepare plat cuisine',
+    'salades composées et crudités': 'salade composee traiteur plat prepare', 'sandwichs': 'sandwich fast food snacking',
+    'autres plats végétariens': 'plat vegetarien veggie vegan plat prepare', 'soupes': 'soupe potage veloute plat prepare',
+    'plats de viande et légumes/légumineuses': 'plat prepare plat cuisine', 'plats de légumes/légumineuses': 'plat prepare plat cuisine',
+    'plats de céréales/pâtes': 'plat prepare plat cuisine', 'plats de poisson et féculents': 'plat prepare plat cuisine',
+    'feuilletées et autres entrées': 'entree traiteur aperitif plat prepare', 'pizzas, tartes et crêpes salées': 'plat prepare traiteur',
+    'plats de fromage': 'plat prepare plat cuisine', 'plats de viande et féculents': 'plat prepare plat cuisine', '_fastfood': 'fast food',
+}
+FASTFOOD = re.compile(r'(restauration rapide|^nuggets|^frites de pommes de terre|^pizza|^sandwich grec|^hot-dog|^wrap|^tenders|^ailes de poulet|'
+                      r'^assiette kebab|^tacos|^burrito|^fajita|^fish and chips|^cheeseburger|^burger|^double cheeseburger|^hamburger|^onion|^nachos|'
+                      r'^bucket|^sundae|^dessert glace|^big burger|^quesadilla|^sandwich sub|^poke|^bo bun|^california|^sushi|^chicken)')
+PLAT_ALIAS = [
+    (r'^(hamburger|cheeseburger|double cheeseburger|burger)', 'burger mcdo mcdonald quick burger king fast food'),
+    (r'^cheeseburger', 'cheese'), (r'^burger au poulet', 'mcchicken chicken burger'), (r'^burger au poisson', 'filet o fish'),
+    (r'^nuggets ou croquette panee de poulet', 'mcnuggets chicken nuggets'), (r'^frites de pommes de terre', 'frite mcdo fast food'),
+    (r'^pizza', 'pizza domino pizza hut'), (r'^sandwich grec', 'grec kebab doner'), (r'^sandwich panini', 'panini'),
+    (r'^salade cesar', 'salade cesar caesar'), (r'^soupe froide', 'gaspacho gazpacho'), (r'^nem ', 'nems nem'),
+    (r'^(taboule|salade de pates|salade de riz|salade de pomme de terre|macedoine|salade de carottes|salade de celeri)', 'traiteur'),
+    (r'^lasagnes', 'lasagne lasagnes'), (r'^hachis parmentier', 'hachis parmentier'), (r'^samo', 'samoussa samosa'),
+    (r'^croque', 'croque monsieur'), (r'^sushi', 'sushi maki'), (r'^falafel', 'falafel'),
+]
+PLAT_ALIAS = [(re.compile(p), a) for p, a in PLAT_ALIAS]
+PLAT_CANON = {
+    'Hamburger, de restauration rapide': 'burger|hamburger', 'Pizza au fromage ou pizza margherita, préemballée': 'pizza',
+    'Frites de pommes de terre, surgelées, cuites en friteuse': 'frites|frite', 'Sandwich grec ou kebab, baguette, crudités': 'kebab|grec',
+    'Sandwich baguette, jambon beurre, vente à emporter': 'sandwich|jambon beurre', 'Soupe aux légumes variés, préemballée à réchauffer': 'soupe|potage',
+    'Quiche lorraine, préemballée': 'quiche', 'Lasagnes ou canellonis à la viande (bolognaise), préemballés': 'lasagnes|lasagne', 'Hachis parmentier à la viande, préemballé': 'hachis parmentier',
+}
+PLAT_PORTIONS = [
+    (r'^hamburger', [[110, '1 burger']]), (r'^soupe', [[300, '1 bol'], [250, '1 assiette']]),
+    (r'^salade', [[300, '1 barquette / assiette'], [150, '1 petite portion']]), (r'^(macedoine|champignons a la grecque)', [[150, '1 portion']]),
+    (r'^nem ', [[60, '1 nem'], [180, '3 nems']]), (r'^rouleau de printemps', [[100, '1 rouleau']]), (r'^falafel', [[25, '1 falafel'], [100, '4 falafels']]),
+    (r'^(samo|brick|beignet)', [[60, '1 pièce']]), (r'^(feuillete|friand|bouchee|croissant au jambon|gougere|cake sale|toasts)', [[100, '1 pièce / part']]),
+    (r'^specialite chinoise', [[30, '1 bouchée'], [120, '4 bouchées']]), (r'^(focaccia|fougasse|pan bagnat)', [[150, '1 pièce']]),
+    (r'^(galette ou pave|galette de cereales|palet ou galette)', [[100, '1 galette']]), (r'^(nuggets|batonnet pane)', [[100, '5 nuggets']]),
+    (r'^(bouchees ou emince|boulette vegetale|hache vegetal|pane soja)', [[100, '1 portion']]),
+    (r'^(burritos?|fajita)', [[250, '1 burrito / 2 fajitas']]), (r'^(pastilla|tielle|ficelle picarde|flammenkueche|pissaladiere|tourte)', [[150, '1 part']]),
+    (r'^(soufle|fromage de chevre pane|fromage pane)', [[100, '1 portion']]),
+    (r'^(petit pot|plat legumes, avec)', [[200, '1 pot']]),
+    (r'', [[350, '1 assiette'], [250, '1 petite assiette']]),
+]
+PLAT_PORTIONS = [(re.compile(p), po) for p, po in PLAT_PORTIONS]
+
+
+def enrich(row, group=None):
+    n = norm(row['nom'])
+    if group in PLAT_GROUPS or FASTFOOD.search(n):
+        tags = ([PLAT_GROUPS[group]] if group in PLAT_GROUPS else []) + (['fast food'] if FASTFOOD.search(n) else [])
+        tags += [a for rx, a in PLAT_ALIAS if rx.search(n)]
+        row = _enrich(row, group)
+        row['a'] = ' '.join(filter(None, [row.get('a', '')] + tags))
+        if row['nom'] in PLAT_CANON:
+            row['c'], row['ck'] = 1, PLAT_CANON[row['nom']]
+        if group in PLAT_GROUPS and 'u' not in row and (not row.get('po') or n.startswith(('hamburger', 'soupe'))):
+            row['po'] = next(po for rx, po in PLAT_PORTIONS if rx.search(n))
+        return row
+    return _enrich(row, group)
+
+
 def fv_key(nom):
     k = norm(nom).split(',')[0]
     return re.sub(r'\s*\(.*?\)|\s+sans precision', '', k).strip()
@@ -485,7 +546,7 @@ def mark_canon(rows):
         r['c'] = 1
 
 
-def enrich(row, group=None):
+def _enrich(row, group=None):
     n = norm(row['nom'])
     if 'u' not in row and DRINK.search(n) and not NOT_DRINK.search(n):
         row['u'] = 'ml'

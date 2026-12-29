@@ -599,6 +599,14 @@ await step('repas : boissons en ml (canette de soda), pains du boulanger (1/2 ba
   assert.equal(await p.inputValue('#gr'), '15');
   await p.click('#ok');
   await p.waitForFunction(() => /Mayonnaise \(70% MG min\.\), préemballée\s*15 g/.test(document.querySelector('main').textContent));
+  // fast-food : raccourci, hamburger = 110 g
+  await p.click('[data-add="diner"]');
+  await p.click('#qk [data-q="fast food"]');
+  await p.waitForFunction(() => /^Hamburger, de restauration rapide/.test(document.querySelector('#res [data-id]')?.textContent.trim()));
+  await p.click('#res [data-id]');
+  assert.equal(await p.inputValue('#gr'), '110');
+  await p.click('#ok');
+  await p.waitForFunction(() => /Hamburger, de restauration rapide\s*110 g/.test(document.querySelector('main').textContent));
   // cocktail par mot-clé
   await p.click('[data-add="diner"]');
   await p.fill('#q', 'mojito');
