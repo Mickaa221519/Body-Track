@@ -517,8 +517,35 @@ SPORT_NAMES = re.compile(r'^(proteine en poudre|gainer|boisson proteinee|barre p
                          r'creme dessert riche en proteines|fromage blanc proteine|barre proteinee chocolat)')
 
 
+WORLD = [(re.compile(p), a) for p, a in [
+    (r'(^pizza|^lasagne|^risotto|^gnocchi|carbonara|bolognaise|^pates fraiches farcies|^osso buco|^ravioli au|^tiramisu|^panna cotta|^arancini|^focaccia|^sandwich panini)', 'italien'),
+    (r'(^sushi|^california|^ramen|^soupe miso|^yakitori|^nouilles udon|^nouilles soba|^riz a sushi|^gingembre marine|^wasabi|^sauce teriyaki|^gyoza|^tempura|katsu|^onigiri|^chirashi|^edamame|^poke)', 'japonais asiatique'),
+    (r'(^riz cantonais|^riz saute|^chop suey|^porc au caramel|^ravioli chinois|^specialite chinoise|^canard laque|^boeuf aux oignons|^poulet aigre|^bao|^nouilles|^sauce aigre douce|^sauce soja)', 'chinois asiatique'),
+    (r'(^ravioli chinois|^specialite chinoise)', 'dim sum raviolis chinois vapeur'),
+    (r'(^nem |^nems|^rouleau de printemps|^bo bun|^pho|^banh|^sauce nuoc|^sauce pour nems)', 'vietnamien asiatique'),
+    (r'(^pad tha|^curry vert|^curry massaman|^soupe tom yum|^sauce sweet chili)', 'thai thailandais asiatique'),
+    (r'(^bibimbap|^kimchi|^poulet frit coreen)', 'coreen asiatique'),
+    (r'(^poulet au curry|^poulet tandoori|^sauce indienne|^butter chicken|^poulet tikka|^poulet korma|^biryani|^dahl|^naan|^cheese naan|^palak|^chana|^samo|^lassi|^paneer|^sauce au curry)', 'indien'),
+    (r'(^burrito|^fajita|^quesadilla|^nachos|^tacos mexicain|^enchiladas|^chili con carne|^guacamole|^chips de mais)', 'mexicain tex mex'),
+    (r'(^houmous|^falafel|^taboule|^shawarma|^baba ganoush|^kefta|^pain pita|^tahin)', 'libanais oriental'),
+    (r'(^moussaka|^tzatziki|^gyros|^souvlaki|^salade grecque|^feta|^sandwich grec)', 'grec'),
+    (r'(^couscous|^tajine|^pastilla|^harira|^soupe chorba|^soupe marocaine|^kefta|^baklava|^corne de gazelle|^harissa|^merguez)', 'marocain maghrebin oriental'),
+    (r'(^paella|^tortilla espagnole|^patatas bravas|^empanada|^chorizo|^gaspacho|^soupe froide)', 'espagnol'),
+    (r'(^mafe|^poulet yassa|^thieboudienne|^attieke|^alloco|^meloukhia|^gari)', 'africain'),
+    (r'(^accras|^colombo|^rougail|^cari de|^boudin creole)', 'antillais creole reunionnais'),
+    (r'(^ceviche|^arepa|^feijoada)', 'latino'),
+    (r'(^poutine|^mac and cheese|^travers de porc|^hot-dog|^hamburger|^bagel|^cheesecake|^brownie|^pancake|^cookie)', 'americain'),
+    (r'(^goulash|^pierogi|^boeuf stroganoff|^fish and chips|^choucroute)', 'europeen'),
+]]
+
+
 def enrich(row, group=None):
     n = norm(row['nom'])
+    w = [a for rx, a in WORLD if rx.search(n)]
+    if w:
+        row['a'] = ' '.join(filter(None, [row.get('a', '')] + w + ['monde cuisine du monde']))
+    if group == '_monde':
+        return row
     if group == '_sport' or SPORT_NAMES.search(n):
         row['a'] = ' '.join(filter(None, [row.get('a', ''), 'complement sportif sport nutrition sportive musculation']))
         if row['nom'] in SPORT_CANON:
