@@ -294,6 +294,7 @@ FV_GROUPS = {
 CANON_GROUPS = {'fruits crus', 'légumes crus', 'légumes cuits', 'pommes de terre et autres tubercules', 'légumineuses cuites',
                 'légumineuses sèches', 'fruits séchés'}
 FV_PORTIONS = [
+    (r'^salade de fruits', [[150, '1 bol']]),
     (r'^tomate cerise', [[10, '1 tomate cerise'], [100, '10 tomates cerises']]),
     (r'^tomate', [[120, '1 tomate'], [250, '2 tomates']]),
     (r'^(poire|peche|nectarine|kaki|grenade|pomme(?! de terre))', [[150, '1 fruit'], [300, '2 fruits']]),
@@ -493,6 +494,8 @@ PLAT_CANON = {
     'Hamburger, de restauration rapide': 'burger|hamburger', 'Pizza au fromage ou pizza margherita, préemballée': 'pizza',
     'Frites de pommes de terre, surgelées, cuites en friteuse': 'frites|frite', 'Sandwich grec ou kebab, baguette, crudités': 'kebab|grec',
     'Sandwich baguette, jambon beurre, vente à emporter': 'sandwich|jambon beurre', 'Soupe aux légumes variés, préemballée à réchauffer': 'soupe|potage',
+    'Velouté de légumes maison': 'veloute|veloutes', 'Soupe de légumes maison (sans crème)': 'soupe maison',
+    'Salade composée maison (crudités, protéine, vinaigrette)': 'salade composee|salades composees',
     'Quiche lorraine, préemballée': 'quiche', 'Lasagnes ou canellonis à la viande (bolognaise), préemballés': 'lasagnes|lasagne', 'Hachis parmentier à la viande, préemballé': 'hachis parmentier',
 }
 PLAT_PORTIONS = [

@@ -633,6 +633,13 @@ await step('repas : boissons en ml (canette de soda), pains du boulanger (1/2 ba
   assert.equal(await p.inputValue('#gr'), '150');
   await p.click('#ok');
   await p.waitForFunction(() => /Avocado toast \(pain grillé, avocat\)\s*150 g/.test(document.querySelector('main').textContent));
+  // salade composée : raccourci, 1 grande assiette = 350 g
+  await p.click('[data-add="dejeuner"]');
+  await p.click('#qk [data-q="salade composee"]');
+  await p.click('#res [data-id]:has-text("Salade composée maison (crudités, protéine, vinaigrette)")');
+  assert.equal(await p.inputValue('#gr'), '350');
+  await p.click('#ok');
+  await p.waitForFunction(() => /Salade composée maison \(crudités, protéine, vinaigrette\)\s*350 g/.test(document.querySelector('main').textContent));
   // cocktail par mot-clé
   await p.click('[data-add="diner"]');
   await p.fill('#q', 'mojito');
