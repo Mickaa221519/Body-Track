@@ -37,3 +37,9 @@ test('portions', () => {
   assert.deepEqual(first('Avocado toast (pain grillé, avocat)'), [150, '1 tartine']);
   assert.deepEqual(first('English breakfast (œufs, bacon, saucisse, haricots, champignons, toast)'), [500, '1 assiette']);
 });
+
+test('crêpe faite maison', () => {
+  for (const q of ['crepe maison', 'crêpe fait maison', 'crepes maison']) assert.equal(names(q)[0], 'Crêpe nature faite maison', q);
+  assert.ok(names('crepe').slice(0, 5).includes('Crêpe nature faite maison'));
+  assert.deepEqual(first('Crêpe nature faite maison'), [60, '1 crêpe']);
+});

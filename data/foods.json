@@ -1050,6 +1050,8 @@
 {"id":23815,"nom":"Crêpe fourrée au sucre, préemballée","kcal":406,"p":6.6,"g":58.7,"l":15.8,"a":"gateau patisserie dessert","po":[[60,"1 crêpe"]]},
 {"id":23830,"nom":"Crêpe fourrée fraise, préemballée","kcal":351,"p":5.0,"g":64.3,"l":7.9,"a":"gateau patisserie dessert","po":[[60,"1 crêpe"]]},
 {"id":23820,"nom":"Crêpe fourrée à la confiture, faite maison","kcal":296,"p":6.5,"g":54.0,"l":5.7,"a":"gateau patisserie dessert","po":[[60,"1 crêpe"]]},
+{"id":900355,"nom":"Crêpe maison au sucre","kcal":245,"p":7.0,"g":33.0,"l":7.5,"a":"crepe maison sucre crepes petit dejeuner petit dej petit-dejeuner brunch","po":[[65,"1 crêpe (1 c. à café de sucre)"]]},
+{"id":900354,"nom":"Crêpe nature faite maison","kcal":217,"p":7.6,"g":26.9,"l":8.1,"a":"crepe maison crepes maison pate a crepes fait maison chandeleur petit dejeuner petit dej petit-dejeuner brunch crepe maison crepes maison crepe faite maison crepe fait maison","po":[[60,"1 crêpe"],[180,"3 crêpes"]],"c":1,"ck":"crepe maison|crepes maison|crepe faite maison|crepe fait maison"},
 {"id":25625,"nom":"Crêpe ou galette au poisson et / ou fruits de mer, préemballée","kcal":190,"p":7.0,"g":15.0,"l":11.0,"po":[[60,"1 crêpe"]],"a":"plat prepare traiteur"},
 {"id":25572,"nom":"Crêpe ou galette aux noix de Saint-Jacques, préemballée","kcal":144,"p":6.1,"g":15.5,"l":6.2,"po":[[60,"1 crêpe"]],"a":"plat prepare traiteur"},
 {"id":25581,"nom":"Crêpe ou galette béchamel et champignon, préemballée, cuite","kcal":172,"p":5.5,"g":18.5,"l":7.7,"po":[[60,"1 crêpe"]],"a":"plat prepare traiteur"},

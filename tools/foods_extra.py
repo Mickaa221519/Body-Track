@@ -389,4 +389,7 @@ E = [
     ('Salade de haricots verts (échalote, vinaigrette)', 70, 2, 5, 4.5, 'salade haricots verts', None, [[200, '1 assiette']], 'salades composées et crudités'),
     ('Salade de tomates (vinaigrette)', 60, 0.9, 3.5, 4.5, 'salade tomates vinaigrette', None, [[200, '1 assiette']], 'salades composées et crudités'),
     ('Salade de concombre (vinaigrette)', 45, 0.7, 2.5, 3.5, 'salade concombre vinaigrette', None, [[200, '1 assiette']], 'salades composées et crudités'),
+    # ---------- Crêpe maison (recette classique : 250 g farine, 4 œufs, 50 cl lait demi-écrémé, 50 g beurre, 30 g sucre ; ~15 crêpes) ----------
+    ('Crêpe nature faite maison', 217, 7.6, 26.9, 8.1, 'crepe maison crepes maison pate a crepes fait maison chandeleur', None, [[60, '1 crêpe'], [180, '3 crêpes']], '_brunch'),
+    ('Crêpe maison au sucre', 245, 7.0, 33.0, 7.5, 'crepe maison sucre crepes', None, [[65, '1 crêpe (1 c. à café de sucre)']], '_brunch'),
 ]

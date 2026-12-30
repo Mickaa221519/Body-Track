@@ -548,7 +548,7 @@ BRUNCH = re.compile(r'(^oeuf (dur|au plat|brouille|poche|a la coque)|^omelette (
                     r'^jus d.orange|^jus de pamplemousse|^jus multifruits|^smoothie|^cafe|^the |^the,|^chocolat chaud|^cappuccino|^confiture|^miel|^beurre a 80|^pate a tartiner|'
                     r'^yaourt nature|^fromage blanc nature|^skyr|^acai|^chia|^saumon fume)')
 BRUNCH_CANON = {'Oeuf dur': 'oeuf|oeufs|egg|eggs', 'Omelette nature, faite maison': 'omelette', 'Pancake nature (fait maison)': 'pancake|pancakes',
-                'Crêpe, nature, préemballée, rayon frais': 'crepe|crepes', 'Oeuf brouillé, avec matière grasse': 'oeufs brouilles|oeuf brouille|oeufs brouille'}
+                'Crêpe, nature, préemballée, rayon frais': 'crepe|crepes', 'Crêpe nature faite maison': 'crepe maison|crepes maison|crepe faite maison|crepe fait maison', 'Oeuf brouillé, avec matière grasse': 'oeufs brouilles|oeuf brouille|oeufs brouille'}
 EGG_PORTIONS = [
     (r"^oeuf, blanc .*(cru|cuit)", [[30, "1 blanc d'œuf"], [120, '4 blancs']]), (r"^oeuf, jaune .*(cru|cuit)", [[18, "1 jaune d'œuf"]]),
     (r'^oeuf, .*en poudre', [[10, '1 c. à soupe']]), (r'^oeuf de caille', [[10, '1 œuf de caille']]), (r'^oeuf (cru|de cane|de dinde|d.oie)', [[50, '1 œuf'], [100, '2 œufs']]),
