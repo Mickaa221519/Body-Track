@@ -32,3 +32,12 @@ test('exercice perso en secondes', () => {
 test('progrès en secondes : meilleur temps et temps total', () => {
   assert.deepEqual(holdStats([{ sec: 45, done: true }, { sec: 60, done: true }, { sec: '', done: true }]), { best: 60, total: 105 });
 });
+
+test('leg raises : exercice au sol, en répétitions, trouvable', async () => {
+  const { filterExercises } = await import('../js/data.js');
+  const e = byName('Leg raises (relevé de jambes au sol)');
+  assert.ok(e && !isTimed(e));
+  assert.deepEqual(e.muscles, ['abdominaux']);
+  for (const q of ['leg raises', 'leg raise', 'releve de jambes', 'relevé de jambes'])
+    assert.ok(filterExercises(ex, { q }).some(x => x.id === e.id), q);
+});

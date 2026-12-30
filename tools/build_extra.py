@@ -121,6 +121,8 @@ X = [
    ["Mains rapprochées sous la poitrine, index et pouces en losange.", "Descends en gardant les coudes près du corps.", "Pousse pour remonter."]),
   ("Pompes surélevées (mains sur banc)", "poids du corps", ["pectoraux"], ["triceps"], D,
    ["Mains sur un banc, corps gainé.", "Descends la poitrine vers le banc.", "Pousse pour remonter."]),
+  ("Leg raises (relevé de jambes au sol)", "poids du corps", ["abdominaux"], [], D,
+   ["Allongé sur le dos, jambes tendues, mains sous les fesses ou le long du corps.", "Bas du dos plaqué au sol, monte les jambes tendues jusqu'à la verticale.", "Redescends lentement sans toucher le sol, puis recommence."]),
   # --- Gainage et isométrie (en secondes) ---
   ("Chaise contre le mur", "poids du corps", ["quadriceps"], ["fessiers"], D,
    ["Dos plaqué au mur, descends jusqu'à avoir les cuisses parallèles au sol.", "Genoux au-dessus des chevilles, poids sur les talons.", "Tiens la position le temps prévu."]),
