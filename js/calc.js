@@ -211,7 +211,18 @@ export function historyAverages(rows) {
 export const EQUIPS = ['barre', 'haltères', 'poulie', 'machine', 'poids du corps', 'kettlebell', 'barre EZ', 'élastiques', 'médecine-ball', 'swiss-ball', 'rouleau', 'autre'];
 export const MUSCLE_LIST = ['pectoraux', 'dorsaux', 'milieu du dos', 'bas du dos', 'épaules', 'trapèzes', 'biceps', 'triceps', 'avant-bras', 'abdominaux', 'quadriceps', 'ischio-jambiers', 'fessiers', 'mollets', 'adducteurs', 'abducteurs', 'cou'];
 /** Formulaire « Créer mon exercice » -> exercice au même format que la bibliothèque (null si pas de nom). */
-export function makeCustomExercise({ nom, equip, muscle, cardio = false, notes = '', photo = null }, id) {
+// Exercices tenus (gainage, isométrie, étirements, suspensions) : la série se compte en secondes, pas en répétitions.
+const plain = s => String(s || '').toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const TIMED = /(gainage|^planche|plank|isometri|chaise contre le mur|wall sit|hollow|^l-sit|^suspension|dead hang|vacuum|^etirement|^auto-massage|^posture|croix de fer|^superman)/;
+const NOT_TIMED = /^pompe et gainage/;
+export const isTimed = e => !!e && e.cat !== 'cardio' && (e.temps === true || (TIMED.test(plain(e.nom)) && !NOT_TIMED.test(plain(e.nom))));
+/** Séries faites d'un exercice en secondes -> meilleur temps et temps total (s). */
+export function holdStats(sets) {
+  const v = sets.filter(s => s.done).map(s => +s.sec || 0);
+  return { best: v.length ? Math.max(...v) : 0, total: v.reduce((a, b) => a + b, 0) };
+}
+
+export function makeCustomExercise({ nom, equip, muscle, cardio = false, temps = false, notes = '', photo = null }, id) {
   const n = String(nom || '').trim().replace(/\s+/g, ' ');
   if (!n) return null;
   return {
@@ -221,6 +232,7 @@ export function makeCustomExercise({ nom, equip, muscle, cardio = false, notes =
     niveau: 'perso', cat: cardio ? 'cardio' : 'musculation',
     etapes: String(notes || '').split('\n').map(s => s.trim()).filter(Boolean),
     img: 0, photo: photo || null, perso: true,
+    ...(temps && !cardio ? { temps: true } : {}),
   };
 }
 

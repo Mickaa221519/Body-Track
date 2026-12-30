@@ -5,7 +5,8 @@ import { fmtClock, playlistLink } from '../calc.js';
 import { kvGet, kvSet } from '../store.js';
 import { loadExercises } from '../data.js';
 import { getPrograms, getProfile } from '../state.js';
-import { startSession, weekday, makeItem, isCardio } from './seance.js';
+import { startSession, weekday, makeItem, isCardio, itemField, withTimed } from './seance.js';
+import { isTimed } from '../calc.js';
 import { imgSrc, hasImg, openExercise, pickExercise } from './exercices.js';
 import { onRest, startRest, adjustRest, stopRest, info } from '../timer.js';
 
@@ -43,6 +44,7 @@ export async function render(root) {
 
   // ---------- Séance en cours ----------
   const exList = await loadExercises();
+  cur.items.forEach(it => withTimed(it, exList));
   const save = () => kvSet('current', cur);
   const firstTodo = () => {
     const i = cur.items.findIndex(it => it.sets.some(s => !s.done));
@@ -77,7 +79,7 @@ export async function render(root) {
     const k = it.sets.findIndex(s => !s.done);
     const allDone = cur.items.every(x => x.sets.every(s => s.done));
     const s = it.sets[k] ?? it.sets[it.sets.length - 1];
-    const f1 = it.cardio ? 'min' : 'reps', f2 = it.cardio ? 'km' : 'kg';
+    const f1 = itemField(it), f2 = it.cardio ? 'km' : 'kg';
     const next = cur.items.slice(focus + 1).find(x => x.sets.some(y => !y.done)) || cur.items.slice(0, focus).find(x => x.sets.some(y => !y.done));
     exBox.innerHTML = `<div class="card">
         <div class="row" style="margin-bottom:10px">
@@ -90,9 +92,10 @@ export async function render(root) {
         ${k < 0 ? `<p class="mute">Toutes les séries de cet exercice sont faites.</p>` : `
         <h3>Série ${k + 1} / ${it.sets.length}</h3>
         <div class="grid2" style="margin-bottom:12px">
-          <label><small>${it.cardio ? 'Minutes' : 'Répétitions'}</small><input id="v1" type="number" inputmode="decimal" value="${esc(s[f1])}"></label>
-          <label><small>${it.cardio ? 'Kilomètres' : 'Kilos'}</small><input id="v2" type="number" inputmode="decimal" step="0.5" value="${esc(s[f2])}"></label>
+          <label><small>${it.cardio ? 'Minutes' : it.timed ? 'Secondes' : 'Répétitions'}</small><input id="v1" type="number" inputmode="decimal" value="${esc(s[f1])}"></label>
+          <label><small>${it.cardio ? 'Kilomètres' : it.timed ? 'Lest (kg, facultatif)' : 'Kilos'}</small><input id="v2" type="number" inputmode="decimal" step="0.5" value="${esc(s[f2])}"></label>
         </div>
+        ${it.timed ? `<button class="block" id="hold" style="margin-bottom:8px">⏱ Lancer le chrono (${esc(s.sec || 30)} s)</button>` : ''}
         <button class="primary block big-btn" id="done">Série faite ✓${!it.cardio && it.rest > 0 ? ` <small style="color:inherit;opacity:.75">· repos ${fmtClock(it.rest)}</small>` : ''}</button>`}
         ${allDone ? `<p style="margin:12px 0 0"><b>Tout est fait, bravo ! 🎉</b></p><a class="btn primary block" href="#seance" style="margin-top:8px">Terminer la séance</a>`
           : next && next !== it ? `<p class="mute" style="margin:12px 0 0">À suivre : ${esc(next.nom)}</p>` : ''}
@@ -103,6 +106,7 @@ export async function render(root) {
     const v1 = exBox.querySelector('#v1'), v2 = exBox.querySelector('#v2');
     if (v1) v1.onchange = () => { s[f1] = v1.value === '' ? '' : +v1.value; save(); };
     if (v2) v2.onchange = () => { s[f2] = v2.value === '' ? '' : +v2.value; save(); };
+    exBox.querySelector('#hold')?.addEventListener('click', () => { const t = v1.value === '' ? 30 : +v1.value; startRest(t, 'Gainage'); });
     const done = exBox.querySelector('#done');
     if (done) done.onclick = () => {
       s[f1] = v1.value === '' ? '' : +v1.value;
@@ -126,7 +130,7 @@ export async function render(root) {
   el.querySelector('#addx').onclick = async () => {
     const e = await pickExercise();
     if (!e) return;
-    cur.items.push(await makeItem({ exId: e.id, nom: e.nom, cardio: isCardio(e), sets: 3, reps: 10, rest: 90 }));
+    cur.items.push(await makeItem({ exId: e.id, nom: e.nom, cardio: isCardio(e), timed: isTimed(e), sets: 3, reps: 10, sec: 30, rest: 90 }));
     if (!exList.some(x => x.id === e.id)) exList.push(e);
     focus = cur.items.length - 1; cur.focus = focus;
     await save(); drawEx();
@@ -150,7 +154,7 @@ function restCard(box) {
       lastPhase = phase;
       box.innerHTML = phase
         ? `<div class="card rest ${phase === 'alerte' ? 'alerte' : ''}" role="timer" aria-live="polite">
-            <small id="rl">${phase === 'alerte' ? 'Plus que 15 s — prépare-toi !' : 'Repos'}</small>
+            <small id="rl">${i.label !== 'Repos' ? `${esc(i.label)} — tiens bon !` : phase === 'alerte' ? 'Plus que 15 s — prépare-toi !' : 'Repos'}</small>
             <div class="num" id="rt"></div>
             <div class="bar"><i id="rb"></i></div>
             <div class="row" style="margin-top:12px;gap:8px"><button class="grow" id="m15">−15 s</button><button class="grow" id="p15">+15 s</button><button class="grow" id="sk">Passer</button></div>

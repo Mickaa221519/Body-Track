@@ -247,6 +247,55 @@ await step('chrono : séance choisie, série faite -> repos, alerte à 15 s, fin
   await c4.close();
 });
 
+await step('gainage : programme en secondes, chrono de la planche, séance enregistrée en secondes', async () => {
+  const cg = await browser.newContext({ ...devices['iPhone 13'] });
+  const pg = await cg.newPage();
+  await pg.clock.install();
+  await pg.goto(BASE + '#seance');
+  await pg.waitForSelector('#newp');
+  // ancien programme : gainage enregistré en « 10 rép. », sans drapeau
+  await pg.evaluate(async () => {
+    const { setPrograms } = await import('./js/state.js');
+    await setPrograms([{ id: 'pg', nom: 'Gainage', jours: [], items: [
+      { exId: 'Plank', nom: 'Gainage (planche)', cardio: false, sets: 2, reps: 10, rest: 30 },
+      { exId: 'Barbell_Squat', nom: 'Squat', cardio: false, sets: 1, reps: 5, rest: 60 }] }]);
+  });
+  await pg.reload();
+  await pg.click('[data-edit="pg"]');
+  const sh = pg.locator('.sheet').last();
+  assert.equal(await sh.locator('[data-unit="0"]').textContent(), 'sec ⇄');
+  assert.equal(await sh.locator('[data-unit="1"]').textContent(), 'rép. ⇄');
+  assert.equal(await sh.locator('[data-f="sec"][data-i="0"]').inputValue(), '30');
+  await sh.locator('[data-f="sec"][data-i="0"]').fill('45');
+  await sh.locator('[data-f="sec"][data-i="0"]').dispatchEvent('change');
+  await sh.locator('#savep').click();
+  const prog = await pg.evaluate(async () => (await (await import('./js/state.js')).getPrograms())[0].items[0]);
+  assert.equal(prog.timed, true); assert.equal(prog.sec, 45);
+  // chrono : « Secondes », chrono de la planche
+  await pg.goto(BASE + '#chrono');
+  await pg.click('[data-start="pg"]');
+  await pg.waitForSelector('#hold');
+  assert.match(await pg.textContent('#ex'), /Secondes[\s\S]*Lest/);
+  assert.equal(await pg.inputValue('#v1'), '45');
+  await pg.click('#hold');
+  assert.equal((await pg.textContent('.rest #rt')).trim(), '0:45');
+  assert.match(await pg.textContent('.rest'), /Gainage — tiens bon/);
+  await pg.clock.runFor(46_000);
+  await pg.waitForSelector('[data-p]');
+  await pg.click('#done');
+  assert.equal((await pg.textContent('.rest #rt')).trim(), '0:30', 'puis le repos');
+  // séance : colonne Secondes, bascule en répétitions possible
+  await pg.goto(BASE + '#seance');
+  await pg.waitForSelector('[data-unit="0"]');
+  assert.match(await pg.textContent('main'), /Secondes/);
+  const cur = await pg.evaluate(async () => (await import('./js/store.js')).kvGet('current'));
+  assert.deepEqual([cur.items[0].timed, cur.items[0].sets[0].sec, cur.items[0].sets[0].done], [true, 45, true]);
+  assert.equal(cur.items[1].timed, false);
+  await pg.click('[data-unit="1"]');
+  assert.equal(await pg.locator('[data-f="sec"][data-i="1"]').count(), 1);
+  await cg.close();
+});
+
 await step('santé : synchroniser -> raccourci, récupérer pas + kcal actives -> objectif ajusté', async () => {
   const c5 = await browser.newContext({ ...devices['iPhone 13'], permissions: ['clipboard-read', 'clipboard-write'] });
   const p5 = await c5.newPage();
@@ -377,7 +426,7 @@ await step('exercices : machines ajoutées + créer / utiliser / modifier / supp
   const p9 = await c9.newPage();
   await p9.goto(BASE + '#exercices');
   await p9.waitForSelector('#xl li');
-  assert.match(await p9.textContent('#xc'), /^943 exercices/);
+  assert.match(await p9.textContent('#xc'), /^949 exercices/);
   await p9.fill('#xq', 'pendulum');
   await p9.waitForFunction(() => /Pendulum squat/.test(document.querySelector('#xl').textContent));
   // recherche sans résultat -> créer avec ce nom

@@ -2,7 +2,7 @@
 
 Carnet d'entraînement personnel, installable sur le téléphone, qui marche sans connexion.
 
-- **Séances** : programmes par jour de la semaine, séries, minuteur de repos, historique, courbes de progrès.
+- **Séances** : programmes par jour de la semaine, séries, minuteur de repos, historique, courbes de progrès. Gainage, isométrie et étirements tenus se comptent en secondes (avec chrono de la série) ; chaque exercice peut basculer rép. ⇄ sec.
 - **887 exercices** en français (barre, haltères, machines, poids du corps…) avec une mini-animation pour chacun.
 - **Repas** : table officielle Ciqual (Anses), repas habituels, calories / protéines / glucides / lipides par rapport à tes objectifs, remarques quand tu ne manges pas assez.
 - **Créatine** (dose réglable) et **eau** (objectif adapté au poids et à l'entraînement du jour).

@@ -128,6 +128,7 @@ export function customSheet(prev = {}) {
         <div class="field"><label for="cm">Muscle principal</label><select id="cm"><option value="">–</option>${opt(MUSCLE_LIST, prev.muscles?.[0] || '')}</select></div>
       </div>
       <label class="row" style="gap:10px;margin:4px 0 12px"><input type="checkbox" id="cc"${prev.cat === 'cardio' ? ' checked' : ''}> <span>Cardio (durée et distance au lieu de séries)</span></label>
+      <label class="row" style="gap:10px;margin:4px 0 12px"><input type="checkbox" id="ctm"${prev.temps ? ' checked' : ''}> <span>En secondes (gainage, isométrie, étirement tenu)</span></label>
       <div class="field"><label for="ct">Notes / réglages (facultatif)</label><textarea id="ct" rows="3" style="width:100%" placeholder="Une étape ou un réglage par ligne (ex. : siège cran 4)">${esc((prev.etapes || []).join('\n'))}</textarea></div>
       <div class="field"><label>Photo (facultatif)</label>
         <div class="row" style="gap:10px"><img id="cp" class="thumb${photo ? '' : ' hidden'}" alt="" src="${esc(photo || '')}" style="width:72px;height:54px">
@@ -149,7 +150,7 @@ export function customSheet(prev = {}) {
     el.querySelector('#cs').onclick = async () => {
       const e = makeCustomExercise({
         nom: el.querySelector('#cn').value, equip: el.querySelector('#ce').value, muscle: el.querySelector('#cm').value,
-        cardio: el.querySelector('#cc').checked, notes: el.querySelector('#ct').value, photo,
+        cardio: el.querySelector('#cc').checked, temps: el.querySelector('#ctm').checked, notes: el.querySelector('#ct').value, photo,
       }, prev.id || `perso_${uid()}`);
       if (!e) { toast('Donne un nom à ton exercice'); el.querySelector('#cn').focus(); return; }
       const list = await kvGet('customEx', []);

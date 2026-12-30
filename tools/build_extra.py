@@ -121,13 +121,29 @@ X = [
    ["Mains rapprochées sous la poitrine, index et pouces en losange.", "Descends en gardant les coudes près du corps.", "Pousse pour remonter."]),
   ("Pompes surélevées (mains sur banc)", "poids du corps", ["pectoraux"], ["triceps"], D,
    ["Mains sur un banc, corps gainé.", "Descends la poitrine vers le banc.", "Pousse pour remonter."]),
+  # --- Gainage et isométrie (en secondes) ---
+  ("Chaise contre le mur", "poids du corps", ["quadriceps"], ["fessiers"], D,
+   ["Dos plaqué au mur, descends jusqu'à avoir les cuisses parallèles au sol.", "Genoux au-dessus des chevilles, poids sur les talons.", "Tiens la position le temps prévu."]),
+  ("Hollow body hold", "poids du corps", ["abdominaux"], [], I,
+   ["Allongé sur le dos, bas du dos plaqué au sol.", "Décolle épaules et jambes tendues, bras le long des oreilles.", "Tiens la position en gardant le bas du dos au sol."]),
+  ("L-sit", "poids du corps", ["abdominaux"], ["triceps"], A,
+   ["En appui sur deux barres ou deux chaises, bras tendus.", "Lève les jambes tendues à l'horizontale.", "Tiens la position, épaules basses."]),
+  ("Suspension à la barre (dead hang)", "autre", ["avant-bras"], ["dorsaux"], D,
+   ["Suspends-toi à une barre de traction, bras tendus.", "Épaules engagées, corps immobile.", "Tiens le plus longtemps possible."]),
+  ("Gainage inversé (planche dorsale)", "poids du corps", ["bas du dos"], ["fessiers"], D,
+   ["Assis, mains au sol derrière toi, jambes tendues.", "Monte le bassin pour aligner épaules, hanches et talons.", "Tiens la position sans creuser."]),
+  ("Gainage bras tendus (planche haute)", "poids du corps", ["abdominaux"], ["épaules"], D,
+   ["En position de pompe, mains sous les épaules.", "Corps aligné de la tête aux talons, abdos serrés.", "Tiens la position le temps prévu."]),
 ]
+TEMPS = {"Chaise contre le mur", "Hollow body hold", "L-sit", "Suspension à la barre (dead hang)", "Gainage inversé (planche dorsale)",
+         "Gainage bras tendus (planche haute)", "Gainage Copenhague"}
 
 def slug(s):
     s = unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode()
     return 'X_' + re.sub(r'[^A-Za-z0-9]+', '_', s).strip('_')
 
-out = [{"id": slug(nom), "nom": nom, "equip": eq, "muscles": m, "muscles2": m2, "niveau": niv, "cat": "musculation", "etapes": et, "img": 0}
+out = [{"id": slug(nom), "nom": nom, "equip": eq, "muscles": m, "muscles2": m2, "niveau": niv, "cat": "musculation", "etapes": et, "img": 0,
+        **({"temps": True} if nom in TEMPS else {})}
        for nom, eq, m, m2, niv, et in X]
 ids = [o['id'] for o in out]
 assert len(ids) == len(set(ids)), 'id en double'

@@ -5,7 +5,7 @@ import { kvGet, kvSet } from './store.js';
 import { restPhase, fmtClock } from './calc.js';
 import { h, toast } from './ui.js';
 
-let state = null;            // { end, total, warned }
+let state = null;            // { end, total, warned, label }
 let iv = null;
 let bar = null;
 const subs = new Set();
@@ -17,12 +17,13 @@ export function onRest(fn) { subs.add(fn); fn(info()); return () => subs.delete(
 export function info() {
   if (!state) return null;
   const leftMs = state.end - Date.now();
-  return { left: Math.max(0, leftMs / 1000), total: state.total / 1000, phase: restPhase(leftMs, state.total) };
+  return { left: Math.max(0, leftMs / 1000), total: state.total / 1000, phase: restPhase(leftMs, state.total), label: state.label || 'Repos' };
 }
 
-export function startRest(sec) {
+/** Lance un compte à rebours : un repos, ou le temps d'une série tenue (label « Gainage »…). */
+export function startRest(sec, label = 'Repos') {
   if (!(sec > 0)) return;
-  state = { end: Date.now() + sec * 1000, total: sec * 1000, warned: false };
+  state = { end: Date.now() + sec * 1000, total: sec * 1000, warned: false, label };
   run();
 }
 export function adjustRest(deltaSec) {
@@ -44,7 +45,7 @@ function run() {
 function tick() {
   const i = info();
   if (i?.phase === 'alerte' && !state.warned) { state.warned = true; alertSoon(); }
-  if (i?.phase === 'fini') { alertEnd(); state = null; kvSet('rest', null).catch(() => {}); clearInterval(iv); iv = null; }
+  if (i?.phase === 'fini') { alertEnd(state.label); state = null; kvSet('rest', null).catch(() => {}); clearInterval(iv); iv = null; }
   drawBar(i);
   for (const fn of subs) fn(state ? i : (i?.phase === 'fini' ? i : null));
 }
@@ -64,7 +65,7 @@ function drawBar(i) {
   }
   bar.classList.toggle('alerte', i.phase === 'alerte');
   bar.querySelector('#tt').textContent = fmtClock(i.left);
-  bar.querySelector('#tl').textContent = i.phase === 'alerte' ? 'Plus que 15 s — prépare-toi' : 'Repos';
+  bar.querySelector('#tl').textContent = i.label !== 'Repos' ? `${i.label} — tiens bon !` : i.phase === 'alerte' ? 'Plus que 15 s — prépare-toi' : 'Repos';
 }
 addEventListener('hashchange', () => drawBar(info()));
 
@@ -94,10 +95,10 @@ function alertSoon() {
   beep(880, 0, 0.18); beep(880, 0.28, 0.18);
   vibrate([150, 100, 150]);
 }
-function alertEnd() {
+function alertEnd(label = 'Repos') {
   beep(660, 0, 0.15); beep(880, 0.2, 0.15); beep(1320, 0.4, 0.4);
   vibrate([300, 120, 300, 120, 500]);
-  toast('C\'est reparti ! Série suivante 💪');
+  toast(label === 'Repos' ? 'C\'est reparti ! Série suivante 💪' : 'Temps ! Série terminée 💪');
 }
 
 // Reprendre un repos en cours après un rechargement de l'appli.
