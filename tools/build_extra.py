@@ -123,6 +123,57 @@ X = [
    ["Mains sur un banc, corps gainé.", "Descends la poitrine vers le banc.", "Pousse pour remonter."]),
   ("Leg raises (relevé de jambes au sol)", "poids du corps", ["abdominaux"], [], D,
    ["Allongé sur le dos, jambes tendues, mains sous les fesses ou le long du corps.", "Bas du dos plaqué au sol, monte les jambes tendues jusqu'à la verticale.", "Redescends lentement sans toucher le sol, puis recommence."]),
+  # --- Tirages unilatéraux et prises neutres ---
+  ("Tirage unilatéral haltère buste appuyé (banc incliné)", "haltères", ["milieu du dos"], ["dorsaux", "biceps"], D,
+   ["Poitrine contre un banc incliné à 30-45°, un haltère dans une main.", "Tire le coude vers la hanche en serrant l'omoplate.", "Redescends lentement bras tendu, puis change de bras."]),
+  ("Kroc row (tirage unilatéral lourd)", "haltères", ["milieu du dos"], ["dorsaux", "avant-bras"], A,
+   ["Une main en appui sur un banc, pieds écartés, haltère lourd dans l'autre main.", "Tire l'haltère vers la hanche avec un léger élan du buste.", "Redescends en contrôlant ; séries longues (10-20 rép.)."]),
+  ("Tirage unilatéral haltère debout (main en appui)", "haltères", ["milieu du dos"], ["dorsaux", "biceps"], D,
+   ["Debout, buste penché, une main posée sur un banc ou un rack.", "Tire l'haltère vers la hanche, dos plat.", "Redescends lentement, puis change de bras."]),
+  ("Traction prise neutre", "poids du corps", ["dorsaux"], ["biceps", "milieu du dos"], I,
+   ["Suspends-toi aux poignées parallèles, paumes face à face.", "Monte jusqu'à passer le menton au-dessus des mains.", "Redescends lentement bras tendus."]),
+  ("Tirage vertical prise neutre", "poulie", ["dorsaux"], ["biceps"], D,
+   ["Assis, cuisses calées, saisis la poignée en V ou prise neutre large.", "Tire vers le haut de la poitrine, coudes vers le bas.", "Remonte lentement bras tendus."]),
+  ("Tirage horizontal prise neutre (triangle)", "poulie", ["milieu du dos"], ["dorsaux", "biceps"], D,
+   ["Assis, pieds calés, poignée triangle en main, dos droit.", "Tire la poignée vers le nombril en serrant les omoplates.", "Reviens lentement bras tendus sans arrondir le dos."]),
+  # --- Pectoraux, épaules ---
+  ("Pompes sur les genoux", "poids du corps", ["pectoraux"], ["triceps", "épaules"], D,
+   ["Genoux au sol, mains un peu plus larges que les épaules.", "Descends la poitrine vers le sol, corps aligné des genoux à la tête.", "Pousse pour remonter bras tendus."]),
+  ("Pompes piquées (pike push-up)", "poids du corps", ["épaules"], ["triceps"], I,
+   ["En V inversé, hanches hautes, mains au sol à largeur d'épaules.", "Descends la tête vers le sol entre les mains.", "Pousse pour remonter bras tendus."]),
+  # --- Jambes, fessiers ---
+  ("Fente latérale haltère", "haltères", ["quadriceps"], ["adducteurs", "fessiers"], D,
+   ["Debout, un haltère contre la poitrine.", "Fais un grand pas sur le côté et fléchis cette jambe, l'autre tendue.", "Repousse pour revenir au centre, puis change de côté."]),
+  ("Squat sumo haltère", "haltères", ["quadriceps"], ["adducteurs", "fessiers"], D,
+   ["Pieds très écartés, pointes vers l'extérieur, un haltère tenu entre les jambes.", "Descends en gardant le buste droit et les genoux dans l'axe des pieds.", "Remonte en poussant dans les talons."]),
+  ("Hip thrust unilatéral", "poids du corps", ["fessiers"], ["ischio-jambiers"], I,
+   ["Haut du dos contre un banc, un pied au sol, l'autre jambe levée.", "Monte le bassin jusqu'à l'alignement épaules-hanches-genou.", "Redescends lentement, puis change de jambe."]),
+  ("Soulevé de terre roumain unilatéral haltère", "haltères", ["ischio-jambiers"], ["fessiers", "bas du dos"], I,
+   ["Debout sur une jambe, un haltère dans la main opposée.", "Penche le buste en arrière-plan de la jambe libre, dos plat.", "Remonte en serrant les fessiers, puis change de côté."]),
+  ("Mollets debout unilatéral haltère", "haltères", ["mollets"], [], D,
+   ["Sur une marche, sur un pied, haltère dans la main du même côté.", "Monte sur la pointe le plus haut possible.", "Redescends talon sous la marche, puis change de pied."]),
+  ("Clamshell (abduction allongé)", "élastiques", ["abducteurs"], ["fessiers"], D,
+   ["Allongé sur le côté, genoux fléchis, élastique au-dessus des genoux.", "Ouvre le genou du dessus sans décoller les pieds ni basculer le bassin.", "Referme lentement, puis change de côté."]),
+  ("Fire hydrant (abduction à quatre pattes)", "poids du corps", ["abducteurs"], ["fessiers"], D,
+   ["À quatre pattes, mains sous les épaules, genoux sous les hanches.", "Lève un genou sur le côté jusqu'à hauteur de hanche, genou fléchi.", "Redescends lentement, puis change de côté."]),
+  # --- Abdos, gainage dynamique ---
+  ("Toes to bar", "poids du corps", ["abdominaux"], ["avant-bras"], A,
+   ["Suspendu à la barre, bras tendus.", "Monte les pieds jusqu'à toucher la barre en enroulant le bassin.", "Redescends en contrôlant le balancement."]),
+  ("Relevé de genoux suspendu", "poids du corps", ["abdominaux"], ["avant-bras"], D,
+   ["Suspendu à la barre, bras tendus.", "Monte les genoux vers la poitrine en enroulant le bassin.", "Redescends lentement sans balancer."]),
+  ("Bird dog", "poids du corps", ["bas du dos"], ["abdominaux", "fessiers"], D,
+   ["À quatre pattes, dos plat.", "Tends en même temps un bras devant et la jambe opposée derrière.", "Reviens et change de côté."]),
+  ("Planche commando (gainage dynamique)", "poids du corps", ["abdominaux"], ["triceps", "épaules"], I,
+   ["En gainage sur les avant-bras.", "Monte sur une main puis l'autre jusqu'en planche haute.", "Redescends sur les avant-bras ; alterne le bras qui commence."]),
+  ("Gainage avec touchers d'épaules", "poids du corps", ["abdominaux"], ["épaules"], D,
+   ["En planche haute, pieds écartés, bassin immobile.", "Touche l'épaule opposée avec une main.", "Repose la main et alterne."]),
+  # --- Fonctionnel ---
+  ("Box jump (saut sur caisse)", "autre", ["quadriceps"], ["fessiers", "mollets"], I,
+   ["Face à une caisse stable, pieds à largeur de hanches.", "Saute en lançant les bras et atterris en douceur, genoux fléchis.", "Redescends en marchant, puis recommence."], "pliométrie"),
+  ("Wall ball", "médecine-ball", ["quadriceps"], ["épaules", "fessiers"], I,
+   ["Face à un mur, médecine-ball contre la poitrine.", "Squat complet puis remonte et lance la balle sur la cible au mur.", "Rattrape-la en redescendant directement en squat."]),
+  ("Swing kettlebell (deux mains)", "kettlebell", ["fessiers"], ["ischio-jambiers", "bas du dos"], D,
+   ["Pieds écartés, kettlebell tenue à deux mains entre les jambes.", "Pousse les hanches vers l'avant pour lancer la kettlebell à hauteur d'épaules.", "Laisse-la redescendre entre les jambes en poussant les fesses en arrière."]),
   # --- Gainage et isométrie (en secondes) ---
   ("Chaise contre le mur", "poids du corps", ["quadriceps"], ["fessiers"], D,
    ["Dos plaqué au mur, descends jusqu'à avoir les cuisses parallèles au sol.", "Genoux au-dessus des chevilles, poids sur les talons.", "Tiens la position le temps prévu."]),
@@ -144,9 +195,9 @@ def slug(s):
     s = unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode()
     return 'X_' + re.sub(r'[^A-Za-z0-9]+', '_', s).strip('_')
 
-out = [{"id": slug(nom), "nom": nom, "equip": eq, "muscles": m, "muscles2": m2, "niveau": niv, "cat": "musculation", "etapes": et, "img": 0,
+out = [{"id": slug(nom), "nom": nom, "equip": eq, "muscles": m, "muscles2": m2, "niveau": niv, "cat": cat[0] if cat else "musculation", "etapes": et, "img": 0,
         **({"temps": True} if nom in TEMPS else {})}
-       for nom, eq, m, m2, niv, et in X]
+       for nom, eq, m, m2, niv, et, *cat in X]
 ids = [o['id'] for o in out]
 assert len(ids) == len(set(ids)), 'id en double'
 root = pathlib.Path(__file__).resolve().parent.parent

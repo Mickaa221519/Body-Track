@@ -214,7 +214,7 @@ export const MUSCLE_LIST = ['pectoraux', 'dorsaux', 'milieu du dos', 'bas du dos
 // Exercices tenus (gainage, isométrie, étirements, suspensions) : la série se compte en secondes, pas en répétitions.
 const plain = s => String(s || '').toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const TIMED = /(gainage|^planche|plank|isometri|chaise contre le mur|wall sit|hollow|^l-sit|^suspension|dead hang|vacuum|^etirement|^auto-massage|^posture|croix de fer|^superman)/;
-const NOT_TIMED = /^pompe et gainage/;
+const NOT_TIMED = /(^pompe et gainage|commando|touchers d.epaules)/;
 export const isTimed = e => !!e && e.cat !== 'cardio' && (e.temps === true || (TIMED.test(plain(e.nom)) && !NOT_TIMED.test(plain(e.nom))));
 /** Séries faites d'un exercice en secondes -> meilleur temps et temps total (s). */
 export function holdStats(sets) {

@@ -426,7 +426,7 @@ await step('exercices : machines ajoutées + créer / utiliser / modifier / supp
   const p9 = await c9.newPage();
   await p9.goto(BASE + '#exercices');
   await p9.waitForSelector('#xl li');
-  assert.match(await p9.textContent('#xc'), /^950 exercices/);
+  assert.match(await p9.textContent('#xc'), /^973 exercices/);
   await p9.fill('#xq', 'pendulum');
   await p9.waitForFunction(() => /Pendulum squat/.test(document.querySelector('#xl').textContent));
   // recherche sans résultat -> créer avec ce nom

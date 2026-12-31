@@ -26,11 +26,29 @@ export function searchFoods(foods, q, n = 30) {
   return hits.map((f, i) => [rank(f), f.nom.length, i, f]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).slice(0, n).map(x => x[3]);
 }
 
+// Recherche d'exercices : le nom français + le nom anglais d'origine (l'id : « One Arm Dumbbell Row ») + des synonymes courants.
+const EX_ALIAS = [
+  [/\b(un bras|une jambe|un pied|unilateral)/, 'unilateral unilaterale'], [/^rowing/, 'tirage'], [/^tirage (horizontal|unilateral)/, 'rowing'],
+  [/^traction/, 'pull-up pull up'], [/^tirage vertical/, 'lat pulldown'], [/^developpe couche/, 'bench press'], [/souleve de terre/, 'deadlift'],
+  [/^(developpe militaire|developpe epaules)/, 'shoulder press'], [/^elevations? laterales?/, 'lateral raise'], [/^pompe/, 'push-up push up pompes'],
+  [/^fente/, 'lunge fentes'], [/(leg raises|releve de jambes)/, 'leg raise'], [/^curl/, 'biceps'],
+];
+const exKey = e => {
+  let k = cache.get(e);
+  if (k === undefined) {
+    const n = norm(e.nom);
+    const id = /^perso_/.test(e.id || '') ? '' : String(e.id || '').replace(/[_-]+/g, ' ');
+    k = norm(`${e.nom} ${e.a || ''} ${e.equip || ''} ${id} ${EX_ALIAS.filter(([r]) => r.test(n)).map(([, a]) => a).join(' ')}`);
+    cache.set(e, k);
+  }
+  return k;
+};
+
 export function filterExercises(list, { q = '', equip = '', muscle = '' } = {}) {
   const words = norm(q).split(' ').filter(Boolean);
   return list.filter(e => (!equip || e.equip === equip)
     && (!muscle || e.muscles.includes(muscle) || e.muscles2.includes(muscle))
-    && words.every(w => key(e).includes(w)));
+    && words.every(w => exKey(e).includes(w)));
 }
 
 let ex = null, fo = null;
