@@ -9,7 +9,7 @@ const MUSCLES = MUSCLE_LIST;
 const PERSO = '__perso';
 const PAGE = 40;
 
-export const imgSrc = (e, i = 0) => e.photo || `img/ex/${encodeURIComponent(e.id)}/${i}.webp`;
+export const imgSrc = (e, i = 0) => e.photo || `img/ex/${encodeURIComponent(e.imgId || e.id)}/${i}.webp`;
 export const hasImg = e => !!(e && (e.img || e.photo));
 
 export async function render(root) {

@@ -40,3 +40,14 @@ test('recherche aussi en anglais et par noms courants', () => {
     ['leg raise', 'Relevé de jambes suspendu'], ['rowing unilateral', 'Rowing haltère un bras'], ['tirage haltere', 'Rowing haltère un bras']])
     assert.ok(find(q).includes(n), `${q} → ${n}`);
 });
+
+test('chaque exercice ajouté a une photo existante', async () => {
+  const { existsSync } = await import('node:fs');
+  const { imgSrc, hasImg } = await import('../js/views/exercices.js').catch(() => ({}));
+  const extra = JSON.parse(readFileSync(new URL('../data/exercises-extra.json', import.meta.url)));
+  for (const e of extra) {
+    assert.ok(e.img > 0 && e.imgId, e.nom);
+    for (let i = 0; i < e.img; i++) assert.ok(existsSync(new URL(`../img/ex/${e.imgId}/${i}.webp`, import.meta.url)), e.nom);
+  }
+  if (imgSrc) assert.match(imgSrc(extra.find(e => e.nom === 'Kroc row (tirage unilatéral lourd)')), /One-Arm_Dumbbell_Row\/0\.webp$/);
+});

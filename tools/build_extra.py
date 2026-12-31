@@ -191,6 +191,96 @@ X = [
 TEMPS = {"Chaise contre le mur", "Hollow body hold", "L-sit", "Suspension à la barre (dead hang)", "Gainage inversé (planche dorsale)",
          "Gainage bras tendus (planche haute)", "Gainage Copenhague"}
 
+# Photo de l'exercice le plus proche de la base (même mouvement / même position)
+SIM = {
+ "Rowing assis à la machine convergente": "Rowing à la machine",
+ "Rowing un bras à la machine iso-latérale": "Rowing à la machine",
+ "Tirage vertical à la machine convergente": "Tirage vertical prise large",
+ "Tirage vertical un bras à la machine": "Tirage vertical un bras",
+ "Rowing haut à la machine (high row)": "Tirage haut à la machine",
+ "Rowing bas à la machine (low row)": "Rowing à la machine",
+ "Pull-over à la machine": "Pull-over haltère",
+ "Traction assistée à la machine": "Traction assistée à l'élastique",
+ "Dips assistés à la machine": "Dips à la machine",
+ "Développé incliné à la machine convergente": "Développé incliné à la machine",
+ "Développé épaules à la machine convergente": "Développé épaules à la machine",
+ "Élévations latérales à la machine": "Élévations latérales",
+ "Pec deck inversé (oiseau à la machine)": "Oiseau à la machine",
+ "Curl biceps à la machine convergente": "Curl biceps à la machine",
+ "Rotation du buste à la machine": "Rotations russes à la poulie",
+ "Presse à cuisses horizontale": "Presse à cuisses",
+ "Presse à cuisses une jambe": "Presse à cuisses",
+ "Pendulum squat": "Hack squat machine",
+ "Belt squat": "Squat à la ceinture lestée",
+ "Hip thrust à la machine": "Hip thrust à la barre",
+ "Kickback fessier à la machine": "Kickback une jambe à la poulie",
+ "Abduction de hanche debout à la machine": "Abducteurs à la machine",
+ "Extension lombaire à 45°": "Extensions lombaires",
+ "Squat bulgare à la Smith": "Squat fendu une jambe à la Smith",
+ "Hip thrust à la Smith": "Hip thrust à la barre",
+ "Curl bayésien à la poulie": "Curl un bras à la poulie",
+ "Extension triceps kickback à la poulie": "Kickback triceps",
+ "Élévation en Y à la poulie": "Élévation en Y (scaption)",
+ "Élévation latérale penchée à la poulie": "Oiseau à la poulie basse un bras",
+ "Tirage vertical bras tendus à la corde": "Tirage bras tendus à la poulie",
+ "Écartés poulie haute vers le bas": "Écartés à la poulie vis-à-vis",
+ "Écartés poulie basse vers le haut": "Écartés aux poulies basses",
+ "Kickback fessier à la poulie": "Kickback une jambe à la poulie",
+ "Abduction de hanche à la poulie": "Adduction de hanche à la poulie",
+ "Rowing assis à la poulie prise large": "Tirage horizontal assis",
+ "Rowing Pendlay": "Rowing barre buste penché",
+ "Rowing Yates (supination)": "Rowing barre en supination",
+ "Rowing buste appuyé aux haltères": "Rowing haltères sur banc incliné",
+ "Seal row": "Rowing allongé barre cambrée",
+ "Rowing Meadows": "Rowing landmine un bras",
+ "Spider curl": "Curl araignée",
+ "Curl incliné aux haltères": "Curl incliné haltères",
+ "Développé couché aux haltères prise neutre": "Développé haltères prise neutre",
+ "Fentes bulgares aux haltères (squat bulgare)": "Squat bulgare haltères",
+ "Step-up aux haltères": "Montées sur banc haltères",
+ "Hip thrust aux haltères": "Hip thrust à la barre",
+ "Soulevé de terre roumain aux haltères": "Soulevé de terre jambes tendues haltères",
+ "Soulevé de terre à la barre hexagonale": "Soulevé de terre à la trap bar",
+ "Shrug aux haltères": "Haussement d'épaules haltères",
+ "Développé landmine un bras": "Développé épaule un bras",
+ "Nordic curl (ischios nordiques)": "Glute-ham naturel",
+ "Reverse nordic": "Sissy squat lesté",
+ "Gainage Copenhague": "Gainage latéral",
+ "Pompes déclinées": "Pompe pieds surélevés",
+ "Pompes diamant": "Pompe serrée (triceps)",
+ "Pompes surélevées (mains sur banc)": "Pompe inclinée",
+ "Leg raises (relevé de jambes au sol)": "Relevé de jambes sur banc",
+ "Tirage unilatéral haltère buste appuyé (banc incliné)": "Rowing haltères sur banc incliné",
+ "Kroc row (tirage unilatéral lourd)": "Rowing haltère un bras",
+ "Tirage unilatéral haltère debout (main en appui)": "Rowing haltère un bras",
+ "Traction prise neutre": "Traction barre en V",
+ "Tirage vertical prise neutre": "Tirage vertical barre en V",
+ "Tirage horizontal prise neutre (triangle)": "Tirage horizontal assis",
+ "Pompes sur les genoux": "Pompes",
+ "Pompes piquées (pike push-up)": "Pompes en équilibre",
+ "Fente latérale haltère": "Squat latéral à la barre",
+ "Squat sumo haltère": "Squat plié à l'haltère",
+ "Hip thrust unilatéral": "Pont fessier une jambe",
+ "Soulevé de terre roumain unilatéral haltère": "Soulevé de terre une jambe kettlebell",
+ "Mollets debout unilatéral haltère": "Mollets debout haltères",
+ "Clamshell (abduction allongé)": "Élévation latérale de jambe",
+ "Fire hydrant (abduction à quatre pattes)": "Cercles de hanche à quatre pattes",
+ "Toes to bar": "Relevé en équerre suspendu",
+ "Relevé de genoux suspendu": "Relevé de jambes suspendu",
+ "Bird dog": "Kickback fessier",
+ "Planche commando (gainage dynamique)": "Gainage (planche)",
+ "Gainage avec touchers d'épaules": "Pompes",
+ "Box jump (saut sur caisse)": "Bond rapide sur caisse",
+ "Wall ball": "Lancer en cuillère au médecine-ball",
+ "Swing kettlebell (deux mains)": "Swing kettlebell un bras",
+ "Chaise contre le mur": "Squat au poids du corps",
+ "Hollow body hold": "Crunch bras tendus",
+ "L-sit": "Dips aux barres parallèles",
+ "Suspension à la barre (dead hang)": "Suspension un bras",
+ "Gainage inversé (planche dorsale)": "Pont fessier",
+ "Gainage bras tendus (planche haute)": "Pompes",
+}
+
 def slug(s):
     s = unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode()
     return 'X_' + re.sub(r'[^A-Za-z0-9]+', '_', s).strip('_')
@@ -204,5 +294,10 @@ root = pathlib.Path(__file__).resolve().parent.parent
 base = {e['nom'].lower() for e in json.load(open(root / 'data/exercises.json'))}
 dup = [o['nom'] for o in out if o['nom'].lower() in base]
 assert not dup, f'déjà présents : {dup}'
+_base = {e['nom']: e for e in json.loads((root / 'data/exercises.json').read_text())}
+for e in out:
+    b = _base[SIM[e['nom']]]
+    assert b['img'], e['nom']
+    e['img'], e['imgId'] = b['img'], b['id']
 (root / 'data/exercises-extra.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 print(len(out), 'exercices ajoutés')
