@@ -51,3 +51,9 @@ test('chaque exercice ajouté a une photo existante', async () => {
   }
   if (imgSrc) assert.match(imgSrc(extra.find(e => e.nom === 'Kroc row (tirage unilatéral lourd)')), /One-Arm_Dumbbell_Row\/0\.webp$/);
 });
+
+test('hip thrust à la machine : trouvable même écrit « hip trust », avec photo', () => {
+  for (const q of ['hip trust machine', 'hip thrust machine', 'hip trust', 'hipthrust']) assert.ok(find(q).includes('Hip thrust à la machine'), q);
+  const e = ex.find(x => x.nom === 'Hip thrust à la machine');
+  assert.ok(e.img > 0 && e.imgId);
+});

@@ -31,7 +31,7 @@ const EX_ALIAS = [
   [/\b(un bras|une jambe|un pied|unilateral)/, 'unilateral unilaterale'], [/^rowing/, 'tirage'], [/^tirage (horizontal|unilateral)/, 'rowing'],
   [/^traction/, 'pull-up pull up'], [/^tirage vertical/, 'lat pulldown'], [/^developpe couche/, 'bench press'], [/souleve de terre/, 'deadlift'],
   [/^(developpe militaire|developpe epaules)/, 'shoulder press'], [/^elevations? laterales?/, 'lateral raise'], [/^pompe/, 'push-up push up pompes'],
-  [/^fente/, 'lunge fentes'], [/(leg raises|releve de jambes)/, 'leg raise'], [/^curl/, 'biceps'],
+  [/^fente/, 'lunge fentes'], [/(leg raises|releve de jambes)/, 'leg raise'], [/^curl/, 'biceps'], [/hip thrust/, 'hip trust hipthrust hip-thrust poussee de hanche'], [/(pont fessier|glute)/, 'glute bridge'],
 ];
 const exKey = e => {
   let k = cache.get(e);
