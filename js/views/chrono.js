@@ -92,7 +92,7 @@ export async function render(root) {
         ${k < 0 ? `<p class="mute">Toutes les séries de cet exercice sont faites.</p>` : `
         <h3>Série ${k + 1} / ${it.sets.length}</h3>
         <div class="grid2" style="margin-bottom:12px">
-          <label><small>${it.cardio ? 'Minutes' : it.timed ? 'Secondes' : 'Répétitions'}</small><input id="v1" type="number" inputmode="decimal" value="${esc(s[f1])}"></label>
+          <label><small>${it.cardio ? 'Minutes' : it.timed ? 'Secondes' : it.repsMax ? `Répétitions (objectif ${it.reps}-${it.repsMax})` : 'Répétitions'}</small><input id="v1" type="number" inputmode="decimal" value="${esc(s[f1])}"></label>
           <label><small>${it.cardio ? 'Kilomètres' : it.timed ? 'Lest (kg, facultatif)' : 'Kilos'}</small><input id="v2" type="number" inputmode="decimal" step="0.5" value="${esc(s[f2])}"></label>
         </div>
         ${it.timed ? `<button class="block" id="hold" style="margin-bottom:8px">⏱ Lancer le chrono (${esc(s.sec || 30)} s)</button>` : ''}

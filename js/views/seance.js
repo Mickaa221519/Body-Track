@@ -1,6 +1,6 @@
 // Programmes, séance en cours (séries, minuteur de repos), historique et progrès.
 import { h, esc, toast, sheet, fmt, fmtDate, confirmBox, lineChart } from '../ui.js';
-import { estimate1RM, parseDay, dayKey, isTimed, holdStats } from '../calc.js';
+import { estimate1RM, parseDay, dayKey, isTimed, holdStats, parseReps, repsLabel, topOfRange } from '../calc.js';
 import { all, put, del, kvGet, kvSet, uid } from '../store.js';
 import { loadExercises } from '../data.js';
 import { today, getPrograms, setPrograms } from '../state.js';
@@ -116,7 +116,7 @@ function editProgram(p, done, exList = []) {
       <div class="field"><label for="pn">Nom</label><input id="pn" value="${esc(prog.nom)}" placeholder="Haut du corps, Jambes, Course…"></div>
       <label>Jours</label><div class="row" style="gap:6px;margin-bottom:12px">${JOURS.map((j, i) => `<button class="small" style="flex:1;padding:6px 0" data-j="${i}" aria-pressed="${prog.jours.includes(i)}">${j}</button>`).join('')}</div>
       <ul class="list">${prog.items.map((it, i) => `<li style="flex-wrap:wrap"><div class="grow" style="flex-basis:100%"><b>${i + 1}. ${esc(it.nom)}</b></div>
-        ${it.cardio ? '<small class="grow mute">Cardio : durée et distance pendant la séance</small>' : `<div class="row grow" style="gap:6px"><input aria-label="Séries" type="number" inputmode="numeric" min="1" value="${it.sets}" data-f="sets" data-i="${i}" style="width:60px"><span class="mute">×</span><input aria-label="${it.timed ? 'Secondes' : 'Répétitions'}" type="number" inputmode="numeric" min="1" value="${it.timed ? (it.sec ?? 30) : it.reps}" data-f="${it.timed ? 'sec' : 'reps'}" data-i="${i}" style="width:60px"><button class="small ghost" data-unit="${i}" style="padding:4px 6px" aria-label="Compter en ${it.timed ? 'répétitions' : 'secondes'}">${it.timed ? 'sec' : 'rép.'} ⇄</button><input aria-label="Repos en secondes" type="number" inputmode="numeric" min="0" step="15" value="${it.rest}" data-f="rest" data-i="${i}" style="width:70px"><span class="mute">s</span></div>`}
+        ${it.cardio ? '<small class="grow mute">Cardio : durée et distance pendant la séance</small>' : `<div class="row grow" style="gap:6px"><input aria-label="Séries" type="number" inputmode="numeric" min="1" value="${it.sets}" data-f="sets" data-i="${i}" style="width:48px;padding:8px 4px;text-align:center"><span class="mute">×</span><input aria-label="${it.timed ? 'Secondes' : 'Répétitions'}" ${it.timed ? `type="number" inputmode="numeric" min="1" value="${it.sec ?? 30}"` : `type="text" autocomplete="off" placeholder="8-12" value="${repsLabel(it)}"`} data-f="${it.timed ? 'sec' : 'reps'}" data-i="${i}" style="width:62px;padding:8px 4px;text-align:center"><button class="small ghost" data-unit="${i}" style="padding:4px 6px" aria-label="Compter en ${it.timed ? 'répétitions' : 'secondes'}">${it.timed ? 'sec' : 'rép.'} ⇄</button><input aria-label="Repos en secondes" type="number" inputmode="numeric" min="0" step="15" value="${it.rest}" data-f="rest" data-i="${i}" style="width:62px;padding:8px 4px;text-align:center"><span class="mute">s</span></div>`}
         <button class="ghost small" data-up="${i}" aria-label="Monter" ${i ? '' : 'disabled'}>↑</button><button class="ghost small" data-rm="${i}" aria-label="Retirer">✕</button></li>`).join('')}</ul>
       <button class="block" id="addx" style="margin:10px 0">+ Ajouter un exercice</button>
       <div class="grid2">${p ? '<button class="danger" id="delp">Supprimer</button>' : '<span></span>'}<button class="primary" id="savep">Enregistrer</button></div>`;
@@ -126,7 +126,14 @@ function editProgram(p, done, exList = []) {
       prog.jours = prog.jours.includes(j) ? prog.jours.filter(x => x !== j) : [...prog.jours, j].sort();
       b.setAttribute('aria-pressed', prog.jours.includes(j));
     });
-    el.querySelectorAll('[data-f]').forEach(i => i.onchange = () => { prog.items[+i.dataset.i][i.dataset.f] = Math.max(0, +i.value || 0); });
+    el.querySelectorAll('[data-f]').forEach(i => i.onchange = () => {
+      const it = prog.items[+i.dataset.i];
+      if (i.dataset.f !== 'reps') { it[i.dataset.f] = Math.max(0, +i.value || 0); return; }
+      const r = parseReps(i.value);
+      if (!r) { toast('Répétitions : un nombre (10) ou une fourchette (8-12)'); i.value = repsLabel(it); return; }
+      it.reps = r.reps; if (r.repsMax) it.repsMax = r.repsMax; else delete it.repsMax;
+      i.value = repsLabel(it);
+    });
     el.querySelectorAll('[data-unit]').forEach(b => b.onclick = () => { const it = prog.items[+b.dataset.unit]; it.timed = !it.timed; if (it.timed) it.sec ??= 30; draw(); });
     el.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const i = +b.dataset.up; [prog.items[i - 1], prog.items[i]] = [prog.items[i], prog.items[i - 1]]; draw(); });
     el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { prog.items.splice(+b.dataset.rm, 1); draw(); });
@@ -165,7 +172,9 @@ export async function makeItem(src) {
     if (src.cardio) return { min: p?.min ?? '', km: p?.km ?? '', done: false };
     return timed ? { sec: p?.sec || src.sec || 30, kg: p?.kg ?? '', done: false } : { reps: p?.reps ?? src.reps ?? 10, kg: p?.kg ?? '', done: false };
   });
-  return { exId: src.exId, nom: src.nom, cardio: !!src.cardio, timed, rest: src.rest ?? 90, sets };
+  const range = !timed && !src.cardio && src.repsMax > (src.reps ?? 0) ? { reps: src.reps, repsMax: src.repsMax } : null;
+  return { exId: src.exId, nom: src.nom, cardio: !!src.cardio, timed, rest: src.rest ?? 90, sets,
+    ...(range ? { reps: range.reps, repsMax: range.repsMax, ...(topOfRange(range, prev) ? { up: true } : {}) } : {}) };
 }
 
 export async function startSession(program, hash = '#seance') {
@@ -189,7 +198,8 @@ async function sessionView(root, cur) {
         <div class="row" style="margin-bottom:8px"><button class="item ghost" data-info="${i}" style="justify-content:flex-start;padding:0;flex:1;text-align:left">
           ${hasImg(exList.find(e => e.id === it.exId)) ? `<img class="thumb" alt="" src="${esc(imgSrc(exList.find(e => e.id === it.exId)))}">` : ''}<b>${esc(it.nom)}</b></button>
           <button class="ghost small" data-rmx="${i}" aria-label="Retirer l'exercice">✕</button></div>
-        <div class="set mute" style="font-size:13px"><span>#</span><span style="text-align:center">${it.cardio ? 'Minutes' : it.timed ? 'Secondes' : 'Répétitions'}</span><span style="text-align:center">${it.cardio ? 'km' : it.timed ? 'Lest kg' : 'kg'}</span><span></span></div>
+        ${it.up ? '<p class="mute" style="margin:0 0 8px;font-size:13px">📈 Haut de la fourchette atteint la dernière fois : monte un peu la charge.</p>' : ''}
+        <div class="set mute" style="font-size:13px"><span>#</span><span style="text-align:center">${it.cardio ? 'Minutes' : it.timed ? 'Secondes' : it.repsMax ? `Rép. (${repsLabel(it)})` : 'Répétitions'}</span><span style="text-align:center">${it.cardio ? 'km' : it.timed ? 'Lest kg' : 'kg'}</span><span></span></div>
         ${it.sets.map((s, k) => `<div class="set"><span class="mute">${k + 1}</span>
           <input type="number" inputmode="decimal" aria-label="${it.cardio ? 'Minutes' : it.timed ? 'Secondes' : 'Répétitions'} série ${k + 1}" data-i="${i}" data-k="${k}" data-f="${itemField(it)}" value="${esc(s[itemField(it)] ?? '')}">
           <input type="number" inputmode="decimal" step="0.5" aria-label="${it.cardio ? 'Kilomètres' : 'Kilos'} série ${k + 1}" data-i="${i}" data-k="${k}" data-f="${it.cardio ? 'km' : 'kg'}" value="${esc(it.cardio ? s.km : s.kg)}">

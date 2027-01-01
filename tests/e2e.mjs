@@ -296,6 +296,46 @@ await step('gainage : programme en secondes, chrono de la planche, séance enreg
   await cg.close();
 });
 
+await step('répétitions : nombre exact ou fourchette 8-12, objectif en séance, conseil charge', async () => {
+  const cf = await browser.newContext({ ...devices['iPhone 13'] });
+  const pf = await cf.newPage();
+  await pf.goto(BASE + '#seance');
+  await pf.waitForSelector('#newp');
+  await pf.evaluate(async () => {
+    const { setPrograms } = await import('./js/state.js');
+    await setPrograms([{ id: 'pf', nom: 'Haut', jours: [], items: [
+      { exId: 'Barbell_Bench_Press_-_Medium_Grip', nom: 'Développé couché barre', cardio: false, sets: 2, reps: 10, rest: 90 },
+      { exId: 'Barbell_Curl', nom: 'Curl barre', cardio: false, sets: 2, reps: 10, rest: 60 }] }]);
+    const { put } = await import('./js/store.js');
+    const { dayKey } = await import('./js/calc.js');
+    await put('sessions', { id: 'old', start: Date.now() - 86400000, end: Date.now() - 86000000, minutes: 40, day: dayKey(new Date(Date.now() - 86400000)), nom: 'Haut', items: [
+      { exId: 'Barbell_Bench_Press_-_Medium_Grip', nom: 'Développé couché barre', cardio: false, timed: false, rest: 90, sets: [{ reps: 12, kg: 60, done: true }, { reps: 12, kg: 60, done: true }] }] });
+  });
+  await pf.reload();
+  await pf.click('[data-edit="pf"]');
+  const sh = pf.locator('.sheet').last();
+  const r0 = sh.locator('[data-f="reps"][data-i="0"]');
+  assert.equal(await r0.inputValue(), '10');
+  await r0.fill('8 à 12'); await r0.dispatchEvent('change');
+  assert.equal(await r0.inputValue(), '8-12');
+  const r1 = sh.locator('[data-f="reps"][data-i="1"]');
+  await r1.fill('n'); await r1.dispatchEvent('change');
+  assert.equal(await r1.inputValue(), '10', 'saisie invalide refusée');
+  await r1.fill('15'); await r1.dispatchEvent('change');
+  await sh.locator('#savep').click();
+  const items = await pf.evaluate(async () => (await (await import('./js/state.js')).getPrograms())[0].items);
+  assert.deepEqual([items[0].reps, items[0].repsMax, items[1].reps, items[1].repsMax], [8, 12, 15, undefined]);
+  await pf.click('[data-start="pf"]');
+  await pf.waitForSelector('[data-unit="0"]');
+  assert.match(await pf.textContent('main'), /Rép\. \(8-12\)/);
+  assert.match(await pf.textContent('main'), /Haut de la fourchette atteint/);
+  assert.equal(await pf.locator('[data-f="reps"][data-i="1"][data-k="0"]').inputValue(), '15');
+  await pf.goto(BASE + '#chrono');
+  await pf.waitForSelector('#v1');
+  assert.match(await pf.textContent('#ex'), /objectif 8-12/);
+  await cf.close();
+});
+
 await step('santé : synchroniser -> raccourci, récupérer pas + kcal actives -> objectif ajusté', async () => {
   const c5 = await browser.newContext({ ...devices['iPhone 13'], permissions: ['clipboard-read', 'clipboard-write'] });
   const p5 = await c5.newPage();

@@ -217,6 +217,18 @@ const TIMED = /(gainage|^planche|plank|isometri|chaise contre le mur|wall sit|ho
 const NOT_TIMED = /(^pompe et gainage|commando|touchers d.epaules)/;
 export const isTimed = e => !!e && e.cat !== 'cardio' && (e.temps === true || (TIMED.test(plain(e.nom)) && !NOT_TIMED.test(plain(e.nom))));
 /** Séries faites d'un exercice en secondes -> meilleur temps et temps total (s). */
+/** Répétitions d'un programme : « 10 » (exact) ou « 8-12 » / « 8 à 12 » (fourchette). */
+export function parseReps(v) {
+  const m = String(v ?? '').trim().match(/^(\d+)\s*(?:[-–—\/]|a|à)?\s*(\d+)?$/i);
+  if (!m) return null;
+  let a = +m[1], b = m[2] ? +m[2] : a;
+  if (a > b) [a, b] = [b, a];
+  if (!(a > 0)) return null;
+  return b > a ? { reps: a, repsMax: b } : { reps: a };
+}
+export const repsLabel = it => (it.repsMax > (it.reps ?? 0) ? `${it.reps}-${it.repsMax}` : String(it.reps ?? 10));
+/** Haut de la fourchette atteint sur toutes les séries faites → on peut monter la charge. */
+export const topOfRange = (it, sets) => { const d = (sets || []).filter(s => s.done); return !!it.repsMax && d.length > 0 && d.every(s => +s.reps >= it.repsMax); };
 export function holdStats(sets) {
   const v = sets.filter(s => s.done).map(s => +s.sec || 0);
   return { best: v.length ? Math.max(...v) : 0, total: v.reduce((a, b) => a + b, 0) };
